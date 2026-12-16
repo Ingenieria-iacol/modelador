@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entalpia Labs: panel Pioneer’s</title>
+<meta name="claude:search" content="Panel de inicio de Entalpia Labs para las cuentas Pioneer’s. Reúne accesos a correo, Drive, academia, canales, software de modelado y administración de Google Workspace, con buscador. Tiene el estilo oscuro con azul de ENTALPIA: Learning Lab.">
+<style>
+:root{color-scheme:dark;--bg:#141414;--card:#181818;--blue:#0071eb;--gray:#b3b3b3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.4}
+a{color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:15px;align-items:center;justify-content:flex-end;padding:20px 4%;background:linear-gradient(#000 10%,var(--bg))}
+nav strong{margin-right:auto;color:var(--blue);font-size:1.8rem;text-transform:uppercase;letter-spacing:2px;text-shadow:0 0 10px rgba(0,113,235,.5)}
+nav a{font-size:.9rem}
+nav a:hover{color:var(--blue);text-decoration:underline}
+header{background:#000;text-align:center;padding:56px 20px;box-shadow:inset 0 -50px 50px var(--bg);display:grid;gap:14px;justify-items:center}
+h1{font-size:3.5rem;font-weight:900;line-height:1.1}
+header p{font-size:1.3rem}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #333;border-radius:4px;background:var(--card);color:#fff}
+header input{max-width:420px}
+.wrap{padding:30px 5%}
+h2{font-size:1.3rem;font-weight:500;color:#e5e5e5;border-left:4px solid var(--blue);padding-left:8px;margin-bottom:15px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:15px;margin-bottom:40px}
+.t{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;min-height:150px;padding:15px;background:var(--card);border:1px solid #333;border-radius:8px;transition:transform .3s,box-shadow .3s}
+a.t:hover{transform:scale(1.03);border-color:var(--blue);box-shadow:0 0 15px rgba(0,113,235,.6)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.t b{display:block;margin-bottom:4px}
+.d{color:var(--gray);font-size:.9rem}
+.s{align-self:flex-start;background:var(--blue);border-radius:4px;padding:6px 12px;font-size:.85rem;font-weight:700}
+div.t{border-style:dashed}
+div.t .s{background:none;border:1px solid rgba(255,215,0,.35);color:#ffd700}
+.buzon{max-width:720px;margin:0 auto;display:grid;gap:12px}
+.buzon label{display:grid;gap:4px;font-weight:700}
+textarea{min-height:120px;resize:vertical}
+#enviar{justify-self:start;padding:12px 30px;border-radius:4px;background:var(--blue);font-weight:700}
+#enviar:not([href]){opacity:.5}
+footer{margin-top:40px;padding:40px 5%;border-top:8px solid #222;text-align:center;color:var(--gray);font-size:.9rem}
+footer a{text-decoration:underline}
+[hidden]{display:none!important}
+@media (max-width:640px){nav{justify-content:center}nav strong{margin:0;width:100%;text-align:center;font-size:1.3rem}h1{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){.t{transition:none}a.t:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Entalpia">
+  <strong>ENTALPIA: Learning Lab</strong>
+  <a href="https://desarrollosdeia.org/Modales%20Plataforma/ModalDeCursosPerfilAcademico_V1.html" target="_blank" rel="noopener">Campus</a>
+  <a href="https://desarrollosdeia.org/Modales%20Plataforma/modal_catalogovr.html" target="_blank" rel="noopener">Mundo Virtual</a>
+  <a href="https://desarrollosdeia.org/Modales%20Plataforma/modal_network.html" target="_blank" rel="noopener">Psinapsis</a>
+  <a href="https://desarrollosdeia.org/Modales%20Plataforma/modal_precios.html" target="_blank" rel="noopener">Planes</a>
+  <a href="https://desarrollosdeia.org/Modales%20Plataforma/interfazDeOpcionInicio.html" target="_blank" rel="noopener">Labs</a>
+</nav>
+<header>
+  <div><h1>Panel Pioneer’s</h1><p>Precisión que genera potencia. Accesos de tu cuenta entalpialabs.org</p></div>
+  <input id="q" type="search" placeholder="Buscar herramienta" aria-label="Buscar herramienta">
+</header>
+<main class="wrap">
+<div id="panel"></div>
+<p id="none" hidden style="margin-top:28px">Ninguna herramienta coincide. Prueba con otra palabra.</p>
+<div class="buzon">
+  <h2>Buzón de sugerencias, quejas y reclamos</h2>
+  <p class="d">Se abre un borrador en Gmail para que lo revises y lo envíes. No es anónimo: llega con tu correo.</p>
+  <label>Tipo<select id="tipo"><option>Sugerencia</option><option>Queja</option><option>Reclamo</option></select></label>
+  <label>Asunto<input id="asunto" maxlength="120"></label>
+  <label>Mensaje<textarea id="mensaje" maxlength="1500"></textarea></label>
+  <a id="enviar" target="_blank" rel="noopener">Preparar correo</a>
+</div>
+</main>
+<footer>El ingreso a cada recurso lo controlan los permisos de tu cuenta Google Workspace.<br>¿Preguntas? Llama al <a href="tel:+573042214098">+57 304-221-4098</a>. <a href="https://desarrollosdeia.org/" target="_blank" rel="noopener">Volver a desarrollosdeia.org</a></footer>
+<script>
+// Pega aquí las direcciones que faltan (entre las comillas vacías).
+const GRUPOS = [
+ ["Comunicación", [
+  ["Correo corporativo","Buzón @entalpialabs.org","https://mail.google.com/a/entalpialabs.org"],
+  ["Canal Ws","Avisos y novedades del equipo","https://whatsapp.com/channel/0029Vb7wyllCHDybW01hpr2K"],
+  ["Canal de YouTube","Canal institucional","https://www.youtube.com/channel/UCi2vuDM7xsn4WlyTQhDH7hA"],
+  ["Reuniones","Videollamadas en Google Meet","https://meet.google.com"]]],
+ ["Trabajo", [
+  ["Drive corporativo","Hasta 100 GB, gestionado con IA","https://drive.google.com/a/entalpialabs.org"],
+  ["Software de modelado","Diseño, modelado y simulación","https://desarrollosdeia.org/Modales%20Plataforma/tjt_dise%C3%B1omodeladosimulacion.html"],
+  ["Calendario","Agenda y entregas","https://calendar.google.com/a/entalpialabs.org"]]],
+ ["Formación", [
+  ["Academia","Cursos en Google Classroom","https://classroom.google.com"]]],
+ ["Gestión", [
+  ["ERP","Extensiones ERP y CRM","https://desarrollosdeia.org/Modales%20Plataforma/modal_extensiones_interfazdeopciondeiniciov1.html"],
+  ["Soporte","ingenieriaiacol@gmail.com","https://mail.google.com/mail/?view=cm&fs=1&to=ingenieriaiacol@gmail.com&su=Soporte%20Pioneer%27s"],
+  ["Administración","Usuarios y permisos, solo administradores","https://admin.google.com"]]]
+];
+const panel = document.getElementById("panel");
+panel.innerHTML = GRUPOS.map(([g,items]) => `<section><h2>${g}</h2><ul>${items.map(([n,d,u]) => {
+  const inner = `<span><b>${n}</b><span class="d">${d}</span></span><span class="s">${u ? "Abrir" : "Falta el enlace"}</span>`;
+  return `<li>${u ? `<a class="t" href="${u}" target="_blank" rel="noopener">${inner}</a>` : `<div class="t">${inner}</div>`}</li>`;
+}).join("")}</ul></section>`).join("");
+// Dirección que recibe el buzón.
+const BUZON = "pqrs@entalpialabs.org";
+const $ = id => document.getElementById(id);
+function armar(){
+  const msg = $("mensaje").value.trim(), a = $("enviar");
+  if (!msg) return a.removeAttribute("href");
+  const su = `[${$("tipo").value}] ${$("asunto").value.trim() || "Sin asunto"}`;
+  a.href = "https://mail.google.com/mail/?view=cm&fs=1&" + new URLSearchParams({to: BUZON, su, body: msg});
+}
+["tipo","asunto","mensaje"].forEach(id => $(id).addEventListener("input", armar));
+const norm = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+document.getElementById("q").addEventListener("input", e => {
+  const q = norm(e.target.value.trim()); let total = 0;
+  panel.querySelectorAll("section").forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll("li").forEach(li => { li.hidden = !norm(li.textContent).includes(q); if (!li.hidden) n++; });
+    sec.hidden = !n; total += n;
+  });
+  document.getElementById("none").hidden = total > 0;
+});
+</script>
+</body>
+</html>
