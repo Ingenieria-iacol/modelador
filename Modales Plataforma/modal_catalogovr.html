@@ -188,7 +188,7 @@ function vrBusy(msg){
   l.classList.remove('hide', 'err'); l.querySelector('.spinner').style.display = '';
   document.getElementById('load-msg').textContent = msg; document.getElementById('load-retry').hidden = true;
 }
-addEventListener('error', function (e){ var isScript = e.target && e.target.tagName === 'SCRIPT'; if (!(e instanceof ErrorEvent) && !isScript) return; if (!window.__vrBoot.ok) vrFail('No se pudo iniciar el Mundo Virtual.<br><small style="opacity:.7">' + String(e.message || 'Error al cargar los componentes 3D').replace(/</g, '&lt;') + '</small>'); }, true);
+addEventListener('error', function (e){ var isScript = e.target && e.target.tagName === 'SCRIPT'; if (isScript && e.target.hasAttribute('data-opcional')) return; if (!(e instanceof ErrorEvent) && !isScript) return; if (!window.__vrBoot.ok) vrFail('No se pudo iniciar el Mundo Virtual.<br><small style="opacity:.7">' + String(e.message || 'Error al cargar los componentes 3D').replace(/</g, '&lt;') + '</small>'); }, true);
 addEventListener('unhandledrejection', function (e){ if (!window.__vrBoot.ok) vrFail('No se pudo iniciar el Mundo Virtual.<br><small style="opacity:.7">' + String(e.reason && e.reason.message || e.reason || '').replace(/</g, '&lt;') + '</small>'); });
 /* solo cuenta el tiempo con la pestaña visible (en segundo plano el navegador pausa la animación) */
 (function (){ var t = 0; var iv = setInterval(function (){
@@ -197,6 +197,9 @@ addEventListener('unhandledrejection', function (e){ if (!window.__vrBoot.ok) vr
 }, 1000); })();
 </script>
 
+<!-- Piezas y equipos realistas: los mismos módulos que compila Isoflux. Si no cargan, el recorrido usa sus modelos simples. -->
+<script defer data-opcional src="../AppsPlataforma/CadgasV2/isoflux-src/modules/v167_equipos3d.js"></script>
+<script defer data-opcional src="../AppsPlataforma/CadgasV2/isoflux-src/modules/v168_render3d.js"></script>
 <script type="module" onerror="vrFail('No se pudieron descargar los componentes 3D. Revisa tu conexión y vuelve a intentarlo.')">
 import * as THREE from 'three';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
@@ -1254,11 +1257,14 @@ async function gunz(b){
 
 /* --- Catálogos de Isoflux (mismos nombres y colores) --- */
 const DM = { '1/4': 6.35, '3/8': 9.53, '1/2': 12.7, '5/8': 15.88, '3/4': 19.05, '1': 25.4, '1 1/4': 31.75, '1 1/2': 38.1, '2': 50.8, '2 1/2': 63.5, '3': 76.2, '4': 101.6 };
-const MC = { 'PE-AL-PE': '#8fd0ff', 'Acero al carbón': '#9fb3c8', 'Acero galvanizado': '#3ee0d0', 'Polietileno': '#fdd835', 'Cobre rígido': '#c98a4b', 'Cobre flexible': '#e0b07a' };
-const TY = { te: 'Nodo / te', valvula: 'Válvula', regulador: 'Regulador', manometro: 'Manómetro', medidor: 'Medidor', consumo: 'Punto de consumo', tanque: 'Tanque', brida: 'Brida', union_u: 'Unión universal', union: 'Unión', reduccion: 'Reducción', ptopres: 'Punto de control de presión', transicion: 'Transición (elevador PE)', term_m: 'Terminal macho', term_h: 'Terminal hembra', flexible: 'Conector flexible' };
+const MC = { 'PE-AL-PE': '#8fd0ff', 'Acero al carbón': '#9fb3c8', 'Acero galvanizado': '#3ee0d0', 'Polietileno': '#fdd835', 'Cobre rígido': '#c98a4b', 'Cobre flexible': '#e0b07a', 'Acero inoxidable': '#d5d9dd' };
+const TY = { te: 'Nodo / te', valvula: 'Válvula', regulador: 'Regulador', manometro: 'Manómetro', medidor: 'Medidor', consumo: 'Punto de consumo', tanque: 'Tanque', brida: 'Brida', union_u: 'Unión universal', union: 'Unión', reduccion: 'Reducción', ptopres: 'Punto de control de presión', transicion: 'Transición (elevador PE)', term_m: 'Terminal macho', term_h: 'Terminal hembra', coupling: 'Coupling (copla)', filtro_y: 'Filtro en Y', multivalvula: 'Multiválvula de tanque GLP', val_sismica: 'Válvula de corte sísmico', electrocorrector: 'Electrocorrector de volumen', tee_red: 'Tee reducida', filtro_cart: 'Filtro de cartucho', filtro_sep: 'Filtro separador', alivio: 'Válvula de alivio (PSV)', vaporizador: 'Vaporizador GLP', tapon_m: 'Tapón macho', tapon_h: 'Tapón hembra', con_ciego: 'Conector ciego', brida_ciega: 'Brida ciega', flexible: 'Conector flexible', sen_temp: 'Sensor de temperatura', sen_cau: 'Sensor de caudal', sen_pre: 'Sensor de presión', sen_vel: 'Sensor de velocidad', sen_otro: 'Sensor (otra magnitud)' };
 const PALETA = ['#e50914', '#3d8bff', '#1fae6b', '#f2a516', '#a855f7', '#14b8a6', '#ec4899', '#f97316', '#84cc16', '#06b6d4', '#eab308', '#8b5cf6'];
 const OBRA_COL = { 'Nueva': '#34d17a', 'Existente': '#9aa3ad', 'Reparación': '#f2a516', 'Reparacion': '#f2a516', 'Retiro': '#e5484d', 'Desmonte': '#e5484d' };
 const nf = (v, d = 0) => Number(v).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+/* Modelos realistas de Isoflux (no en equipos con poca memoria) */
+const RD = !LOW_MEM && window.ISO_RENDER && window.ISO_RENDER.geometria ? window.ISO_RENDER : null;
+if (RD) for (const k of Object.keys(RD.TUB)) MC[k] = `rgb(${RD.colorTubo(k).join(',')})`;
 function diaMM(d){
   if (DM[d]) return DM[d];
   const s = String(d || '').replace(/["”]/g, '').replace('½', ' 1/2').replace('¾', '3/4').replace('¼', '1/4').replace(/\s+/g, ' ').trim();
@@ -1307,7 +1313,7 @@ function preparePlan(d, meta){
   return {
     meta: Object.assign({ nombre: pj.nombre || 'Plano Isoflux', proyecto: pj.cliente || '', codigo: pj.codigo || '' }, meta || {}),
     nodes, pipes, byId, adj, sectors, count,
-    anns: Array.isArray(d.anns) ? d.anns : [], fondos: Array.isArray(d.fondos) ? d.fondos : [], vista: d.vista || null,
+    anns: Array.isArray(d.anns) ? d.anns : [], fondos: Array.isArray(d.fondos) ? d.fondos : [], vista: d.vista || null, calculo: d.calculo || null,
     floorY: Math.min(0, ...ys), labels: 'comp', spin: false,
     box: bboxOf(nodes), len: pipes.reduce((t, p) => t + p._len, 0),
     cur: sectors.length > 1 ? -1 : 0, mode: 'maqueta', color: 'material'
@@ -1478,6 +1484,114 @@ const modelo = k => GEO[k] || (GEO[k] = (k.startsWith('eq:') ? modeloEquipo(EQUI
 const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 18, 1, true);
 const unitSph = new THREE.SphereGeometry(1, 18, 12);
 
+/* --- Piezas realistas: misma geometría, material y unión que el dibujo de Isoflux --- */
+const GEO3 = new Map();
+let MAT3 = null;
+function matPieza(){
+  if (MAT3) return MAT3;
+  const hoja = texFrom(RD.hoja(), true); hoja.flipY = false; hoja.anisotropy = 4;
+  const m = MAT3 = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, envMap: studioEnv(), envMapIntensity: 1.3 });
+  m.onBeforeCompile = sh => {   // metal, rugosidad, sombra de contacto y rótulos vienen por vértice
+    sh.uniforms.hoja = { value: hoja };
+    sh.vertexShader = 'attribute vec3 mra; attribute vec2 rot; varying vec3 vMra; varying vec2 vRot;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMra = mra; vRot = rot;');
+    sh.fragmentShader = 'uniform sampler2D hoja; varying vec3 vMra; varying vec2 vRot;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n if (vRot.x >= 0.0) diffuseColor.rgb = texture2D(hoja, vRot).rgb;\n diffuseColor.rgb = min(diffuseColor.rgb, vec3(1.0)) * mix(0.35, 1.0, vMra.z);')
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vMra.y;')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vMra.x * 0.72;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if (vColor.r > 1.0) totalEmissiveRadiance += vec3(0.9, 0.16, 0.02);');
+  };
+  return m;
+}
+function geoPieza(k, f){
+  let g = GEO3.get(k); if (g) return g;
+  const { v, idx } = RD.geometria(f), n = v.length;
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), mra = new Float32Array(n * 3), rot = new Float32Array(n * 2);
+  v.forEach((q, i) => { for (let j = 0; j < 3; j++){ pos[i * 3 + j] = q[j]; nor[i * 3 + j] = q[3 + j]; col[i * 3 + j] = q[6 + j]; }
+    mra[i * 3] = q[9]; mra[i * 3 + 1] = q[10]; mra[i * 3 + 2] = q[12]; rot[i * 2] = q[13]; rot[i * 2 + 1] = q[14]; });
+  const I = new Uint32Array(idx);
+  for (let t = 0; t < I.length; t += 3){   // cada triángulo mira hacia donde apunta su normal
+    const a = v[I[t]], b = v[I[t + 1]], c = v[I[t + 2]], x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const d = (x[1] * y[2] - x[2] * y[1]) * (a[3] + b[3] + c[3]) + (x[2] * y[0] - x[0] * y[2]) * (a[4] + b[4] + c[4]) + (x[0] * y[1] - x[1] * y[0]) * (a[5] + b[5] + c[5]);
+    if (d < 0){ const z = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = z; }
+  }
+  g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('mra', new THREE.BufferAttribute(mra, 3)); g.setAttribute('rot', new THREE.BufferAttribute(rot, 2)); g.setIndex(new THREE.BufferAttribute(I, 1));
+  g.computeBoundingBox(); g.computeBoundingSphere(); GEO3.set(k, g); return g;
+}
+/* lo que los modelos consultan en Isoflux: red, diámetros, gas y unión de cada tubería */
+function contextoRD(){
+  RD.hoja();
+  const union = p => { const m = p.mat || '', d = diaMM(p.dia); return p.union || (/galvaniz/.test(m) ? 'Roscada' : /carbón/.test(m) ? (d > 50.8 ? 'Soldada (arco / oxiacetilénica)' : 'Roscada') : /inoxidable|PE-AL-PE/.test(m) ? 'Prensada (press-fit)' : /Cobre rígido/.test(m) ? 'Soldada por capilaridad (cobre)' : /Cobre flexible/.test(m) ? 'Abocinada (flare)' : /Polietileno/.test(m) ? (d <= 63 ? 'Electrofusión' : 'Termofusión') : 'Roscada'); };
+  Object.assign(window, { dmm: diaMM, pw: p => diaMM(p.dia), ADJ: id => PLAN.adj.get(String(id)) || [], N: id => PLAN.byId.get(String(id)), CF: PLAN.calculo || {}, INST33: { unionDe: union } });
+}
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+/* ejes de la pieza: u = sentido del flujo, up = arriba, w = frente (hacia fuera de la red) */
+function marcoRD(n, o, centro){
+  const u = RD.eje(n), vert = Math.abs(u[1]) > 0.9, fuera = w => w[0] * (n.x - centro.x) + w[2] * (n.z - centro.z) < 0;
+  if (o.libre || (o.pie && vert)){ const w = fuera([0, 0, 1]) ? [0, 0, -1] : [0, 0, 1]; return { u: cruz([0, 1, 0], w), up: [0, 1, 0], w }; }
+  if (vert) return { u, up: [0, 0, 1], w: cruz(u, [0, 0, 1]) };
+  let w = unit(cruz(u, [0, 1, 0])), a = u; const up = cruz(w, u);
+  if (o.frente && fuera(w)){ w = w.map(x => -x); a = u.map(x => -x); }
+  return { u: a, up, w };
+}
+/* n → { k, f, u, up, w, s, corte } en metros; corte = cuánto se acorta cada tubería. null: usa el modelo simple */
+function piezaRD(n, ps, rOf, centro){
+  const otro = p => PLAN.byId.get(String(String(p.a) === String(n.id) ? p.b : p.a)), sp = n.sp || {};
+  const T = ps.map(p => { const o = otro(p), d = RD.vec(n, o), L = Math.hypot(...d) || 1e-4; return { p, L, d: d.map(x => x / L), r: rOf(p) }; });
+  const rm = T.length ? Math.max(...T.map(t => t.r)) : rOf({ dia: '3/4' }), t0 = T.find(t => t.r === rm), corte = new Map();
+  const mt = p => { const c = _c.set(pipeColor(p)), m = esMetal(p.mat); return [[c.r, c.g, c.b], m ? 0.83 : 0.07, m ? 0.32 : 0.48, 0]; };   // el arranque de tubo iguala al tramo
+  const base = { up: [0, 1, 0], corte };
+  const hor = (sg) => { if (t0){ const h = Math.hypot(t0.d[0], t0.d[2]); if (h > 1e-3) return [sg * t0.d[0] / h, 0, sg * t0.d[2] / h]; } return [1, 0, 0]; };
+  if (n.type === 'te' || (n.type === 'tee_red' && T.length > 2)){
+    if (T.length < 2) return null;
+    const p0 = t0.p; let emp = false;
+    if (T.length === 2 && n.type === 'te' && punto(T[0].d, T[1].d) < -0.99){
+      const [a, b] = ps; if (a.mat === b.mat && a.dia === b.dia && RD.sisDe(a) === RD.sisDe(b)) return null;
+      emp = true;
+    }
+    const red = n.type === 'tee_red', sF = red ? RD.conSisT(sp.conx) : '', s0 = sF || RD.sisDe(p0), fm = red ? RD.cuerpoDe(sp, '', RD.famDe(p0.mat, s0)) : RD.famDe(p0.mat, s0);
+    const E = T.map(t => { const s = sF || RD.sisDe(t.p), l = +Math.min(emp ? 1.5 : 2.3, 0.45 * t.L / rm).toFixed(1); corte.set(t.p.id, l * rm);
+      return { d: t.d.map(x => +x.toFixed(3)), l, x: +Math.min(l + 3, t.L / rm * 0.5).toFixed(1), r: +(t.r / rm).toFixed(2), s, m: t.p.mat, tr: RD.adaptador(p0.mat, s0, t.p.mat, s) || undefined, mt: mt(t.p) }; });
+    return { ...base, k: 'F' + s0 + fm + JSON.stringify(E), f: b => { RD.accesorio(b, E, fm, s0); E.forEach(e => b.en([0, 0, 0], e.d, () => b.torno([[e.l - 0.5, e.r], [Math.max(e.x, e.l), e.r]], e.mt))); }, u: [1, 0, 0], w: [0, 0, 1], s: rm };
+  }
+  if (n.type === 'flexible'){
+    if (!T.length) return null;
+    const hl = +Math.min(6.4, ...T.map(t => 0.45 * t.L / rm)).toFixed(1); if (hl < 1.2) return null;
+    const t = sp.tipo || RD.FLEX[0], e = sp.ext || 'Macho – Hembra', sg = /Tubing/.test(t) || Math.abs(t0.d[1]) > 0.5 ? 0 : +Math.min(1.5, hl * 0.13).toFixed(1);
+    T.forEach(t => corte.set(t.p.id, hl * rm));
+    return { ...base, ...marcoRD(n, {}, centro), k: 'flex|' + t + hl + e + sg, f: b => RD.flexible(b, t, hl, e, sg), s: rm };
+  }
+  if (n.type === 'tanque'){
+    const r = sp.rec || {}, g = RD.gas(), tt = sp.tipo || '';
+    if (/cilindros|criog/i.test(tt)){
+      const cr = /criog/i.test(tt), o2 = g !== 'N2' && g !== 'AIRE', nn = Math.max(2, Math.min(8, Math.round((+sp.ncil || 8) / 2))), u = hor(1);
+      return { ...base, k: 'TX' + cr + o2 + nn, f: b => cr ? RD.criogenico(b, o2) : RD.manifold(b, o2, nn), u, w: cruz(u, [0, 1, 0]), s: 1, piso: true };
+    }
+    const [D, L] = RD.medTanque(r, sp.vapor || {}), l = +(L / (D / 2)).toFixed(1), h = +(+r.hbase > 0 ? Math.min(2, r.hbase / (D / 2)) : 0.55).toFixed(2);
+    if (/Vertical/i.test(r.ori || '')) return { ...base, k: 'TV' + l, f: b => RD.tanqueV(b, l), u: [1, 0, 0], w: [0, 0, 1], s: D / 2, piso: true };
+    let fx = 0, fz = 0; T.forEach(t => { const q = Math.hypot(t.d[0], t.d[2]); if (q > 1e-3){ fx += t.d[0] / q; fz += t.d[2] / q; } });
+    const az = (Math.hypot(fx, fz) > 1e-3 ? Math.atan2(fx, -fz) : 0) + (+r.az || 0) * Math.PI / 180, u = [Math.cos(az), 0, Math.sin(az)];
+    return { ...base, k: 'T' + l + '|' + h + g, f: b => RD.tanque(b, l, h, g), u, w: cruz(u, [0, 1, 0]), s: D / 2, piso: true };
+  }
+  if (n.type === 'consumo'){
+    const e = RD.equipo(n.eq);
+    if (e){
+      let u = hor(-1); const a = (+n.eq.rot || 0) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a); if (a) u = [u[0] * c - u[2] * q, 0, u[0] * q + u[2] * c];
+      return { ...base, k: e.k + '|' + rm.toFixed(4), f: b => { e.f(b); RD.racor(b, rm); }, u, w: cruz(u, [0, 1, 0]), s: 1, piso: true, pared: e.t === 'paso', eq: e };
+    }
+  }
+  const m = RD.modelo(n); if (!m) return null;
+  const o = m[2] || {}, M = marcoRD(n, o, centro), kk = rm / 3.1 * (n.type === 'consumo' ? (/^Toma/.test((n.eq || {}).nombre || '') ? 1.6 : 1.15) : 1), J = [], cn = RD.conDe(n), bo = /Bridada/.test(cn) ? 'b' : /Roscada/.test(cn) ? 'r' : cn ? 's' : o.boca || 0;
+  if (!o.libre) for (const t of T){   // las piezas de pie libre van sobre la tubería, que sigue de largo
+    const e = punto(t.d, M.u), x1 = Math.min(19, t.L / kk * 0.5), r = +(t.r / kk).toFixed(2); if (Math.abs(e) < 0.97 || x1 <= 9) continue;
+    J.push([Math.sign(e), +x1.toFixed(1), r, mt(t.p), bo && x1 >= 17.5 ? (RD.conSis(cn, t.p) || RD.sisDe(t.p)) : 0, t.p.mat]); corte.set(t.p.id, (x1 - 0.5) * kk);
+  }
+  return { ...base, ...M, k: m[0] + bo + JSON.stringify(J), f: b => { m[1](b); J.forEach(([e, L, r, c, si, mm]) => { if (si) RD.enEscala(b, 9, e, r, r, q => RD.unir(q, si, mm, { hex: bo === 'r', brida: bo === 'b' })); b.en([0, 0, 0], e > 0 ? 'x' : '-x', () => b.torno([[si ? 9 : 7.5, r], [L, r]], c)); }); }, s: kk };
+}
+
 /* --- Escena del plano --- */
 const planView = new THREE.Group(); planView.visible = false; scene.add(planView);          // mesa (maqueta)
 const TABLE_H = 0.82, TABLE_R = 1.3;
@@ -1512,6 +1626,7 @@ function disposePlanMeshes(){
   for (const m of [...planContent.children]) planContent.remove(m);
   planPickables.length = 0;
 }
+function medidasEq(n){ const e = RD && RD.equipo(n.eq); return e ? e : equipoDe(n); }
 function planSet(){
   if (!PLAN) return { nodes: [], pipes: [], box: new THREE.Box3() };
   if (PLAN.cur < 0) return { nodes: PLAN.nodes, pipes: PLAN.pipes, box: PLAN.box };
@@ -1595,6 +1710,7 @@ function fondosMundo(){
 /* --- Construcción del plano --- */
 function buildPlan(){
   disposePlanMeshes();
+  if (RD && PLAN) contextoRD();
   const set = planSet(); const nodes = set.nodes, pipes = set.pipes, real = PLAN.mode === 'real';
   const FL = PLAN.floorY;
   // caja de encuadre: red + fondos (el plano del arquitecto da el contexto)
@@ -1602,7 +1718,7 @@ function buildPlan(){
   const todo = PLAN.cur < 0 || PLAN.sectors.length <= 1, fondos = todo ? fondosMundo() : [];
   fondos.forEach(o => o.corners.forEach(([x, z]) => fit.expandByPoint(tmpV.set(x, FL, z))));
   for (const n of nodes){   // los equipos y tanques ocupan espacio más allá de su nodo
-    if (n.type === 'consumo'){ const e = equipoDe(n); fit.expandByPoint(tmpV.set(n.x + e.D + 0.1, FL + e.H, n.z + e.W)); fit.expandByPoint(tmpV.set(n.x - e.D - 0.1, FL, n.z - e.W)); }
+    if (n.type === 'consumo'){ const e = medidasEq(n); fit.expandByPoint(tmpV.set(n.x + e.D + 0.1, FL + e.H, n.z + e.W)); fit.expandByPoint(tmpV.set(n.x - e.D - 0.1, FL, n.z - e.W)); }
     if (n.type === 'tanque'){ fit.expandByPoint(tmpV.set(n.x + 2.8, n.y + 0.7, n.z + 2.8)); fit.expandByPoint(tmpV.set(n.x - 2.8, FL, n.z - 2.8)); }
   }
   const size = fit.getSize(new THREE.Vector3()), center = fit.getCenter(new THREE.Vector3());
@@ -1620,8 +1736,13 @@ function buildPlan(){
 
   /* 1) codos y recortes en nodos de paso (te con 2 tubos no alineados) */
   const trim = new Map(); const elbows = { true: [], false: [] }, joints = [];
+  const reales = new Map(), centroRed = set.box.getCenter(new THREE.Vector3());
   for (const n of nodes){
     const ps = (PLAN.adj.get(String(n.id)) || []).filter(p => inSet.has(p));
+    if (RD){
+      try { const q = piezaRD(n, ps, rOf, centroRed); if (q){ q.g = geoPieza(q.k, q.f); reales.set(n, q); q.corte.forEach((c, id) => trim.set(id + '|' + n.id, c)); continue; } }
+      catch (e){ console.warn('Pieza simple para', n.type, e.message); }
+    }
     if (n.type !== 'te' || !ps.length) continue;
     if (ps.length === 1){ joints.push({ n, p: ps[0], r: rOf(ps[0]) * 1.02 }); continue; }
     if (ps.length >= 3){ joints.push({ n, p: ps[0], r: Math.max(...ps.map(rOf)) * 1.35, tee: true }); continue; }
@@ -1673,7 +1794,18 @@ function buildPlan(){
   const inst = new Map();   // clave de modelo → [{ m4, n }]
   const push = (key, m4, n) => { (inst.get(key) || inst.set(key, []).get(key)).push({ m4: m4.clone(), n }); };
   const etiquetas = [];
-  const centroRed = set.box.getCenter(new THREE.Vector3());
+  const tallos = [];   // bajantes entre la tubería y la toma del tanque o equipo apoyado en el piso
+  for (const [n, q] of reales){
+    let dy = 0;
+    if (q.piso){ const b = n.y + q.g.boundingBox.min.y * q.s - FL; if (b < -0.01 || (b > 0.01 && b < 0.6 && !q.pared)) dy = -b; if (Math.abs(dy) > 0.02) tallos.push({ n, dy }); }
+    _bm.makeBasis(_bx.fromArray(q.u), _by.fromArray(q.up), _bz.fromArray(q.w)); _q.setFromRotationMatrix(_bm);
+    _m.compose(_p.set(n.x, n.y + dy, n.z), _q, _s.setScalar(q.s)); push('rd:' + q.k, _m, n); q.dy = dy;
+  }
+  for (const { n, dy } of tallos){
+    const p = (PLAN.adj.get(String(n.id)) || [])[0]; if (!p) continue;
+    const r = rOf(p), t = new THREE.Mesh(unitCyl, new THREE.MeshStandardMaterial({ color: pipeColor(p), metalness: esMetal(p.mat) ? 0.6 : 0.05, roughness: 0.35, envMap: studioEnv() }));
+    t.position.set(n.x, n.y + dy / 2, n.z); t.scale.set(r, Math.abs(dy) + r, r); t.userData.ownMat = true; add(t);
+  }
   for (const n of nodes){
     if (n.type === 'te') continue;
     const ps = PLAN.adj.get(String(n.id)) || [];
@@ -1684,7 +1816,10 @@ function buildPlan(){
     // frente horizontal (se aleja de la acometida)
     const fr = ax.clone(); fr.y = 0; if (fr.lengthSq() < 1e-6){ fr.set(n.x - centroRed.x, 0, n.z - centroRed.z); if (fr.lengthSq() < 1e-6) fr.set(1, 0, 0); } fr.normalize();
     let top = 0.12 * sOf(n), key = null;
-    if (n.type === 'consumo'){
+    const real3 = reales.get(n);
+    if (real3){
+      const b = real3.g.boundingBox, v = Math.abs(real3.up[1]) > 0.5 ? b.max.y : Math.max(b.max.x, b.max.z); top = real3.dy + v * real3.s;
+    } else if (n.type === 'consumo'){
       const e = equipoDe(n), ke = 1, base = (n.y - FL > 0.25 && n.y - FL < e.H + 0.5) ? FL : n.y - e.H * ke / 2;
       basisQuat(fr, _q); _m.compose(_p.copy(P0).addScaledVector(fr, 0.04 * ke).setY(base), _q, _s.setScalar(ke)); push('eq:' + e.k, _m, n);
       // conexión desde el nodo hasta el equipo
@@ -1704,7 +1839,7 @@ function buildPlan(){
     etiquetas.push({ pos: P0.clone().setY(n.y + top + LH * 0.25), t1: n.tag || n.id, t2, col: COLS_TIPO[n.type] || '#8fd0ff', n });
   }
   for (const [key, list] of inst){
-    for (const part of modelo(key)){
+    for (const part of key.startsWith('rd:') ? [{ m: matPieza, g: GEO3.get(key.slice(3)) }] : modelo(key)){
       const im = new THREE.InstancedMesh(part.g, part.m(), list.length); im.userData.pick = [];
       list.forEach((it, i) => { im.setMatrixAt(i, it.m4); im.userData.pick[i] = { k: 'n', o: it.n }; });
       im.instanceMatrix.needsUpdate = true; im.userData.own = false; im.castShadow = !LOW_MEM; im.receiveShadow = true;

@@ -109,9 +109,16 @@ window.bom=function(){
  L.forEach(r=>{const i=r.spec.indexOf(M1);if(i<0)return;const m=/\u0001(\w+)/.exec(r.spec)[1];r.name=MARCAS[m];r.spec=r.spec.replace(' · '+M1+m,'');r.k=clave(r);});
  const X=[];T.filter(vis).forEach(n=>{const obra=n.obra||'Nueva',nw=obra==='Nueva',e=n.eq,s=n.sp||{},r={cat:'Equipos',name:e.nombre,spec:J([+e.qlm>0?e.qlm+' L/min':'caudal sin definir',gasToma(n),e.p,dato(s.ut)]),q:1,u:'u',refs:[n.tag],nw,est:obra};r.k=clave(r);const y=X.find(z=>z.k===r.k);if(y){y.q++;y.refs.push(n.tag);}else X.push(r);});
  if(X.length){let i=-1;L.forEach((r,j)=>{if(/^(Tubería|Accesorios|Componentes|Equipos)$/.test(r.cat))i=j;});L.splice(i+1,0,...X);}
+ adaptadores(L,vis);
  if(!VIEJO&&S.prices&&Object.keys(S.prices).length&&L.some(r=>S.prices[r.k]==null))precios(L);
  return L;
 };
+/* adaptadores de transición: los mismos que muestra el dibujo donde se encuentran tuberías de distinto material o unión.
+   Si un componente (transición, válvula, brida…) ya está en ese punto, no se suma nada: la pieza es él */
+const corta=p=>`${p.mat} (${(R3.NOMS[R3.sisDe(p)]||'').replace(/ por capilaridad| \(flare\)/,'').toLowerCase()})`;
+function adaptadores(L,vis){const X=[];S.nodes.filter(vis).forEach(n=>{let T=[];try{T=R3.transiciones(n);}catch(e){}if(!T.length)return;const nw=ADJ(n.id).some(p=>p.obra!=='Existente');
+  T.forEach(({p,p0})=>{const r={cat:'Accesorios',name:'Adaptador de transición',spec:`Ø ${p.dia}" ${corta(p0)} × ${corta(p)}`,q:1,u:'u',refs:n.tag?[n.tag]:[],nw,est:nw?'Nueva':'Existente'};r.k=clave(r);const y=X.find(z=>z.k===r.k);if(y){y.q++;if(n.tag&&!y.refs.includes(n.tag))y.refs.push(n.tag);}else X.push(r);});});
+ if(!X.length)return;let i=L.findIndex(r=>r.cat==='Accesorios'&&r.name.localeCompare('Adaptador de transición')>0);if(i<0){i=0;L.forEach((r,j)=>{if(/^(Tubería|Accesorios)$/.test(r.cat))i=j+1;});}L.splice(i,0,...X);}
 /* un renglón que cambió de descripción hereda el precio que ya tenía; el precio anterior no se borra */
 function precios(L){let V;VIEJO=true;try{V=bom0();}catch(e){return;}finally{VIEJO=false;}
  const K=new Set(L.map(r=>r.k)),KV=new Set(V.map(r=>r.k)),sob=V.filter(r=>!K.has(r.k)&&S.prices[r.k]!=null),us=new Set();
@@ -146,6 +153,14 @@ if(window.ELEMICO){const f=ELEMICO.svgFor,g=ELEMICO.nombre;
 function acc(o){const L=ADJ(o.id);if(!L.length)return'Nodo';if(L.length===1)return'Extremo de tubería';if(L.length>3)return'Cruz';if(L.length===3)return L.some(p=>p.dia!==L[0].dia)?'Tee reducida':'Tee';
  const v=L.map(p=>dirv(o,N(p.a===o.id?p.b:p.a))),c=v[0][0]*v[1][0]+v[0][1]*v[1][1]+v[0][2]*v[1][2],g=Math.round(180-Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI);return g>=5?`Codo ${g}°`:L[0].dia!==L[1].dia?'Reducción':L[0].mat!==L[1].mat?'Cambio de material':'Empalme recto';}
 
+/* «Ficha completa» y su PDF: rótulos de la propia ficha y lo que el dibujo resuelve por la tubería */
+window.FICHA170=n=>{const rot={},sp=[],eq=[];try{
+ caja(window.spx(n)||'').querySelectorAll('[data-k^="s_"]').forEach(x=>{const l=x.previousElementSibling;if(l&&l.tagName==='LABEL')rot[x.dataset.k.slice(2)]=l.textContent.trim();});
+ if(n.type==='consumo'&&n.eq){((window.EQATTR||{})[n.eq.nombre]||{f:[]}).f.forEach(f=>{rot[f[0]]=f[1];});const q=R3.equipo(n.eq),f=v=>(+v).toLocaleString('es-CO');if(q)eq.push(['Medidas (ancho × fondo × alto)',`${f(q.W)} × ${f(q.D)} × ${f(q.H)} m`]);}
+ else{const r=res(n),s=n.sp||{};if(n.type==='te'||n.type==='tee_red'){if(n.type==='te')sp.push(['Accesorio',acc(n)]);R3.transiciones(n).forEach(t=>sp.push(['Adaptador de transición',`a ${t.p.mat} Ø ${t.p.dia}"`]));}
+  if(r.cuerpo&&!dato(s.cuerpo))sp.push(['Material del cuerpo',r.cuerpo]);if(r.union&&!/Extremo|Nodo/.test(n.type==='te'?acc(n):''))sp.push(['Unión con el tubo',uneCon(n,r)]);}
+ }catch(e){}return{rot,sp,eq};};
+
 /* ---------- panel ---------- */
 const css=document.createElement('style');css.textContent=`#pp .r170{font-size:12px;line-height:1.5;margin:6px 0 8px;padding:7px 10px;border-radius:9px;background:rgba(90,140,200,.12);border:1px solid rgba(143,201,255,.22)}#pp .r170 b{font-weight:600}
 #pp .a170{font-size:12px;margin:5px 0;padding:6px 9px;border-left:3px solid #ffb020;background:rgba(255,176,32,.1)}#pp .a170 button{margin-top:4px}#pp:has(.p170) .phd .symi{display:none}.pheroicbox .p170,.fheroic24 .p170{display:block;width:150px;height:auto;max-width:100%;margin:auto}`;document.head.appendChild(css);
@@ -162,6 +177,7 @@ function fichaExtra(){
  const ide=sec(pp,/Identificaci/),r=sel.k==='n'?res(o):null;let h='';
  if(sel.k==='p'){h=`<b>${E(o.mat)}</b> Ø ${E(o.dia)}"<br>Unión: <b>${E(R3.NOMS[R3.sisDe(o)]||'—')}</b>`;}
  else if(r.p||r.cuerpo){const c=[];if(o.type==='te')c.push(`<b>${E(acc(o))}</b>${r.cuerpo&&!/Extremo|Nodo|Empalme/.test(acc(o))?' de '+E(min(r.cuerpo)):''}`);else if(o.type==='consumo'&&R3.equipo(o.eq)){const q=R3.equipo(o.eq),f=v=>(+v).toLocaleString('es-CO');c.push(`Medidas: <b>${f(q.W)} × ${f(q.D)} × ${f(q.H)} m</b> (ancho × fondo × alto)`);}else if(r.cuerpo)c.push(`Cuerpo: <b>${E(r.cuerpo)}</b>`);
+  if(o.type==='te'||o.type==='tee_red')R3.transiciones(o).forEach(t=>c.push(`Adaptador de transición a <b>${E(t.p.mat)}</b> Ø ${E(t.p.dia)}"`));
   if(r.p)c.push(`Tubería: <b>${E(r.p.mat)}</b> Ø ${E(r.p.dia)}"`);if(r.union&&!/Extremo|Nodo/.test(o.type==='te'?acc(o):''))c.push(`Unión con el tubo: <b>${E(uneCon(o,r))}</b>`);h=c.join('<br>');}
  if(h){const d=document.createElement('div');d.className='r170';d.innerHTML=h;const ref=pp.querySelector('.phero')||pp.querySelector('.phd');if(ref)ref.after(d);else pp.prepend(d);}
  /* encabezado: el nombre propio de la pieza; el icono pequeño sobra si arriba ya está la pieza 3D */
