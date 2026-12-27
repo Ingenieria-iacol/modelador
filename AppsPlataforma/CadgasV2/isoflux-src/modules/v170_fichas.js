@@ -182,7 +182,7 @@ function fichaExtra(){
  if(h){const d=document.createElement('div');d.className='r170';d.innerHTML=h;const ref=pp.querySelector('.phero')||pp.querySelector('.phd');if(ref)ref.after(d);else pp.prepend(d);}
  /* encabezado: el nombre propio de la pieza; el icono pequeño sobra si arriba ya está la pieza 3D */
  {const t=pp.querySelector('.phd>b');if(t&&pp.querySelector('.p170'))[...t.parentElement.children].forEach(x=>{if(x!==t&&x.querySelector&&(x.matches('svg,img')||x.querySelector('svg,img')))x.style.display='none';});
-  if(t&&sel.k==='n'&&o.type!=='te'){const m=esCen(o)||(o.sp||{}).zona||/Alarma/.test((o.sp||{}).tipo||'')?ELEMICO.nombre(o,'n'):o.type==='consumo'&&o.eq&&o.eq.nombre&&o.eq.nombre!=='Ninguno'?(/^Toma/.test(o.eq.nombre)?'Toma de gas':EQP.limpio(o.eq.nombre)):'';if(m)t.textContent=m+' · '+o.tag;}}
+  if(t&&sel.k==='n'&&o.type!=='te'){const m=esCen(o)||(o.sp||{}).zona||/Alarma/.test((o.sp||{}).tipo||'')?ELEMICO.nombre(o,'n'):o.type==='consumo'&&o.eq&&o.eq.nombre&&o.eq.nombre!=='Ninguno'?(/^Toma/.test(o.eq.nombre)?'Toma de gas':EQP.limpio(o.eq.nombre)):'';if(m)t.textContent=m+' · '+o.tag;else if(o.tag&&o.tag!==o.id&&t.textContent.endsWith('· '+o.id))t.textContent=t.textContent.slice(0,-o.id.length)+o.tag;}}
  if(sel.k!=='n')return;
  /* el material y el diámetro de un componente son los de su tubería */
  const Lp=ADJ(o.id);if(ide&&Lp.length&&o.type!=='te'&&o.type!=='tanque'){const m=ide.querySelector('[data-k="mat"]'),l=m&&m.previousElementSibling;if(l&&l.tagName==='LABEL'&&l.textContent.trim()==='Material')l.textContent='Material de la tubería';
