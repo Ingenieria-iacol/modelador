@@ -162,7 +162,19 @@ const CNX=new Map(),conDe=n=>dato(CNX.get(n.id)||(n.sp||{}).con);
 /* conexión elegida en la ficha → sistema de unión con la tubería */
 const conSis=(c,p)=>/Bridada|Roscada/.test(c)?sisDe(p):/Soldada/.test(c)?(/Cobre/.test(p.mat)?'capilar':'tope'):/Termofus/.test(c)?(sisDe(p)=='termo'?'termo':'electro'):/Prensada/.test(c)?'press':'';
 const conSisT=c=>/Rosc/.test(c=dato(c))?'rosca':/Electro/.test(c)?'electro':/Prensad/.test(c)?'press':/capilar/.test(c)?'capilar':/Sold|tope/.test(c)?'tope':'';
-function modelo(n,PS){const s=n.sp||{},t=n.type,tp=dato(s.tipo),cn=conDe(n),ps=PS||vecinas(n),pm=ps.slice().sort((a,b)=>dmmP(b.dia)-dmmP(a.dia))[0]||{},mt=pm.mat||'',cx=/Bridada/.test(cn)?'Bridada':/Roscada/.test(cn)?'Roscada':dato(s.conx),sp0=pm.mat?sisDe(pm):'rosca',k=(...a)=>t+'|'+a.join('|');switch(t){
+/* Instrumentos y tomas: en obra miden casi lo mismo sobre un tubo de 1" que sobre uno de 6"; no crecen con el tubo.
+   [alto real sobre el tubo en mm (aprox.), alto del modelo en unidades de 3,1 = radio del tubo] */
+const FIJOS={ptopres:[95,13.7],manometro:[170,21.3],electrocorrector:[420,29.5]};
+/* fracción a la que se reduce la pieza (1 = tal cual); con tamaño puesto a mano en la ficha manda la ficha */
+function reduc(n,D){const s=n.sp||{},m=FIJOS[n.type]||(SENS.test(n.type)?[170,18]:null);if(!m||!D||s.tl||s.td||s.tesc)return 1;return Math.min(1,Math.max(.05,Math.round(m[0]/(m[1]*D/6.2)*20)/20));}
+function modelo(n,PS){const m=modelo0(n,PS);if(!m)return m;const ps=PS||vecinas(n),D=Math.max(0,...ps.map(p=>dmmP(p.dia))),e=reduc(n,D);if(!(e<1))return m;
+ /* dónde se apoya: encima del tubo; de lado si el tubo es vertical; en la punta si el tubo sube y termina ahí */
+ let dv=[];try{dv=PS?[]:ps.map(p=>V3.norm(vec(n,N(p.a==n.id?p.b:p.a)))[1]);}catch(_){}
+ const ver=dv.length&&dv.every(y=>Math.abs(y)>.9),pos=!ver?'':dv.length==1&&dv[0]<0?'punta':n.type=='ptopres'?'lado':'codo',x0=3.1+7*e;
+ return[m[0]+'|e'+e+pos,b=>{const i0=b.v.length;m[1](b,1);for(let i=i0;i<b.v.length;i++){const v=b.v[i],x=v[0]*e,y=(v[1]-3.05)*e;v[2]*=e;
+   if(pos=='lado'){v[0]=3.05+y;v[1]=-x;const q=v[3];v[3]=v[4];v[4]=-q;}else if(pos=='codo'){v[0]=x0+x;v[1]=y;}else{v[0]=x;v[1]=(pos?0:3.05)+y;}}
+  if(pos=='codo')b.camino([[2.6,-1.6*e,0],[x0-1.6*e,-1.6*e,0],[x0-.4*e,-1.2*e,0],[x0,0,0],[x0,1.2*e,0]],1.3*e,'galv');},Object.assign({},m[2],{libre:1,frente:1,chico:1})];}
+function modelo0(n,PS){const s=n.sp||{},t=n.type,tp=dato(s.tipo),cn=conDe(n),ps=PS||vecinas(n),pm=ps.slice().sort((a,b)=>dmmP(b.dia)-dmmP(a.dia))[0]||{},mt=pm.mat||'',cx=/Bridada/.test(cn)?'Bridada':/Roscada/.test(cn)?'Roscada':dato(s.conx),sp0=pm.mat?sisDe(pm):'rosca',k=(...a)=>t+'|'+a.join('|');switch(t){
  case'valvula':{const v=tp||'Bola',ab=n.est!='Cerrada',fl=/Mariposa|Cheque/.test(v);if(s.zona){const g=gasK();return[k('zona',ab,g),b=>cajaZona(b,ab,g),{frente:1,boca:'r'}];}
   if(v=='Bola'&&/Polietileno/.test(mt)&&!dato(s.cuerpo)&&!cx)return[k('PE',ab),b=>valvulaPE(b,ab),{boca:'s'}];
   const cd=dato(s.cuerpo),cu=cd?cuerpoDe(s,mt):/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'laton';
@@ -182,10 +194,10 @@ function modelo(n,PS){const s=n.sp||{},t=n.type,tp=dato(s.tipo),cn=conDe(n),ps=P
  case'reduccion':{const o=ps[0]&&ps[1]?ps:null,si=/Bridada/.test(cx)?'brida':/Electro/.test(cx)?'electro':/Prensad/.test(cx)?'press':/capilar/.test(cx)?'capilar':/Sold/.test(cx)?'tope':/Rosc/.test(cx)?'rosca':sp0,m=cuerpoDe(s,'',si=='electro'?'pe100':/Poliet/.test(mt)?(si=='rosca'?'laton':'pe100'):/PE-AL|flex/.test(mt)?'laton':famDe(mt||'Acero galvanizado',/Copa|Buje/.test(tp)?'rosca':si));let q=.68;if(o){const e=eje(n),d=p=>V3.dot(vec(n,N(p.a==n.id?p.b:p.a)),e)>0;const A=o.find(p=>!d(p)),B=o.find(d);if(A&&B)q=+(pw(B)/pw(A)).toFixed(2);if(q>.97&&q<1.03)q=.8;}const tq=si=='rosca'&&/^$|Concé/.test(tp)&&!/Sold/.test(cx)?'Copa':tp;return[k(tq,m,q,si,mt),b=>reduccion(b,tq,m,q,si,mt)];}
  case'transicion':return[k(tp,s.ext||'',s.prot||''),b=>transicion(b,tp,s),{pe:1}];
  case'term_m':case'term_h':{const m=cuerpoDe(s,mt,/Acero|^$/.test(mt)?undefined:'bronce'),w=/Soldar/.test(s.rosca||'');return[k(m,w,sp0,mt),b=>terminal(b,t=='term_m',m,w,sp0,mt)];}
- case'ptopres':return[k(tp),b=>toma(b,tp||'válvula de bola 1/4"')];
+ case'ptopres':return[k(tp),(b,ch)=>toma(b,tp||'válvula de bola 1/4"',ch)];
  case'alivio':{const o=/ox[ií]geno|O2/i.test(tp)||gasK()=='O2';return[k(tp,o),b=>alivio(b,tp,o),{pie:1}];}
  case'multivalvula':return[k(s.func||''),b=>multivalvula(b,s),{frente:1,pie:1}];
- case'electrocorrector':return[k(''),b=>electrocorrector(b),{frente:1,pie:1,libre:1}];
+ case'electrocorrector':return[k(''),(b,ch)=>electrocorrector(b,ch),{frente:1,pie:1,libre:1}];
  case'filtro_cart':return[k(tp,s.tapa||'',s.dp||''),b=>filtroCart(b,s),{frente:1,pie:1,boca:'b'}];
  case'filtro_sep':return[k(tp),b=>filtroSep(b,s),{frente:1,pie:1,boca:'b'}];
  case'vaporizador':return[k(tp),b=>vaporizador(b,tp||'Fuego directo'),{frente:1,pie:1,boca:'r'}];
@@ -234,7 +246,7 @@ function accesorio(b,E,fam,s0){const k=s0=='tope'?1:s0=='capilar'?1.10:s0=='elec
  else if(E.length==2){/* empalme recto: reducción o cambio de material */const[A,B]=E,la=A.l-fin[0],lc=B.l-fin[1];b.en([0,0,0],A.d,()=>{b.torno([[-lc,0],[-lc,rr(B)*1.06],[-lc*.35,rr(B)*1.06],[la*.35,rr(A)*1.06],[la,rr(A)*1.06],[la,0]],fam);if(!/electro|termo|tope/.test(s0))tuercaR(b,-.34,.34,1.36*Math.max(A.r,B.r),fam);});}
  else{E.forEach((e,i)=>b.en([0,0,0],e.d,()=>b.torno([[0,rr(e)],[e.l-fin[i],rr(e)],[e.l-fin[i],0]],fam)));b.esfera([0,0,0],k*Math.max(...E.map(e=>e.r))*1.04,fam);if(s0=='tope')E.forEach(e=>{if(e.r<.98)b.en([0,0,0],e.d,()=>b.torno([[.98,rr(e)],[1.03,rr(e)*1.09],[1.1,rr(e)*1.09],[1.16,rr(e)]],'cordon'));});}
  E.forEach((e,i)=>b.en([0,0,0],e.d,()=>{const x=e.l,R=k*e.r,q=Math.min(.62,x*.4);
-  if(e.s==s0&&!e.tr&&s0=='rosca'){b.torno([[x-q-.14,R*.98],[x-q,R*1.19],[x-.1,R*1.19],[x,R*1.12],[x,.9*e.r]],fam);enEscala2(b,x,e.r,()=>unir(b,'rosca',e.m));}
+  if(e.s==s0&&!e.tr&&s0=='rosca'){b.torno([[x-q-.14,R*.98],[x-q,R*1.12],[x-.1,R*1.12],[x,R*1.07],[x,.9*e.r]],fam);enEscala2(b,x,e.r,()=>unir(b,'rosca',e.m));}
   else enEscala2(b,x-fin[i],e.r,()=>unir(b,e.s,e.m,{hex:!!e.tr}));}));}
 /* igual que enEscala pero respetando la orientación local vigente */
 function enEscala2(b,x,r,f){const d=b.v.length;b.en([x,0,0],'x',f);if(Math.abs(r-1)<.01)return;const o=b.punto([x,0,0]);for(let i=d;i<b.v.length;i++)for(let j=0;j<3;j++)b.v[i][j]=o[j]+(b.v[i][j]-o[j])*r;}
@@ -282,7 +294,7 @@ function terminal(b,mac,m,w,si,mt){const f=()=>{if(PROPIA.test(si||''))cuello(b,
 function transicion(b,t,s){const cu=/Cobre/.test(t),pared=/pared/.test(t);b.torno([[-9,3.1],[-5,3.1]],'pe');b.torno([[-6,3.1],[-6,4.6],[-5.4,5],[-1,5],[-.4,4.6],[-.4,3]],'pe100');[-4.6,-1.6].forEach(x=>b.en([x,4.8,0],'y',()=>{b.torno([[0,.7],[1.7,.7],[1.8,.6],[1.8,.4],[.5,.4]],'pe100');b.cil(.3,1.4,.26,'laton',.03);}));b.torno([[-.6,4.2],[0,4.8],[1.2,4.8],[1.8,3.9]],'acero');for(const x of[.2,.8])b.torno([[x-.15,4.75],[x,5.05],[x+.15,4.75]],'acero');
  if(cu){b.tuerca(1.6,4,4.4,'laton');b.torno([[3.9,3.5],[9,3.5]],'cobre');}else if(/Bridad/.test(s.ext||'')){b.torno([[1.7,3.3],[6,3.3],[7,4.6]],'negro');brida(b,7,9,6.8,-1);}else{b.torno([[1.7,3.3],[9,3.3]],'negro');if(!/Soldar/.test(s.ext||''))b.rosca(6.2,8.9,3.42,'acero',.7);else b.torno([[8.2,3.2],[8.5,3.6],[8.9,3.2]],'cordon');}
  if(pared){b.cil(3.6,4.6,7.4,'acero');b.pernos(4.55,6,4,.7);}else if(!/Sin/.test(s.prot||''))b.torno([[-9,4],[-9,4.3],[-6.6,4.3],[-6.6,4]],'gris');}
-function toma(b,t){b.torno([[-7.4,3.1],[-7.4,4],[-6.8,4.4],[6.8,4.4],[7.4,4],[7.4,3.1]],'galv');const g=/1\/2/.test(t)?1.35:1;b.en([0,0,0],'y',()=>{b.tuerca(3.4,5.2,2.2*g,'galv');b.rosca(5,8,1.25*g,'galv',.5);
+function toma(b,t,ch){/* ch: tubo grande, la toma va en una silleta roscada sobre el tubo y no en una te */if(ch)b.en([0,0,0],'y',()=>b.torno([[2.4,3.4],[3.3,3.2],[4.2,2.7],[4.2,0]],'galv'));else b.torno([[-7.4,3.1],[-7.4,4],[-6.8,4.4],[6.8,4.4],[7.4,4],[7.4,3.1]],'galv');const g=/1\/2/.test(t)?1.35:1;b.en([0,0,0],'y',()=>{b.tuerca(3.4,5.2,2.2*g,'galv');b.rosca(5,8,1.25*g,'galv',.5);
   if(/Peterson/.test(t)){b.tuerca(7.6,10,1.9,'laton');b.cil(9.8,12.6,1.3,'laton');b.tuerca(12.4,14.6,1.7,'laton');b.toro(2.4,.25,'acero');}
   else if(/aguja/.test(t)){b.tuerca(7.6,9,1.9,'inox');b.cil(8.8,13.2,1.8,'inox');b.tuerca(13,14.8,2,'inox');b.en([11,0,0],'z',()=>{b.cil(1,4.6,1.1,'inox');b.cil(4.4,5.2,.5,'acero');b.en([5.6,0,0],'y',()=>b.cil(-2.4,2.4,.45,'inox'));});}
   else if(/válvula de bola/.test(t)){b.tuerca(7.6,9.4,2*g,'laton');b.torno([[9.2,1.6*g],[10,2.3*g],[12,2.3*g],[12.8,1.6*g]],'laton');b.tuerca(12.6,14.4,2*g,'laton');b.rosca(14.2,15,1.2*g,'galv',.4);b.tuerca(15,16.8,1.7*g,'galv');b.en([11,0,0],'z',()=>{b.cil(1.6,3.4,.8,'laton');});b.caja([12.6,0,3.7*g],6.4,1.7,.55,.25,'amar');}
@@ -298,7 +310,7 @@ function flexible(b,t,hl,ext,sag){/* hl = semilargo en radios del tubo */const N
 function multivalvula(b,s){b.cil(-9,9,3.1,'laton');b.en([0,0,0],'y',()=>{b.tuerca(-6.6,-4,4.6,'laton');b.rosca(-9,-6.4,3.6,'laton',.7);b.cil(-4.2,4.4,5.2,'laton');b.cil(4.2,5.2,5.9,'laton');});
  b.en([-2.6,5,-1.8],'y',()=>{b.cil(0,3,1.2,'laton');b.toro(2.6,.55,'azul');b.en([3.4,0,0],'x',()=>{b.toro(2.3,.6,'azul');b.cil(-.5,.5,2,'azul');});});b.en([3.2,5,-1.4],'y',()=>{b.cil(0,3.4,1.9,'laton');b.torno([[3.4,1.9],...domo(1.9,1.3,3.4)],'rojo');});if(/llenado/.test(s.func||'llenado'))b.en([0,5,3.2],'y',()=>{b.tuerca(0,1.4,2,'laton');b.cil(1.4,3.6,1.7,'laton');b.torno([[3.4,2],[5,2],[5.2,1.7],[5.2,0]],'verde');});
  b.en([-3.6,3.4,4.6],[-.3,.45,.85],()=>{b.cil(0,.9,2.4,'acero');});b.en([-3.9,3.9,5.5],'z',()=>b.disco([0,0,.35],2,'nivel'));}
-function electrocorrector(b){b.torno([[-7,3.1],[-7,4.2],[-6.5,4.5],[6.5,4.5],[7,4.2],[7,3.1]],'galv');b.en([0,0,0],'y',()=>{b.cil(4,9.6,1.2,'acero');b.tuerca(4,5.6,2,'acero');});b.camino([[-4.5,4.2,0],[-4.5,7,0],[-3.4,9.6,0],[-3.4,11,0]],.4,'cobre');b.camino([[4.5,4.2,0],[4.5,7,0],[3.4,9.6,0],[3.4,11,0]],.5,'caucho');b.caja([0,18.6,0],14,16.6,6.6,1,'gris');b.caja([0,18.6,3.2],12.6,15.2,1,.6,'blanco');b.placa([0,21.4,3.76],[0,0,1],[0,1,0],9.6,5.2,'ptz');[-3,0,3].forEach((x,i)=>b.en([x,16.4,3.6],'z',()=>b.cil(0,.5,.95,i==1?'verde':'azul')));b.placa([0,13.4,3.76],[0,0,1],[0,1,0],8.6,2.2,'ptz2');b.en([5,26.8,0],'y',()=>{b.cil(0,1,.8,'caucho');b.cil(.9,6,.4,'caucho');});}
+function electrocorrector(b,ch){if(!ch)b.torno([[-7,3.1],[-7,4.2],[-6.5,4.5],[6.5,4.5],[7,4.2],[7,3.1]],'galv');b.en([0,0,0],'y',()=>{b.cil(4,9.6,1.2,'acero');b.tuerca(4,5.6,2,'acero');});b.camino([[-4.5,4.2,0],[-4.5,7,0],[-3.4,9.6,0],[-3.4,11,0]],.4,'cobre');b.camino([[4.5,4.2,0],[4.5,7,0],[3.4,9.6,0],[3.4,11,0]],.5,'caucho');b.caja([0,18.6,0],14,16.6,6.6,1,'gris');b.caja([0,18.6,3.2],12.6,15.2,1,.6,'blanco');b.placa([0,21.4,3.76],[0,0,1],[0,1,0],9.6,5.2,'ptz');[-3,0,3].forEach((x,i)=>b.en([x,16.4,3.6],'z',()=>b.cil(0,.5,.95,i==1?'verde':'azul')));b.placa([0,13.4,3.76],[0,0,1],[0,1,0],8.6,2.2,'ptz2');b.en([5,26.8,0],'y',()=>{b.cil(0,1,.8,'caucho');b.cil(.9,6,.4,'caucho');});}
 function filtroCart(b,s){const an=/ngulo/.test(s.tipo||''),rap=!/pernos/.test(s.tapa||'');brida(b,-9,-7.4,6.8,1);b.torno([[-7.5,3.4],[-3,3.4]],'gris');if(an)b.en([0,-2,0],'-y',()=>{b.torno([[7,3.4],[11.4,3.4]],'gris');brida(b,11.2,12.8,6.8,-1);});brida(b,7.4,9,6.8,-1);b.torno([[3,3.4],[7.5,3.4]],'gris');
  b.en([0,0,0],'y',()=>{b.torno([[-9.4,0],[-9.2,2.4],[-8,4.2],[-6,5.2],[-5.4,5.3],[12,5.3]],'gris');b.torno([[-5.6,5.2],[-5.4,5.55],[-5.1,5.2]],'cordon');b.cil(-11.2,-9.2,1.1,'acero');b.tuerca(-12,-10.8,1.5,'laton');if(rap){b.torno([[11.6,5.3],[11.6,6.6],[12,6.9],[14.6,6.9],[15,6.6],[15,0]],'azul');b.torno([[15,4.6],...domo(4.4,1.2,15)],'azul');}else{b.cil(11.6,13,7.2,'gris');b.cil(13,14.6,7.2,'gris');b.pernos(14.5,6.2,10,.6);}});
  if(rap){b.en([0,13.3,0],'x',()=>0);b.caja([7.4,13.3,0],2.4,2,2.6,.5,'acero');b.caja([-7.4,13.3,0],2.4,2.6,2,.4,'acero');b.camino([[-2.2,16,0],[-2.2,18,0],[2.2,18,0],[2.2,16,0]],.5,'acero');}
@@ -490,14 +502,15 @@ function marco(n,o,ue){let u=ue||eje(n);o=o||{};const vert=Math.abs(u[1])>.9;if(
 const matTubo=p=>{const on=isS('p',p.id),col=window.DIB82&&DIB82.col(p);if(on)return[[.18,.62,.95],0,.3,0];if(col&&/^#/.test(col))return[lin(col),0,.32,0];const t=TUB[p.mat];return t?[...t,GR(p.mat)]:[lin(p.color&&/^#/.test(p.color)?p.color:'#999999'),0,.35,0];};
 /* los accesorios abrazan el tubo: su grueso sale del diámetro y conservan el largo que ya les da Isoflux */
 const ABRAZA=/^(reduccion|union|coupling|transicion|term_m|term_h|tapon_m|tapon_h|con_ciego|ptopres|consumo)$/;
-function medida(n,M){const ax=M.f?1:((window.AXF&&AXF[n.id])||1),k=nodeK(n),s=n.sp||{};if(!ABRAZA.test(n.type)||s.tl||s.td||s.tesc)return[k,ax];let w=0;for(const p of ADJ(n.id))w=Math.max(w,pw(p));if(!w)return[k,ax];const q=w/2/3.1;if(n.type=='consumo')return[q*(PARED.test((n.eq||{}).nombre||'')?1.6:1.15),1];return[q,Math.max(.6,Math.min(3,k*ax/q))];}
+function medida(n,M){const ax=M.f?1:((window.AXF&&AXF[n.id])||1),k=nodeK(n),s=n.sp||{};if(!(ABRAZA.test(n.type)||M.chico)||s.tl||s.td||s.tesc)return[k,ax];let w=0;for(const p of ADJ(n.id))w=Math.max(w,pw(p));if(!w)return[k,ax];const q=w/2/3.1;if(n.type=='consumo')return[q*(PARED.test((n.eq||{}).nombre||'')?1.6:1.15),1];return[q,Math.max(.6,Math.min(3,k*ax/q))];}
 /* unión en un punto de la red (codo, te, cruz o cambio de material): brazos en metros reales, iguales desde cualquier ángulo */
 function ajuste(n,ps0,q,h,emp){let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<4)return null;const red=n.type=='tee_red',cr=red?dato((n.sp||{}).conx):'',sF=conSisT(cr),s0=sF||sisDe(p0),fm=red?cuerpoDe(n.sp,'',famDe(p0.mat,s0)):famDe(p0.mat,s0),k=wm/2,cut={};
  const E=ps0.map(p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),L=Math.hypot(...v)*V.s,d=V3.norm(v),si=sF||sisDe(p),l0=emp?1.5:Math.min(6,Math.min(h,L*.5)/k),l=l0>1.5?Math.floor(l0*4)/4:+l0.toFixed(1);cut[p.id]=[Math.max(0,l-.3)*k];return{p,d:d.map(x=>+x.toFixed(2)),l,r:+(pw(p)/wm).toFixed(2),s:si,m:p.mat,tr:adaptador(p0.mat,s0,p.mat,si)||undefined};});
  const col=window.DIB82&&DIB82.col(p0),mt=col&&/^#/.test(col)?[lin(col),0,.32,.05]:fm;
  return{emp,cut,k:'F'+s0+(col||fm)+JSON.stringify(E.map(e=>[e.d,e.l,e.r,e.s,e.m,e.tr])),f:b=>accesorio(b,E,mt,s0),u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:k,ax:1,p:q};}
 /* largo del brazo de un codo en píxeles (misma regla de tamaño que usa Isoflux) */
-const brazo=ps=>GKM()=='c'?Math.max(...ps.map(pw))*1.35:brazoReal(ps)*gk()*V.s;
+const DMX=ps=>Math.max(...ps.map(p=>dmm(p.dia)));
+const brazo=ps=>GKM()=='c'?Math.max(...ps.map(pw))*1.35:brazoReal(ps)*Math.max(...ps.map(p=>pw(p)/(dmm(p.dia)||25.4)*(dmm(p.dia)==DMX(ps)?1000:0)));
 /* centro a cara de codos y tes, en metros, según la unión (6" roscado: 130 mm; 6" soldado: 229 mm radio largo, 152 mm radio corto).
    Roscado: ASME B16.3 clase 150. Soldado: ASME B16.9; si el tramo no da para dos codos de radio largo se usa radio corto. Las demás uniones: aproximado. */
 function brazoReal(ps,Lm){/* Lm: tramo más corto, en metros (el recorrido VR lo entrega ya medido) */const p0=ps.reduce((a,b)=>dmm(b.dia)>dmm(a.dia)?b:a),D=dmm(p0.dia)/1000,s=sisDe(p0);
@@ -637,12 +650,19 @@ document.addEventListener('click',()=>setTimeout(()=>{const d=document.getElemen
 /* con el dibujo realista, bridas, roscas y soldaduras de «Conexión a la tubería» ya van en la pieza 3D: se omite el trazo plano que las superponía */
 {const d0=draw;let niv=0;draw=function(){if(niv||!activo())return d0.apply(this,arguments);niv=1;const L=S.nodes.filter(n=>n.sp&&dato(n.sp.con)&&modelo(n));L.forEach(n=>{CNX.set(n.id,n.sp.con);n.sp.con='';});try{return d0.apply(this,arguments);}finally{L.forEach(n=>{n.sp.con=CNX.get(n.id);});CNX.clear();niv=0;}};}
 /* ───── proporción real ───── El diámetro y las piezas se dibujan a la misma escala que la longitud (un tubo de 6" mide 6").
-   Solo cuando el plano se ve tan lejos que la tubería sería un hilo, todo se engruesa por igual lo justo para verla, y nunca más que antes. */
+   De lejos solo se engruesan los tubos que serían un hilo. */
+/* En una vista isométrica las longitudes sobre los tres ejes se acortan a raíz(2/3) = 81,6 % y los grosores no, así que un tubo a escala
+   se ve 22 % más grueso de lo que dicen sus cotas. ISO aplica ese mismo acortamiento a los grosores: en pantalla, diámetro y longitud guardan la relación real. */
+const ISO=Math.sqrt(2/3);
 let REAL=true;try{REAL=localStorage.getItem('isoflux_escala_real')!=='0';}catch(e){}
-if(typeof root.SCALE_E==='function'){const SE0=root.SCALE_E;let ck='',cv0=1,dk='',dm=.0254;
- root.SCALE_E=function(){if(!REAL||!API.on||gl===false||(root.CADM&&CADM.on))return SE0();const m=(root.V39rep&&V39rep.R.mult)||1,k=[root.__FR||0,V.s,m,cv.width].join();if(k===ck&&root.__FR)return cv0;
-  const q=S.pipes.length+'|'+(root.__FR||0);if(q!==dk){dk=q;const D=S.pipes.map(p=>dmm(p.dia)/1000).filter(x=>x>0).sort((a,b)=>a-b);dm=D.length?D[D.length>>1]:.0254;}
-  ck=k;return cv0=Math.max(1,Math.min(SE0()/m,2.6*Math.max(1,cv.width/1920)/(dm*V.s)))*m;};}
+if(typeof root.SCALE_E==='function'){const SE0=root.SCALE_E;let NE=0;
+ const real=()=>REAL&&API.on&&gl!==false&&!(root.CADM&&CADM.on),mu=()=>(root.V39rep&&V39rep.R.mult)||1;
+ /* de lejos, solo el tubo que quedaría más fino que un hilo se engruesa hasta verse; los tubos grandes conservan siempre su medida */
+ const esc=D=>{const m=mu();return Math.max(ISO,Math.min(SE0()/m,2*Math.max(1,cv.width/1920)/(D*V.s)))*m;};
+ root.SCALE_E=function(){return real()?NE||ISO*mu():SE0();};
+ root.PWE=p=>real()&&GKM()=='auto'?esc((dmm(p.dia)||25.4)/1000):gk();
+ /* cada pieza usa la escala de su tubo mayor, para que ambos guarden proporción */
+ const nk=nodeK;nodeK=function(n){if(!real())return nk.apply(this,arguments);const a=NE;let D=0;for(const p of ADJ(n.id))D=Math.max(D,dmm(p.dia)||0);NE=D?esc(D/1000):0;try{return nk.apply(this,arguments);}finally{NE=a;}};root.nodeK=nodeK;}
 API.escalaReal=function(v){REAL=v==null?!REAL:!!v;try{localStorage.setItem('isoflux_escala_real',REAL?'1':'0');}catch(e){}const b=document.getElementById('b3er');if(b)b.classList.toggle('on',REAL);draw();return REAL;};
 API.alternar=function(v){API.on=v==null?!API.on:!!v;try{localStorage.setItem('isoflux_dibujo3d_v2',API.on?'1':'0');}catch(e){}const b=document.getElementById('b3dr');if(b)b.classList.toggle('on',API.on);draw();paleta();};
 {const a=document.getElementById('bk');if(a){const b=document.createElement('button');b.id='b3dr';b.textContent='Dibujo realista';b.title='Alternar entre el dibujo 3D realista y el dibujo clásico';b.classList.toggle('on',API.on);b.onclick=()=>API.alternar();a.after(b);const e=document.createElement('button');e.id='b3er';e.textContent='Proporción real';e.title='Dibuja el diámetro y las piezas a la misma escala que la longitud. Apagado: tuberías y piezas ampliadas para verlas mejor de lejos';e.classList.toggle('on',REAL);e.onclick=()=>API.escalaReal();b.after(e);}}
