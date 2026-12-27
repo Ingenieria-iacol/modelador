@@ -4013,7 +4013,7 @@ document.querySelectorAll('details.ac').forEach(d=>{let tIn=0,tOut=0;const sm=d.
 #srov .sr:hover,#srov .sr.k{background:rgba(47,134,232,.18)}#srov .sr small{opacity:.65}#srov input{width:100%;padding:9px 11px;border-radius:8px}
 </style>
 <script>/* V26: recarga automática, registro de versiones, buscador, Esc → Seleccionar, longitud editable, plantillas de reducción, tee de reducción */
-window.APP_VER='44';window.ISO_VER=[{"v": "44", "f": "2026-12-26", "t": "Dibujo 3D realista de tuberías, accesorios y equipos, y paleta sin duplicados", "c": ["Cada componente de la paleta se dibuja como una pieza 3D iluminada, y su icono muestra la misma pieza.", "Al cambiar el material de la tubería cambian también los accesorios y las uniones: roscados en galvanizado, prensados en PE-AL-PE e inoxidable, electrofusión en polietileno, soldados por capilaridad en cobre rígido y abocinados en cobre flexible.", "Botón «Dibujo realista» en Vista para volver al dibujo clásico cuando se quiera. Si el equipo no tiene WebGL2 se usa el clásico.", "«Unión» y «Coupling» quedan en un solo botón con las opciones de ambos, y «Brida ciega» queda solo como botón. Los proyectos guardados no cambian."]},{"v":"43.2","f":"2026-12-05","t":"Cuenta Pioneer's: aviso cuando Google no abre la ventana por varias cuentas abiertas","c":["Si tienes varias cuentas de Google abiertas y la ventana de autorización no aparece, el modelador lo avisa y explica cómo resolverlo."]},{"v":"43.1","f":"2026-12-05","t":"Cuenta Pioneer's: más tiempo para el arranque en frío del servidor de Google","c":["Se amplía la espera del primer arranque (en frío) del servidor de Google, evitando falsos errores de conexión."]},{"v":"43","f":"2026-12-05","t":"Cuenta Pioneer's: el SGC se separa del modelador y se guarda en el Google Drive de cada cuenta","c":["El SGC ya no se guarda dentro del modelador: pasa al Google Drive de cada cuenta Pioneer's mediante una implementación propia (Apps Script).","Nueva conexión de cuenta Pioneer's desde el modelador, con su URL de implementación."]},{"v":"42","f":"2026-12-04","t":"Psinapsis: botón al asistente Claude avanzado (en línea)","c":["Psinapsis suma un botón ✨ en su cabecera que abre, en una pestaña nueva, el asistente Claude avanzado en línea para consultas que el motor local no alcanza.","El motor local sigue funcionando sin conexión; el botón es un complemento opcional que requiere internet e inicio de sesión."]},{"v":"41","f":"2026-12-01","t":"PDF: incrusta también las imágenes puestas como enlace (URL)","c":["El informe de mantenimiento precarga las imágenes de los elementos que están como enlace (URL) y las incrusta en el expediente; antes solo se incrustaban las imágenes ya embebidas.","Si el host de la imagen no permite su descarga (CORS), esa imagen se omite sin romper el informe."]},{"v":"40","f":"2026-12-01","t":"Cronograma y expediente: filtro por fechas, imágenes en el PDF y campo Área","c":["Cronograma de mantenimiento: filtro por rango de fechas (Desde/Hasta) en lista, línea de tiempo y exportación a Excel.","PDF de mantenimiento: la sección Expediente de hallazgos ahora incrusta las imágenes (evidencias de la ficha, documentos-imagen y, como respaldo, la foto de terreno o imagen embebida del elemento).","Ficha de trabajo: nuevo campo Nombre del área, visible también en el expediente del PDF.","Las fichas con seguimiento muestran estado (Abierta/Cerrada/Verificada) y contadores de fotos y documentos en el historial."]},{"v":"33.56","f":"2026-12-01","t":"Ficha de trabajo: expediente del hallazgo (observaciones, evidencias y documentos)","c":["La ficha de trabajo deja de ser solo la tarea: ahora permite documentar el tratamiento del hallazgo y hacerle seguimiento. Se agregó, dentro de cada ficha: «Observaciones de las actividades derivadas» (texto); «Evidencias fotográficas» con varias fotos (se comprimen y guardan en el plano); y «Documentos de ejecución» para adjuntar orden de trabajo, acta de recibo en campo, formato de pruebas, permiso, certificado y cualquier otro, por enlace (URL) o subiendo el archivo, uno o varios por ficha.","Las fotos y documentos quedan guardados dentro de la ficha y se conservan al guardar el plano."]},
+window.APP_VER='44';window.ISO_VER=[{"v": "44", "f": "2026-12-26", "t": "Dibujo 3D realista de tuberías, accesorios y equipos, y paleta sin duplicados", "c": ["Cada componente de la paleta se dibuja como una pieza 3D iluminada, y su icono muestra la misma pieza.", "Al cambiar el material de la tubería cambian también los accesorios y las uniones: roscados en galvanizado, prensados en PE-AL-PE e inoxidable, electrofusión en polietileno, soldados por capilaridad en cobre rígido y abocinados en cobre flexible.", "Botón «Dibujo realista» en Vista para volver al dibujo clásico cuando se quiera. Si el equipo no tiene WebGL2 se usa el clásico.", "«Unión» y «Coupling» quedan en un solo botón con las opciones de ambos, y «Brida ciega» queda solo como botón. Los proyectos guardados se abren igual y conservan sus precios.", "Fichas de propiedades: muestran la misma pieza 3D del dibujo, y material y conexión parten de los de la tubería. Si eliges otros, cambian el dibujo y el despiece.", "Lo que nadie ha llenado aparece «Sin especificar». Válvulas con material del cuerpo, clase y paso; medidores con los calibres propios de cada tipo.", "Tomas de gases medicinales, manifold de cilindros, tanque criogénico, caja de válvula de zona y alarma de área tienen ficha y nombre propios en el despiece.", "Al cambiar el material o el diámetro de una tubería, sus componentes la siguen."]},{"v":"43.2","f":"2026-12-05","t":"Cuenta Pioneer's: aviso cuando Google no abre la ventana por varias cuentas abiertas","c":["Si tienes varias cuentas de Google abiertas y la ventana de autorización no aparece, el modelador lo avisa y explica cómo resolverlo."]},{"v":"43.1","f":"2026-12-05","t":"Cuenta Pioneer's: más tiempo para el arranque en frío del servidor de Google","c":["Se amplía la espera del primer arranque (en frío) del servidor de Google, evitando falsos errores de conexión."]},{"v":"43","f":"2026-12-05","t":"Cuenta Pioneer's: el SGC se separa del modelador y se guarda en el Google Drive de cada cuenta","c":["El SGC ya no se guarda dentro del modelador: pasa al Google Drive de cada cuenta Pioneer's mediante una implementación propia (Apps Script).","Nueva conexión de cuenta Pioneer's desde el modelador, con su URL de implementación."]},{"v":"42","f":"2026-12-04","t":"Psinapsis: botón al asistente Claude avanzado (en línea)","c":["Psinapsis suma un botón ✨ en su cabecera que abre, en una pestaña nueva, el asistente Claude avanzado en línea para consultas que el motor local no alcanza.","El motor local sigue funcionando sin conexión; el botón es un complemento opcional que requiere internet e inicio de sesión."]},{"v":"41","f":"2026-12-01","t":"PDF: incrusta también las imágenes puestas como enlace (URL)","c":["El informe de mantenimiento precarga las imágenes de los elementos que están como enlace (URL) y las incrusta en el expediente; antes solo se incrustaban las imágenes ya embebidas.","Si el host de la imagen no permite su descarga (CORS), esa imagen se omite sin romper el informe."]},{"v":"40","f":"2026-12-01","t":"Cronograma y expediente: filtro por fechas, imágenes en el PDF y campo Área","c":["Cronograma de mantenimiento: filtro por rango de fechas (Desde/Hasta) en lista, línea de tiempo y exportación a Excel.","PDF de mantenimiento: la sección Expediente de hallazgos ahora incrusta las imágenes (evidencias de la ficha, documentos-imagen y, como respaldo, la foto de terreno o imagen embebida del elemento).","Ficha de trabajo: nuevo campo Nombre del área, visible también en el expediente del PDF.","Las fichas con seguimiento muestran estado (Abierta/Cerrada/Verificada) y contadores de fotos y documentos en el historial."]},{"v":"33.56","f":"2026-12-01","t":"Ficha de trabajo: expediente del hallazgo (observaciones, evidencias y documentos)","c":["La ficha de trabajo deja de ser solo la tarea: ahora permite documentar el tratamiento del hallazgo y hacerle seguimiento. Se agregó, dentro de cada ficha: «Observaciones de las actividades derivadas» (texto); «Evidencias fotográficas» con varias fotos (se comprimen y guardan en el plano); y «Documentos de ejecución» para adjuntar orden de trabajo, acta de recibo en campo, formato de pruebas, permiso, certificado y cualquier otro, por enlace (URL) o subiendo el archivo, uno o varios por ficha.","Las fotos y documentos quedan guardados dentro de la ficha y se conservan al guardar el plano."]},
 {"v":"33.55","f":"2026-11-30","t":"El panel de propiedades también muestra la imagen cargada del elemento","c":["La miniatura del panel de propiedades (arriba a la derecha) ahora muestra la imagen cargada del elemento (campo «Enlace de imagen» o foto de terreno), igual que la ficha y la tarjeta al señalar. Si el elemento no tiene imagen, muestra su ícono. Así todo queda coherente."]},
 {"v":"33.54","f":"2026-11-30","t":"Las fichas muestran la imagen cargada del elemento (campo «Enlace de imagen»)","c":["Corrige que la ficha y la tarjeta al señalar no mostraban la imagen: ahora leen primero la imagen cargada en el elemento (campo «Enlace de imagen (URL)», en Identificación → Descripción y enlaces, sea una URL o una imagen pegada); si no hay, usan la foto de terreno, y si tampoco, el ícono del elemento.","Se limpiaron los emojis de la ficha (título y botones) para dejar la imagen y los datos.","Nuevo interruptor «Tarjeta al señalar» en Vista ▾ para activar o desactivar la tarjeta flotante a gusto."]},
 {"v":"33.53","f":"2026-11-30","t":"Tarjeta al señalar: imagen y datos del elemento bajo el cursor","c":["Al pasar el cursor sobre una tubería o componente aparece una tarjeta flotante con su foto de terreno (o su ícono si no tiene foto), su etiqueta, tipo, diámetro y material, y los resultados hidráulicos (presión, caudal, velocidad, caída y verificación) cuando hay cálculo. Funciona aunque las etiquetas estén desactivadas.","Nota: la foto solo aparece si el elemento tiene fotos de terreno cargadas (se agregan por elemento en «Ubicación en terreno»). Si el plano no tiene fotos, se muestra el ícono del elemento."]},
@@ -18100,10 +18100,10 @@ function regulador(b,t,cx,op){const o2=/O₂|O2/.test(t);
   b.camino([[-6,3.8,0],[-6,5,0],[-10.4,6.4,0],[-11.4,8,0],[-11.4,14,0],[-10.4,15.6,0],[-3.2,15.6,0]],.5,'cobre');b.camino([[3.2,15.6,0],[10.4,15.6,0],[11.4,14,0],[11.4,8,0],[10.4,6.4,0],[6,5,0],[6,3.8,0]],.5,'cobre');[[-3.6,15.6],[3.6,15.6]].forEach(q=>b.en([q[0]-.6,q[1],0],'x',()=>b.tuerca(0,1.3,.95,'laton')));[-6,6].forEach(x=>b.en([x,3.6,0],'y',()=>b.tuerca(0,1.5,1,'laton')));}
  if(/bloqueo|OPSO|Slam/i.test(t)||/OPSO|bloqueo/.test(op||'')){b.en([-3.6,0,0],'-z',()=>{b.cil(3.5,6,2.1,'alum');});b.caja([-3.6,.4,8.2],6,6.4,5,1,'amar');b.caja([-3.6,.4,-8.2],6,6.4,5,1,'amar');b.en([-3.6,0,0],'z',()=>b.cil(3.5,6,2.1,'alum'));for(const s of[1,-1]){b.placa([-3.6,.6,10.76*s],[0,0,s],[0,1,0],4.6,2.6,'OPSO');b.en([-3.6,3.4,8.2*s],'y',()=>{b.cil(0,1.4,.6,'acero');b.esfera([1.9,0,0],1.05,'rojo');});}}
  if(/alivio/i.test(t)||/Alivio/.test(op||'')){b.camino([[-6.2,9.8,0],[-9.4,10.8,0],[-10.4,12,0],[-10.4,19,0]],.95,'galv');b.en([-10.4,18.4,0],'y',()=>{b.torno([[0,1.1],[.4,1.6],[1.4,1.7],[2.8,0]],'galv');});}}
-function valvula(b,t,ab,act,cu){const M=cu||'laton';
- if(t=='Mariposa'){[-1,1].forEach(s=>{b.cil(s<0?-9:5.4,s<0?-5.4:9,3.7,'acero');b.cil(s<0?-5.6:3.2,s<0?-3.2:5.6,8.6,'acero',.25);b.en([s*5.6,0,0],s>0?'x':'-x',()=>b.pernos(0,6.9,8,.72,'acero',.8));});b.torno([[-3.1,0],[-3.1,7],[-2.4,7.6],[2.4,7.6],[3.1,7],[3.1,0]],'azul');for(let i=0;i<8;i++){const a=(i+.5)/8*2*Math.PI;b.en([0,Math.cos(a)*6.9,Math.sin(a)*6.9],'x',()=>b.cil(-3.6,3.6,.6,'acero'));}b.en([0,0,0],'y',()=>{b.cil(7,10.4,1.8,'azul');b.cil(10.2,10.9,2.7,'azul');});palanca(b,ab,ab?'grafito':'rojo',11.6);return;}
- if(/Cheque/.test(t)){brida(b,-9,-7.2,6.8,1);brida(b,7.2,9,6.8,-1);b.torno([[-7.3,3.9],[-6.2,3.8],[-4.4,5.2],[-1.5,6],[2,5.7],[4.8,4.6],[6.2,3.8],[7.3,3.9]],'hierro');b.en([-1,0,0],'y',()=>{b.cil(3.5,7.2,4.1,'hierro');b.cil(7,7.9,5.2,'hierro',.2);b.cil(7.9,9,5.2,'hierro',.25);b.pernos(8.95,4.3,6,.6);});b.flecha(5.75,'amar',-3.6,4,-.6,.8);return;}
- if(/Retenci|Exceso/.test(t)){const f=/Exceso/.test(t),m=f?'acero':'laton';bocas(b,m,4.7);b.torno([[-6,3.8],[-5.4,4.8],[5.4,4.8],[6,3.8]],m);b.flecha(4.7,f?'naranja':'grafito',-4.2,4.2,1.4,.62);if(f){b.torno([[2.9,4.7],[2.9,5],[4.6,5],[4.6,4.7]],'naranja');for(const s of[1,-1])b.placa([-1,-1.7,4.72*s],[0,0,s],[0,1,0],4,1.9,'EFV');}else b.torno([[-.5,4.7],[-.5,5.1],[.5,5.1],[.5,4.7]],m);return;}
+function valvula(b,t,ab,act,cu,fijo){const M=cu||'laton',MZ=fijo?M:'azul';
+ if(t=='Mariposa'){[-1,1].forEach(s=>{b.cil(s<0?-9:5.4,s<0?-5.4:9,3.7,'acero');b.cil(s<0?-5.6:3.2,s<0?-3.2:5.6,8.6,'acero',.25);b.en([s*5.6,0,0],s>0?'x':'-x',()=>b.pernos(0,6.9,8,.72,'acero',.8));});b.torno([[-3.1,0],[-3.1,7],[-2.4,7.6],[2.4,7.6],[3.1,7],[3.1,0]],MZ);for(let i=0;i<8;i++){const a=(i+.5)/8*2*Math.PI;b.en([0,Math.cos(a)*6.9,Math.sin(a)*6.9],'x',()=>b.cil(-3.6,3.6,.6,'acero'));}b.en([0,0,0],'y',()=>{b.cil(7,10.4,1.8,MZ);b.cil(10.2,10.9,2.7,MZ);});palanca(b,ab,ab?'grafito':'rojo',11.6);return;}
+ if(/Cheque/.test(t)){brida(b,-9,-7.2,6.8,1);brida(b,7.2,9,6.8,-1);b.torno([[-7.3,3.9],[-6.2,3.8],[-4.4,5.2],[-1.5,6],[2,5.7],[4.8,4.6],[6.2,3.8],[7.3,3.9]],M);b.en([-1,0,0],'y',()=>{b.cil(3.5,7.2,4.1,M);b.cil(7,7.9,5.2,M,.2);b.cil(7.9,9,5.2,M,.25);b.pernos(8.95,4.3,6,.6);});b.flecha(5.75,'amar',-3.6,4,-.6,.8);return;}
+ if(/Retenci|Exceso/.test(t)){const f=/Exceso/.test(t),m=M;bocas(b,m,4.7);b.torno([[-6,3.8],[-5.4,4.8],[5.4,4.8],[6,3.8]],m);b.flecha(4.7,f?'naranja':'grafito',-4.2,4.2,1.4,.62);if(f){b.torno([[2.9,4.7],[2.9,5],[4.6,5],[4.6,4.7]],'naranja');for(const s of[1,-1])b.placa([-1,-1.7,4.72*s],[0,0,s],[0,1,0],4,1.9,'EFV');}else b.torno([[-.5,4.7],[-.5,5.1],[.5,5.1],[.5,4.7]],m);return;}
  bocas(b,M);
  if(t=='Compuerta'||t=='Globo'){cuerpoV(b,M,t=='Globo'?6.1:5.1);b.en([0,0,0],'y',()=>{b.torno([[3,0],[3,3.7],[6,3.3],[6.6,3.3],[6.6,0]],M);b.tuerca(6.4,8.4,3.7,M);b.torno([[8.3,2.6],[10,1.8],[10.4,1.8],[10.4,0]],M);b.tuerca(10.2,11.6,1.7,M);b.rosca(11.4,ab?15.6:12.6,.72,'acero',.42);});volante(b,ab?16:13,'rojo');return;}
  cuerpoV(b,M,5.5);b.torno([[-3.2,5.4],[-3.2,5.75],[-2.2,5.75],[-2.2,5.4]],M);
@@ -18129,27 +18129,43 @@ function manometro(b,q){b.en([0,0,0],'y',()=>{b.torno([[1.9,0],[1.9,2.7],[3.3,2.
  b.disco([0,16.6,1.7],6.75,'dial');const a=-Math.PI*(.75+q*1.5),d=[Math.cos(a),Math.sin(a),0];b.en([0,16.6,2.05],d,()=>{b.torno([[-1.8,0],[-1.8,.42],[0,.36],[5.2,.1],[5.2,0]],'rojo',8);});b.en([0,16.6,1.7],'z',()=>b.cil(0,.75,.75,'grafito'));}
 function sensor(b,k){b.en([0,0,0],'y',()=>{b.cil(2.2,4.4,2.2,'acero');b.tuerca(4.3,6.4,2.4,'inox');b.cil(6.3,10.4,1.35,'inox');});b.en([0,15.4,0],'z',()=>{b.torno([[-4.4,0],[-4.4,5.2],[-3.9,5.7],[-1.5,5.7],[-1.4,5.2],[-1,5.2],[-.9,5.7],[3.6,5.7],[4,5.3],[4.1,4.7],[3.6,4.6],[3.5,0]],'azul');});b.disco([0,15.4,3.62],4.6,k);[-1,1].forEach(s=>b.en([s*5.2,15.4,-1.2],s>0?'x':'-x',()=>{b.cil(0,1.9,1.45,'azul');b.tuerca(1.7,3,1.5,'acero');}));}
 const SENS=/^sen_/;
+const NOMF={galv:'Acero galvanizado',negro:'Acero al carbón',inox:'Acero inoxidable',cobre:'Cobre',bronce:'Bronce',laton:'Latón',pe100:'PE 100',pe:'Polietileno',hierro:'Hierro maleable',acero:'Acero',PE:'PE 100'},
+ NOMS={rosca:'Roscada',tope:'Soldada',capilar:'Soldada por capilaridad',electro:'Electrofusión',termo:'Termofusión',press:'Prensada',flare:'Abocinada (flare)',mec:'Compresión',brida:'Bridada'};
+/* material y unión con que se dibuja la pieza: la ficha y el despiece leen de aquí para no contradecir el dibujo */
+function resuelto(n){const ps=vecinas(n).slice().sort((a,b)=>dmmP(b.dia)-dmmP(a.dia)),p=ps[0],cx=(n.sp||{}).conx,sF=n.type=='tee_red'||n.type=='reduccion'?(/^Bridada/.test(dato(cx))?'brida':conSisT(cx)):'',o={p,union:p?NOMS[sF||sisDe(p)]:'',cuerpo:''};if(n.type=='te'){if(p)o.cuerpo=NOMF[famDe(p.mat,sisDe(p))];return o;}
+ if(n.type=='tee_red'){if(p)o.cuerpo=NOMF[cuerpoDe(n.sp,'',famDe(p.mat,sF||sisDe(p)))];return o;}
+ let m=null;try{m=modelo(n);}catch(e){}if(m)for(const q of m[0].split('|').slice(1))if(NOMF[q]){o.cuerpo=q=='hierro'&&n.type=='valvula'?'Hierro dúctil':NOMF[q];break;}return o;}
 /* n → [clave, constructor, opciones de orientación] o null si no hay modelo */
 /* gas del proyecto: los rótulos dependen de él */
 const gasN=()=>{try{return CF.gas||'Gas natural';}catch(e){return'GLP';}},gasK=()=>{const g=gasN();return/GLP/i.test(g)?'GLP':/ox[ií]/i.test(g)?'O2':/nitr/i.test(g)?'N2':/aire/i.test(g)?'AIRE':'GN';};
 const vecinas=n=>{try{return ADJ(n.id);}catch(e){return[];}},dmmP=d=>{try{return dmm(d);}catch(e){return 25.4;}};
 /* boca: 'r' roscada, 'b' bridada → la unión con el tubo se dibuja según el material de la tubería */
-function modelo(n,PS){const s=n.sp||{},t=n.type,tp=s.tipo||'',ps=PS||vecinas(n),pm=ps.slice().sort((a,b)=>dmmP(b.dia)-dmmP(a.dia))[0]||{},mt=pm.mat||'',cx=s.conx||'',k=(...a)=>t+'|'+a.join('|');switch(t){
+/* «Según la tubería», «No aplica» y «Sin especificar» no son un valor: manda la tubería */
+const dato=x=>x&&!/^(Según|No aplica|Sin especificar)/.test(x)?x:'';
+const CNX=new Map(),conDe=n=>dato(CNX.get(n.id)||(n.sp||{}).con);
+/* conexión elegida en la ficha → sistema de unión con la tubería */
+const conSis=(c,p)=>/Bridada|Roscada/.test(c)?sisDe(p):/Soldada/.test(c)?(/Cobre/.test(p.mat)?'capilar':'tope'):/Termofus/.test(c)?(sisDe(p)=='termo'?'termo':'electro'):/Prensada/.test(c)?'press':'';
+const conSisT=c=>/Rosc/.test(c=dato(c))?'rosca':/Electro/.test(c)?'electro':/Prensad/.test(c)?'press':/capilar/.test(c)?'capilar':/Sold|tope/.test(c)?'tope':'';
+function modelo(n,PS){const s=n.sp||{},t=n.type,tp=dato(s.tipo),cn=conDe(n),ps=PS||vecinas(n),pm=ps.slice().sort((a,b)=>dmmP(b.dia)-dmmP(a.dia))[0]||{},mt=pm.mat||'',cx=/Bridada/.test(cn)?'Bridada':/Roscada/.test(cn)?'Roscada':dato(s.conx),sp0=pm.mat?sisDe(pm):'rosca',k=(...a)=>t+'|'+a.join('|');switch(t){
  case'valvula':{const v=tp||'Bola',ab=n.est!='Cerrada',fl=/Mariposa|Cheque/.test(v);if(s.zona){const g=gasK();return[k('zona',ab,g),b=>cajaZona(b,ab,g),{frente:1,boca:'r'}];}
-  if(v=='Bola'&&/Polietileno/.test(mt)&&!s.cuerpo)return[k('PE',ab),b=>valvulaPE(b,ab),{boca:'s'}];
-  const cu=s.cuerpo?cuerpoDe(s,mt):/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'laton';
-  if(v=='Bola'&&/carb|inox/.test(mt)&&dmmP(pm.dia)>50.8){const c=/inox/.test(mt)?'inox':'negro';return[k('BB',ab,c),b=>valvulaBridada(b,ab,c),{boca:'b'}];}
-  return[k(v,ab,s.act||'',fl?'':cu),b=>valvula(b,v,ab,s.act,cu),{boca:fl?'b':'r'}];}
- case'regulador':{const br=/Pilot/.test(tp)||/Bridada/.test(cx);return[k(tp,br,s.opso||''),b=>regulador(b,tp,cx,s.opso),{boca:br?'b':'r'}];}
- case'medidor':{const di=/^$|Diafrag/.test(tp);return[k(tp),b=>medidor(b,tp||'Diafragma'),{frente:di,pie:di,boca:di?'r':'b'}];}
+  if(v=='Bola'&&/Polietileno/.test(mt)&&!dato(s.cuerpo)&&!cx)return[k('PE',ab),b=>valvulaPE(b,ab),{boca:'s'}];
+  const cd=dato(s.cuerpo),cu=cd?cuerpoDe(s,mt):/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'laton';
+  if(v=='Bola'&&(/Bridada/.test(cx)||(!/Roscada/.test(cx)&&/carb|inox/.test(mt)&&dmmP(pm.dia)>50.8))){const c=cd?cu:/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'negro';return[k('BB',ab,c),b=>valvulaBridada(b,ab,c),{boca:'b'}];}
+  const cv0=cd?cu:/Cheque|Mariposa/.test(v)?'hierro':/Exceso/.test(v)?'acero':/Retenci/.test(v)?'laton':cu;return[k(v,ab,s.act||'',cv0,cd?1:'',fl||/Bridada/.test(cx)),b=>valvula(b,v,ab,s.act,cv0,!!cd),{boca:fl||/Bridada/.test(cx)?'b':'r'}];}
+ case'regulador':{const br=/Bridada/.test(cx)||(!/Rosc|POL/.test(cx)&&/Pilot/.test(tp));return[k(tp,br,s.opso||''),b=>regulador(b,tp,cx,s.opso),{boca:br?'b':'r'}];}
+ case'medidor':{const di=/^$|Diafrag/.test(tp),bc=/Brid|Wafer/.test(cx)?'b':/Rosc/.test(cx)?'r':di?'r':'b';return[k(tp,bc),b=>medidor(b,tp||'Diafragma'),{frente:di,pie:di,boca:bc}];}
  case'manometro':{const q=lectura(n);return[k(q),b=>manometro(b,q),{frente:1,pie:1,libre:1}];}
- case'brida':{const c=s.conf||'',ai=/dieléctrica/.test(tp);if(/ciega/i.test(c))return[k('ciega'),b=>tapon(b,'brida_ciega',s,'acero')];const x=/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'acero';return[k(ai,/simple/.test(c),x),b=>{for(const q of/simple/.test(c)?[-1]:[-1,1])b.en([0,0,0],q>0?'x':'-x',()=>{b.torno([[.5,0],[.5,8.7],[.8,9],[3.6,9],[3.9,8.7],[3.9,5.8],[5,5],[8.4,3.9],[9,3.8],[9,0]],x);b.torno([[8.7,3.7],[8.9,3.98],[9.2,3.98],[9.4,3.1]],'cordon');b.pernos(3.9,7.2,8,.95,ai?'azul':'acero',1);});b.cil(-.5,.5,ai?9.2:6.4,ai?'rojo':'grafito');}];}
- case'tapon_m':case'tapon_h':case'con_ciego':case'brida_ciega':{const m=t=='con_ciego'?cuerpoDe(s,'','laton'):cuerpoDe(s,mt,t=='tapon_m'&&/Poliet|Cobre/.test(mt)?'laton':undefined);return[k(m,s.cabeza||'',s.rosca||'',tp),b=>tapon(b,t,s,m)];}
+ case'brida':{const c=s.conf||'',ai=/dieléctrica/.test(tp);if(/ciega/i.test(c))return[k('ciega'),b=>tapon(b,'brida_ciega',s,'acero')];const x=/inox/.test(mt)?'inox':/Cobre/.test(mt)?'bronce':'acero';const bt=/Deslizante/.test(tp)?'SO':/^Roscada/.test(tp)?'TH':/Loca/.test(tp)?'LJ':'WN';return[k(ai,/simple/.test(c),x,bt),b=>{for(const q of/simple/.test(c)?[-1]:[-1,1])b.en([0,0,0],q>0?'x':'-x',()=>{
+   if(bt=='WN'){b.torno([[.5,0],[.5,8.7],[.8,9],[3.6,9],[3.9,8.7],[3.9,5.8],[5,5],[8.4,3.9],[9,3.8],[9,0]],x);b.torno([[8.7,3.7],[8.9,3.98],[9.2,3.98],[9.4,3.1]],'cordon');}
+   else if(bt=='LJ'){b.torno([[.5,0],[.5,5.9],[1.3,5.9],[1.5,5.7],[1.5,3.7],[9,3.7],[9,0]],x);b.torno([[1.6,4],[1.6,8.7],[1.9,9],[3.6,9],[3.9,8.7],[3.9,4]],x=='acero'?'galv':x);b.torno([[8.7,3.6],[8.9,3.9],[9.2,3.9],[9.4,3.1]],'cordon');}
+   else{b.torno([[.5,0],[.5,8.7],[.8,9],[3.6,9],[3.9,8.7],[3.9,5.3],[6.2,5.1],[6.6,4.8],[6.6,3.2]],x);b.torno(bt=='SO'?[[6.5,4.3],[6.9,4.1],[7.6,3.1]]:[[6.5,3.35],[8.6,3.35],[8.8,3.1]],bt=='SO'?'cordon':'acero');b.torno([[6,3.1],[9,3.1],[9,0]],matSolo(mt||'Acero galvanizado'));}
+   b.pernos(3.9,7.2,8,.95,ai?'azul':'acero',1);});b.cil(-.5,.5,ai?9.2:6.4,ai?'rojo':'grafito');}];}
+ case'tapon_m':case'tapon_h':case'con_ciego':case'brida_ciega':{const m=t=='con_ciego'?cuerpoDe(s,'','laton'):cuerpoDe(s,mt,/Poliet|Cobre/.test(mt)&&(t=='tapon_m'||/NPT|BSP/.test(dato(s.rosca)))?'laton':undefined);const si=t=='brida_ciega'||t=='con_ciego'?'':t=='tapon_h'&&dato(s.rosca)&&!/NPT|BSP/.test(s.rosca)?'':sp0;return[k(m,dato(s.cabeza),dato(s.rosca),tp,si,mt),b=>tapon(b,t,s,m,si,mt)];}
  case'union_u':{const m=cuerpoDe(s,mt,/Cobre/.test(mt)?'bronce':/inox/.test(mt)?'inox':/PE/.test(mt)||/Poliet/.test(mt)?'laton':/carb/.test(mt)?'negro':'galv');return[k(m,cx),b=>universal(b,m,cx),{boca:/Brid/.test(cx)?'b':/Sold/.test(cx)?0:'r'}];}
- case'union':case'coupling':{const un=t=='union',sis=ps[0]?sisDe(ps[0]):'rosca';let v=/Prensad/.test(tp)?'sis:press':/capilar/.test(tp)?'sis:capilar':/Termofus/.test(tp)?'sis:termo':/flare/.test(tp)?'Compresión':/^Según/.test(tp)?'':tp;if(!v)v={rosca:'Roscado',tope:'Soldable',capilar:'sis:capilar',electro:'Electrofusión',termo:'sis:termo',press:'sis:press',flare:'Compresión',mec:'Compresión',brida:'Roscado'}[sis];const m=cuerpoDe(s,mt,/Compres|Mec/.test(v)?(/inox/.test(mt)?'inox':/Poliet/.test(mt)?'pe100':'laton'):undefined);return[k(v,m,un,mt),b=>copla(b,v,m,un&&/Rosc/.test(v),mt)];}
- case'reduccion':{const o=ps[0]&&ps[1]?ps:null,m=/Electro/.test(cx)||/Polietileno/.test(mt)?'pe100':/PE-AL|flex/.test(mt)?'laton':famDe(mt||'galv',/Copa|Buje/.test(tp)?'rosca':sisDe(pm));let q=.68;if(o){const e=eje(n),d=p=>V3.dot(vec(n,N(p.a==n.id?p.b:p.a)),e)>0;const A=o.find(p=>!d(p)),B=o.find(d);if(A&&B)q=+(pw(B)/pw(A)).toFixed(2);if(q>.97&&q<1.03)q=.8;}const si=pm.mat?sisDe(pm):'rosca',tq=si=='rosca'&&/^$|Concé/.test(tp)&&!/Sold/.test(cx)?'Copa':tp;return[k(tq,m,q,si,mt),b=>reduccion(b,tq,m,q,si,mt)];}
+ case'union':case'coupling':{const un=t=='union',sis=ps[0]?sisDe(ps[0]):'rosca';let v=/Prensad/.test(tp)?'sis:press':/capilar/.test(tp)?'sis:capilar':/Termofus/.test(tp)?'sis:termo':/flare/.test(tp)?'Compresión':/^Según/.test(tp)?'':tp;if(!v)v={rosca:'Roscado',tope:'Soldable',capilar:'sis:capilar',electro:'Electrofusión',termo:'sis:termo',press:'sis:press',flare:'Compresión',mec:'Compresión',brida:'Roscado'}[sis];const m=cuerpoDe(s,mt,/Electro|termo/.test(v)?'pe100':/Compres|Mec/.test(v)?(/inox/.test(mt)?'inox':/Poliet/.test(mt)?'pe100':'laton'):undefined);return[k(v,m,un,mt),b=>copla(b,v,m,un&&/Rosc/.test(v),mt)];}
+ case'reduccion':{const o=ps[0]&&ps[1]?ps:null,si=/Bridada/.test(cx)?'brida':/Electro/.test(cx)?'electro':/Prensad/.test(cx)?'press':/capilar/.test(cx)?'capilar':/Sold/.test(cx)?'tope':/Rosc/.test(cx)?'rosca':sp0,m=cuerpoDe(s,'',si=='electro'?'pe100':/Poliet/.test(mt)?(si=='rosca'?'laton':'pe100'):/PE-AL|flex/.test(mt)?'laton':famDe(mt||'Acero galvanizado',/Copa|Buje/.test(tp)?'rosca':si));let q=.68;if(o){const e=eje(n),d=p=>V3.dot(vec(n,N(p.a==n.id?p.b:p.a)),e)>0;const A=o.find(p=>!d(p)),B=o.find(d);if(A&&B)q=+(pw(B)/pw(A)).toFixed(2);if(q>.97&&q<1.03)q=.8;}const tq=si=='rosca'&&/^$|Concé/.test(tp)&&!/Sold/.test(cx)?'Copa':tp;return[k(tq,m,q,si,mt),b=>reduccion(b,tq,m,q,si,mt)];}
  case'transicion':return[k(tp,s.ext||'',s.prot||''),b=>transicion(b,tp,s),{pe:1}];
- case'term_m':case'term_h':{const m=cuerpoDe(s,mt,/Acero|^$/.test(mt)?undefined:'bronce'),w=/Soldar/.test(s.rosca||'');return[k(m,w),b=>terminal(b,t=='term_m',m,w)];}
+ case'term_m':case'term_h':{const m=cuerpoDe(s,mt,/Acero|^$/.test(mt)?undefined:'bronce'),w=/Soldar/.test(s.rosca||'');return[k(m,w,sp0,mt),b=>terminal(b,t=='term_m',m,w,sp0,mt)];}
  case'ptopres':return[k(tp),b=>toma(b,tp||'válvula de bola 1/4"')];
  case'alivio':{const o=/ox[ií]geno|O2/i.test(tp)||gasK()=='O2';return[k(tp,o),b=>alivio(b,tp,o),{pie:1}];}
  case'multivalvula':return[k(s.func||''),b=>multivalvula(b,s),{frente:1,pie:1}];
@@ -18211,10 +18227,11 @@ function reduccion(b,t,m,q,sis,mt){const g=3.1/Math.max(q,.3),R=q>=1?3.1*1.0:3.1
  if(/Brida/.test(t)){const s=a>=c?-1:1,gr=Math.max(a,c),pe=Math.min(a,c);b.en([0,0,0],s<0?'x':'-x',()=>{b.torno([[-9,gr],[-7,gr*1.1],[-4.2,gr*1.55]],'acero');brida(b,-4.3,-2.4,gr*2.25,-1,'acero');b.cil(-2.4,-2,gr*1.7,'grafito');brida(b,-2,0,gr*2.25,1,'acero');b.torno([[0,pe*1.7],[2.4,pe*1.35],[5,pe*1.05],[9,pe]],'acero');});return;}
  if(/Buje/.test(t)){const s=a>=c?'x':'-x',gr=Math.max(a,c),pe=Math.min(a,c);b.en([0,0,0],s,()=>{b.torno([[-9,gr],[-9,gr*1.28],[-8,gr*1.36],[-2.4,gr*1.36],[-1.8,gr*1.28],[-1.8,gr*.9]],m);b.rosca(-1.9,.6,gr,m,.7);b.tuerca(.5,4.2,gr*1.22,m);b.torno([[4.2,pe*1.1],[4.2,pe],[9,pe]],m);});return;}
  if(/Copa/.test(t)){b.torno([[-9,a],[-9,a*1.28],[-8.2,a*1.36],[-6,a*1.36],[-5.6,a*1.2],[-1.4,a*1.2],[1.8,c*1.2],[5.6,c*1.2],[6,c*1.36],[8.2,c*1.36],[9,c*1.28],[9,c]],m);[0,1.57,3.14,4.71].forEach(w=>b.en([-3.6,Math.cos(w)*a*1.2,Math.sin(w)*a*1.2],'x',()=>b.cil(-2.2,2.2,.4,m)));return;}
+ if(sis=='brida'){const f=/Poliet|PE-AL/.test(mt)||m=='pe100'||m=='laton'?'acero':m;brida(b,-9,-7.2,a*2.15,1,f);brida(b,7.2,9,c*2.15,-1,f);b.torno([[-7.3,a*1.2],[-6.2,a*1.06]],f);b.torno([[6.2,c*1.06],[7.3,c*1.2]],f);}
  if(sis&&!/rosca|tope|brida/.test(sis)&&!/Exc/.test(t)){const k=sis=='electro'?1.24:1.08;b.torno([[-arr(sis,a)-.2,a*k],[-2.4,a*k],[-1.2,a*k*.9+c*k*.1],[1.2,a*k*.1+c*k*.9],[2.4,c*k],[arr(sis,c)+.2,c*k]],m);enEscala(b,arr(sis,a),-1,a,a,x=>unir(x,sis,mt));enEscala(b,arr(sis,c),1,c,c,x=>unir(x,sis,mt));return;}
  const ex=/Exc/.test(t);const N=14,P=[];if(ex){for(let i=0;i<=N;i++){const u=ss(0,1,i/N);P.push([-4.5+9*i/N,(a-c)*-1*u*1,0,a+(c-a)*u]);}b.camino(P.map(p=>p.slice(0,3)),i=>P[Math.min(i,N)][3]*1.03,m);b.torno([[-9,a*1.02],[-4.4,a*1.03]],m);}
  else{const q=[[-9,a*1.02],[-4.5,a*1.03]];for(let i=1;i<N;i++)q.push([-4.5+9*i/N,(a+(c-a)*ss(0,1,i/N))*1.03]);q.push([4.5,c*1.03],[9,c*1.02]);b.torno(q,m);}
- if(m=='pe100'||m=='pe')return;[[-8.6,a],[8.6,c]].forEach(([x,r])=>b.torno([[x-.4,r*.99],[x-.2,r*1.09],[x+.2,r*1.09],[x+.4,r*.99]],'cordon'));}
+ if(m=='pe100'||m=='pe'||sis=='brida')return;[[-8.6,a],[8.6,c]].forEach(([x,r])=>b.torno([[x-.4,r*.99],[x-.2,r*1.09],[x+.2,r*1.09],[x+.4,r*.99]],'cordon'));}
 /* arranque del casquillo para que siempre termine sobre el tubo, sin dejar luz */
 const arr=(s,r)=>Math.max(1.2,8.5-({termo:.33,capilar:.95,electro:1.15,flare:1.1}[s]||1.06)*r);
 function copla(b,t,m,un,mt){
@@ -18227,15 +18244,19 @@ function copla(b,t,m,un,mt){
  b.torno([[-8.6,3.1],[-8.6,4.4],[-8,5],[-6.2,5],[-5.8,4.5],[5.8,4.5],[6.2,5],[8,5],[8.6,4.4],[8.6,3.1]],m);[0,1,2,3].forEach(i=>{const a=i*Math.PI/2;b.en([0,Math.cos(a)*4.5,Math.sin(a)*4.5],'x',()=>b.cil(-5.6,5.6,.42,m));});}
 function universal(b,m,cx){const w=/Sold/.test(cx),f=/Brid/.test(cx);if(f){brida(b,-9,-7.4,6.8,1);brida(b,7.4,9,6.8,-1);b.torno([[-7.5,3.4],[7.5,3.4]],m);}else if(w)[-1,1].forEach(s=>b.en([0,0,0],s>0?'x':'-x',()=>b.torno([[5,4.6],[8.4,4.6],[8.8,4.2],[9,3.1]],m)));else{b.torno([[-9,3.1],[-9,4.2],[-8.4,4.6],[-6.8,4.6],[-6.6,4.2]],m,8);b.torno([[6.6,4.2],[6.8,4.6],[8.4,4.6],[9,4.2],[9,3.1]],m,8);}
  b.torno([[-6.8,4],[-5,4.6],[-3.8,5.2]],m);b.torno([[3.2,5.8],[4.4,5.4],[5.4,4.4],[6.8,4]],m);b.tuerca(-4,3.4,6.9,m);b.torno([[3.3,6],[3.8,5.8],[4,5.2]],'laton');}
-function tapon(b,t,s,m){
+/* cuello que recibe el tubo con la unión que le corresponde (prensada, flare, electrofusión…) */
+const PROPIA=/^(press|flare|mec|electro|termo|capilar)$/;
+function cuello(b,si,mt,m,x1){const x0=arr(si,3.1),h=/Poliet/.test(mt)&&m!='pe100';b.torno([[-x0-.3,3.25],[x1,3.25]],/Poliet/.test(mt)?'pe100':m);enEscala(b,x0,-1,3.1,3.1,q=>unir(q,si,mt));if(h)b.torno([[-1.6,3.2],[-1.6,4.2],[x1,4.2]],m);}
+function tapon(b,t,s,m,si,mt){
  if(t=='brida_ciega'){b.torno([[-9,0],[-9,3.2],[-5,4.6],[-3.9,5.8],[-3.9,8.8],[-3.6,9],[-.7,9],[-.5,8.8],[-.5,0]],'acero');b.cil(-.5,.3,6.6,'grafito');b.cil(.3,3.6,9,'acero');b.torno([[3.5,2.6],[3.8,2.6],[3.8,0]],'acero');b.en([3.6,0,0],'x',()=>b.pernos(0,7.2,8,.95,'acero',.8));return;}
- if(t=='tapon_m'){b.torno([[-9,3.1],[-9,4.3],[-8.4,4.8],[-2,4.8],[-1.4,4.4],[-1.4,0]],m);b.rosca(-1.5,.6,3.3,m,.6);const c=s.cabeza||'';if(/Allen/.test(c)){b.cil(.5,2.2,3.6,m);b.torno([[2.05,0],[2.24,1.7],[2.24,0]],'grafito',6);}else if(/Cuadr/.test(c)){b.cil(.5,1.3,3.9,m);b.caja([3,0,0],3.8,4,4,.3,m);}else b.tuerca(.5,4.2,4.2,m);return;}
+ if(t=='tapon_m'){if(PROPIA.test(si||''))cuello(b,si,mt,m,-1.3);else b.torno([[-9,3.1],[-9,4.3],[-8.4,4.8],[-2,4.8],[-1.4,4.4],[-1.4,0]],m);b.rosca(-1.5,.6,3.3,m,.6);const c=s.cabeza||'';if(/Allen/.test(c)){b.cil(.5,2.2,3.6,m);b.torno([[2.05,0],[2.24,1.7],[2.24,0]],'grafito',6);}else if(/Cuadr/.test(c)){b.cil(.5,1.3,3.9,m);b.caja([3,0,0],3.8,4,4,.3,m);}else b.tuerca(.5,4.2,4.2,m);return;}
  if(t=='tapon_h'){if(/Electro/.test(s.rosca||'')||m=='pe100'){b.torno([[-6,3.1],[-6,4.4],[-5.4,4.7],[.4,4.7],[1.6,4],[2.2,2.6],[2.4,0]],'pe100');[-4.6,-1].forEach(x=>b.en([x,4.5,0],'y',()=>{b.torno([[0,.75],[2,.75],[2.1,.65],[2.1,.42],[.6,.42]],'pe100');b.cil(.4,1.7,.28,'laton',.03);}));return;}
   if(m=='cobre'){b.torno([[-5,3.1],[-5,3.5],[.6,3.5],[1.6,3.1],[2.1,2.2],[2.2,0]],m);b.torno([[-5.4,3.05],[-5.1,3.4],[-4.9,3.5]],'estano');return;}
+  if(PROPIA.test(si||'')){cuello(b,si,mt,m,-.6);if(/NPT|BSP/.test(s.rosca||''))b.tuerca(-.7,2.2,4.6,m);b.torno([[-.7,3.25],[.6,3.25],[1.8,2.8],[2.6,1.7],[2.8,0]],m);return;}
   b.torno([[-6,3.1],[-6,4.5],[-5.5,5],[-3.9,5],[-3.6,4.5],[.2,4.5]],m);b.torno([[.1,4.5],[1.6,4],[2.4,2.6],[2.6,0]],m);for(let i=0;i<8;i++){const a=i/8*2*Math.PI;b.en([-1.7,Math.cos(a)*4.5,Math.sin(a)*4.5],'x',()=>b.cil(-1.9,1.7,.38,m));}return;}
  const q=s.tipo||'';/* conector ciego */b.tuerca(-7,-3.4,4.3,m);if(/Acople/.test(q)){b.cil(-3.6,1.4,3.7,m);b.torno([[-2.6,3.6],[-2.6,4.5],[-.6,4.5],[-.6,3.6]],'acero');b.torno([[1.2,4.2],[4.2,4.2],[5,3.4],[5,0]],'rojo');b.camino([[4.8,0,0],[6,-3,0],[3,-7,0],[-4,-6.4,0],[-5,-4,0]],.28,'acero');}
  else if(/Niple/.test(q)){b.cil(-3.6,3,3.1,m);b.rosca(0,3,3.25,m,.6);b.tuerca(2,6,4.4,m);b.torno([[6,3.4],[6.8,2.6],[6.8,0]],m);}else{b.rosca(-3.6,-1.2,3.2,m,.55);b.tuerca(/compres/.test(q)?-2.6:-1.6,3.2,4.5,m);b.torno([[3.1,3.6],[4.3,2.8],[4.6,0]],m);}}
-function terminal(b,mac,m,w){const f=()=>{b.torno([[-9,3.1],[-9,4],[-8.6,4.3],[-3,4.3],[-2.6,4]],m);b.tuerca(-2.8,1.8,5.1,m);if(mac){w?b.cil(1.6,9,3.2,m):b.rosca(1.6,8.8,3.4,m,.75);}else{b.torno([[1.7,4.4],[2,5],[7.8,5],[8.6,4.6],[8.6,3.4],[4,3.2]],m);}};f();}
+function terminal(b,mac,m,w,si,mt){const f=()=>{if(PROPIA.test(si||''))cuello(b,si,mt,m,-2.6);else b.torno([[-9,3.1],[-9,4],[-8.6,4.3],[-3,4.3],[-2.6,4]],m);b.tuerca(-2.8,1.8,5.1,m);if(mac){w?b.cil(1.6,9,3.2,m):b.rosca(1.6,8.8,3.4,m,.75);}else{b.torno([[1.7,4.4],[2,5],[7.8,5],[8.6,4.6],[8.6,3.4],[4,3.2]],m);}};f();}
 function transicion(b,t,s){const cu=/Cobre/.test(t),pared=/pared/.test(t);b.torno([[-9,3.1],[-5,3.1]],'pe');b.torno([[-6,3.1],[-6,4.6],[-5.4,5],[-1,5],[-.4,4.6],[-.4,3]],'pe100');[-4.6,-1.6].forEach(x=>b.en([x,4.8,0],'y',()=>{b.torno([[0,.7],[1.7,.7],[1.8,.6],[1.8,.4],[.5,.4]],'pe100');b.cil(.3,1.4,.26,'laton',.03);}));b.torno([[-.6,4.2],[0,4.8],[1.2,4.8],[1.8,3.9]],'acero');for(const x of[.2,.8])b.torno([[x-.15,4.75],[x,5.05],[x+.15,4.75]],'acero');
  if(cu){b.tuerca(1.6,4,4.4,'laton');b.torno([[3.9,3.5],[9,3.5]],'cobre');}else if(/Bridad/.test(s.ext||'')){b.torno([[1.7,3.3],[6,3.3],[7,4.6]],'negro');brida(b,7,9,6.8,-1);}else{b.torno([[1.7,3.3],[9,3.3]],'negro');if(!/Soldar/.test(s.ext||''))b.rosca(6.2,8.9,3.42,'acero',.7);else b.torno([[8.2,3.2],[8.5,3.6],[8.9,3.2]],'cordon');}
  if(pared){b.cil(3.6,4.6,7.4,'acero');b.pernos(4.55,6,4,.7);}else if(!/Sin/.test(s.prot||''))b.torno([[-9,4],[-9,4.3],[-6.6,4.3],[-6.6,4]],'gris');}
@@ -18381,17 +18402,17 @@ const API=root.ISO_RENDER={SISTEMA,UNI,famDe,enEscala,unir,flexible,manifold,cri
 /* ───────── 5 · Pieza suelta e iconos de la paleta: la misma pieza 3D, con el material de tubería elegido para dibujar ───────── */
 const FLEX=['Acero inoxidable corrugado','Acero inoxidable trenzado','Nitrilo (elastómero)','Flexo metálico (elastómero con forro metálico)','Alta presión (media y alta presión)','ACME (GLP líquido)','Manguera de caucho para gas','Tubing de cobre (flare)','Tubing de acero inoxidable'];
 const CAMI=camara([Math.SQRT1_2,Math.SQRT1_2*.5774,0,-.8165,-Math.SQRT1_2,Math.SQRT1_2*.5774]);
-function piezaSola(t,sp,mat,o){o=o||{};sp=sp||{};const p={mat,dia:o.dia||'1'},mt=matSolo(mat),q=sisDe(p),fin=/^(tapon_|con_ciego|brida_ciega|consumo)/.test(t);
- if(t=='codo'||t=='te'||t=='tee_red'){const fm=famDe(mat,q),E=(t=='codo'?[[-1,0,0],[0,-1,0]]:[[-1,0,0],[1,0,0],[0,0,1]]).map((d,i)=>({d,l:2.3,r:t=='tee_red'&&i==2?.62:1,s:q,m:mat}));return{k:'S'+t+mat+q,f:b=>{accesorio(b,E,fm,q);E.forEach(e=>b.en([0,0,0],e.d,()=>b.torno([[1.8,e.r],[5.6,e.r],[5.6,e.r*.82],[2,e.r*.82]],mt)));}};}
+function piezaSola(t,sp,mat,o){o=o||{};sp=sp||{};let q=sisDe({mat,dia:o.dia||'1'});const p={mat,dia:o.dia||'1'},mt=matSolo(mat),fin=/^(tapon_|con_ciego|brida_ciega|consumo)/.test(t);
+ if(t=='codo'||t=='te'||t=='tee_red'){const cr=t=='tee_red'?conSisT(sp.conx):'';if(cr)q=cr;const fm=t=='tee_red'?cuerpoDe(sp,'',famDe(mat,q)):famDe(mat,q),E=(t=='codo'?[[-1,0,0],[0,-1,0]]:[[-1,0,0],[1,0,0],[0,0,1]]).map((d,i)=>({d,l:2.3,r:t=='tee_red'&&i==2?.62:1,s:q,m:mat}));return{k:'S'+t+mat+q+fm,f:b=>{accesorio(b,E,fm,q);E.forEach(e=>b.en([0,0,0],e.d,()=>b.torno([[1.8,e.r],[5.6,e.r],[5.6,e.r*.82],[2,e.r*.82]],mt)));}};}
  if(t=='tubo')return{k:'Stubo'+mat,f:b=>b.torno([[-7,.82],[-7,1],[7,1],[7,.82],[-7,.82]],mt)};
  if(t=='flexible'){const f=sp.tipo||FLEX[0];return{k:'Sfl'+f+mat,f:b=>{flexible(b,f,6.4,'Macho – Hembra',/Tubing/.test(f)?0:.9);b.torno([[-9,1],[-6.3,1]],mt);b.torno([[6.3,1],[9,1]],mt);}};}
  if(t=='tanque'){const c=sp.tipo||'';return/cilindros/i.test(c)?{k:'Smani',f:b=>manifold(b,1,3)}:/criog/i.test(c)?{k:'Svie',f:b=>criogenico(b,1)}:{k:'Stq'+gasK(),f:b=>tanque(b,3.4,.55,gasK())};}
- const n={id:'__ic',type:t,sp:sp||{},est:o.est||'Abierta',eq:o.eq},M=modelo(n,[p]);if(!M)return null;const bo=(M[2]||{}).boca,li=(M[2]||{}).libre;return{k:'S'+M[0]+mat,f:b=>{M[1](b);(fin?[-1]:[-1,1]).forEach(s=>{if(bo)enEscala(b,9,s,3.1,3.1,x=>unir(x,q,mat,{hex:bo=='r',brida:bo=='b'}));b.en([0,0,0],s>0?'x':'-x',()=>b.torno([[li?0:bo?9:7.5,3.1],[li?14:19,3.1],[li?14:19,2.6],[li?12:12,2.6]],mt));});}};}
+ const n={id:'__ic',type:t,sp:sp||{},est:o.est||'Abierta',eq:o.eq},M=modelo(n,[p]);if(!M)return null;const cn=dato(sp.con),bo=/Bridada/.test(cn)?'b':/Roscada/.test(cn)?'r':cn?'s':(M[2]||{}).boca,li=(M[2]||{}).libre;if(cn)q=conSis(cn,p)||q;return{k:'S'+M[0]+mat+q+(cn?bo:''),f:b=>{M[1](b);(fin?[-1]:[-1,1]).forEach(s=>{if(bo)enEscala(b,9,s,3.1,3.1,x=>unir(x,q,mat,{hex:bo=='r',brida:bo=='b'}));b.en([0,0,0],s>0?'x':'-x',()=>b.torno([[li?0:bo?9:7.5,3.1],[li?14:19,3.1],[li?14:19,2.6],[li?12:12,2.6]],mt));});}};}
 const matSolo=m=>[...(TUB[m]||TUB['Acero galvanizado']),GR(m)];
 function icono(t,sp,mat,W,H,o){if(!iniciar())return null;const p=piezaSola(t,sp,mat,o);if(!p)return null;const q={...p,u:[1,0,0],up:[0,1,0],w:[0,0,1],ax:1,kk:1},s0=API.ss,d=Math.max(2,root.devicePixelRatio||1),m=malla(p.k,p.f);let a=1e9,b=-1e9,e=1e9,f=-1e9;for(let i=0;i<8;i++){const v=[0,1,2].map(j=>(i>>j&1?m.mx:m.mn)[j]),x=V3.dot(CAMI.r0,v),y=-V3.dot(CAMI.up,v);a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y);}
  q.kk=Math.min((W-3)/(b-a),(H-3)/(f-e));API.ss=Math.min(2*d,240/Math.max(W,H));MINI=Math.max(W,H)*API.ss<=240.5;try{pintar([q],CAMI);}finally{MINI=false;API.ss=s0;firma='';}
  const c=document.createElement('canvas');c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);pegar(x,q,W/2-q.x0-q.w0/2,H/2-q.y0-q.h0/2);return c;}
-API.icono=icono;API.piezaSola=piezaSola;API.FLEX=FLEX;
+API.icono=icono;API.resuelto=resuelto;API.NOMS=NOMS;API.sisDe=sisDe;API.dato=dato;API.gas=gasK;API.piezaSola=piezaSola;API.FLEX=FLEX;
 /* ───────── 6 · Vínculo con Isoflux: solo sustituye funciones de dibujo en memoria; el archivo original no se edita ───────── */
 if(typeof ORDEN!='function'||typeof P!='function')return;
 let C=null,SPR=new Map(),CURP=null;
@@ -18411,15 +18432,15 @@ function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=P(n.x,n.y,n.z)
  const ps0=ADJ(n.id);
  if(n.type=='te'||(n.type=='tee_red'&&ps0.length>2)){let h=n.type=='te'&&!(PORTS&&PORTS.F[n.id])?0:(PORTS&&PORTS.H[n.id])||0,emp=false;
   if(!h){if(n.type!='te'||ps0.length!=2)return null;const[a,c]=ps0;if(a.mat==c.mat&&a.dia==c.dia&&sisDe(a)==sisDe(c))return null;emp=true;}else if(h<4)return null;
-  let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<4)return null;const s0=sisDe(p0),fm=famDe(p0.mat,s0);
-  const E=ps0.map(p=>{const o=N(p.a==n.id?p.b:p.a),d=V3.norm(vec(n,o)),A=P(o.x,o.y,o.z),l=Math.hypot(A[0]-q[0],A[1]-q[1]),f=Math.max(.2,proy(d)),si=sisDe(p);return{p,d:d.map(x=>+x.toFixed(3)),l:+(emp?1.5:Math.min(6,Math.min(h,l*.5)/f/(wm/2))).toFixed(1),r:+(pw(p)/wm).toFixed(2),s:si,m:p.mat,tr:si!=s0||famDe(p.mat,si)!=fm||undefined,mt:matTubo(p)};});
+  let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<4)return null;const cr=n.type=='tee_red'?dato((n.sp||{}).conx):'',sF=conSisT(cr),s0=sF||sisDe(p0),fm=n.type=='tee_red'?cuerpoDe(n.sp,'',famDe(p0.mat,s0)):famDe(p0.mat,s0);
+  const E=ps0.map(p=>{const o=N(p.a==n.id?p.b:p.a),d=V3.norm(vec(n,o)),A=P(o.x,o.y,o.z),l=Math.hypot(A[0]-q[0],A[1]-q[1]),f=Math.max(.2,proy(d)),si=sF||sisDe(p);return{p,d:d.map(x=>+x.toFixed(3)),l:+(emp?1.5:Math.min(6,Math.min(h,l*.5)/f/(wm/2))).toFixed(1),r:+(pw(p)/wm).toFixed(2),s:si,m:p.mat,tr:si!=s0||(famDe(p.mat,si)!=famDe(p0.mat,s0))||undefined,mt:matTubo(p)};});
   const col=window.DIB82&&DIB82.col(p0),mt=col&&/^#/.test(col)?[lin(col),0,.32,.05]:fm;
   return{emp,SG:E.filter(e=>V3.dot(e.d,C.v)>.05).map(e=>[e.p,e.d,(e.l+3)*wm/2/V.s,pw(e.p)/2/V.s]),k:'F'+s0+(col||fm)+JSON.stringify(E.map(e=>[e.d,e.l,e.r,e.s,e.m,e.tr,e.mt])),f:b=>{accesorio(b,E,mt,s0);E.forEach(e=>b.en([0,0,0],e.d,()=>b.torno([[e.l-.5,e.r],[e.l+3,e.r]],e.mt)));},u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:wm/2,ax:1,x:q[0],y:q[1]};}
  if(n.type=='flexible'){if(!ps0.length)return null;const o=N(ps0[0].a==n.id?ps0[0].b:ps0[0].a),d=V3.norm(vec(n,o)),kk=Math.max(...ps0.map(pw))/2,hl=+((PORTS.H[n.id]||0)/Math.max(.2,proy(d))/kk).toFixed(1);if(!(hl>1.2)||kk<1.2)return null;const s=n.sp||{},t=s.tipo||'Acero inoxidable corrugado',e=s.ext||'Macho – Hembra',M=marco(n),sg=/Tubing/.test(t)||Math.abs(d[1])>.5?0:+Math.min(1.5,hl*.13).toFixed(1);return{k:'flex|'+t+hl+e+sg,f:b=>flexible(b,t,hl,e,sg),u:M.u,up:M.up,w:M.w,kk,ax:1,x:q[0],y:q[1]};}
  if(n.type=='tanque'){const r=(n.sp&&n.sp.rec)||{},v=(n.sp&&n.sp.vapor)||{};const tt=(n.sp&&n.sp.tipo)||'',g0=gasK();if(/cilindros|criog/i.test(tt)){const cr=/criog/i.test(tt),o2=g0=='O2'||g0=='GLP'||g0=='GN',nn=Math.max(2,Math.min(8,Math.round((+(n.sp.ncil||0)||8)/2)));let u=[1,0,0];const pp=ps0[0];if(pp){const o=N(pp.a==n.id?pp.b:pp.a),v=vec(n,o),h=Math.hypot(v[0],v[2]);if(h>1e-3)u=[v[0]/h,0,v[2]/h];}let w=V3.cross(u,[0,1,0]);if(V3.dot(w,C.v)<0){w=V3.mul(w,-1);u=V3.mul(u,-1);}return{k:'TX'+cr+o2+nn,f:b=>cr?criogenico(b,o2):manifold(b,o2,nn),u,up:[0,1,0],w,kk:Math.max(3,V.s),ax:1,x:q[0],y:q[1],fijo:1};}let D=+r.diam||+v.D||0,L=+r.largo||+v.L||0;if(!(D>0&&L>0)){const g=+r.cap||+v.gal||0;if(g>0){D=Math.cbrt(4*g*.00378541/(3*Math.PI));L=3*D;}else{D=1.3;L=4;}}let fx=0,fz=0;ADJ(n.id).forEach(p=>{const o=N(p.a==n.id?p.b:p.a);if(o){const h=Math.hypot(o.x-n.x,o.z-n.z);if(h>1e-3){fx+=(o.x-n.x)/h;fz+=(o.z-n.z)/h;}}});const az=(Math.hypot(fx,fz)>1e-3?Math.atan2(fx,-fz):0)+(+r.az||0)*Math.PI/180;let u=[Math.cos(az),0,Math.sin(az)],w=V3.cross(u,[0,1,0]);const l=+(L/(D/2)).toFixed(1),s=+(+r.hbase>0?Math.min(2,r.hbase/(D/2)):.55).toFixed(2);if(/Vertical/i.test(r.ori||''))return{k:'TV'+l,f:b=>tanqueV(b,l),u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:Math.max(3,D/2*V.s),ax:1,x:q[0],y:q[1]};return{k:'T'+l+'|'+s+g0,f:b=>tanque(b,l,s,g0),u,up:[0,1,0],w,kk:Math.max(3,D/2*V.s),ax:1,x:q[0],y:q[1]};}
  const m=modelo(n);if(!m)return null;const M=marco(n,m[2]),[kk,ax]=medida(n,M),T=[],SG=[];
  for(const p of ADJ(n.id)){const o=N(p.a==n.id?p.b:p.a);if(!o)continue;const v=vec(n,o),l=Math.hypot(...v),d=V3.norm(v),e=V3.dot(d,M.u),mt=matTubo(p),r=+(pw(p)/2/kk).toFixed(2);
-  if(Math.abs(e)>.97){const x1=Math.min(9*ax+10,l*V.s/kk*.5),bo=(m[2]&&m[2].boca)||0,cn=(n.sp||{}).con,ds=cn&&!/^Según/.test(cn);if(x1>9*ax){T.push([Math.sign(e),+(x1/ax).toFixed(1),r,mt,bo&&!ds&&x1>=9*ax+8.5?sisDe(p):0,p.mat,bo,+ax.toFixed(2)]);if(V3.dot(d,C.v)>.05)SG.push([p,d,x1*kk/V.s,pw(p)/2/V.s]);}}}
+  if(Math.abs(e)>.97){const x1=Math.min(9*ax+10,l*V.s/kk*.5),bo=(m[2]&&m[2].boca)||0,cn=conDe(n),b2=/Bridada/.test(cn)?'b':/Roscada/.test(cn)?'r':cn?'s':bo;if(x1>9*ax){T.push([Math.sign(e),+(x1/ax).toFixed(1),r,mt,(bo||cn)&&x1>=9*ax+8.5?(conSis(cn,p)||sisDe(p)):0,p.mat,b2,+ax.toFixed(2)]);if(V3.dot(d,C.v)>.05)SG.push([p,d,x1*kk/V.s,pw(p)/2/V.s]);}}}
  return{k:m[0]+JSON.stringify(T),f:b=>{m[1](b);T.forEach(([e,L,r,mt,si,mm,bo,ax])=>{if(si)enEscala(b,9,Math.sign(e),r/ax,r,q=>unir(q,si,mm,{hex:bo=='r',brida:bo=='b'}));});T.forEach(([e,L,r,mt,si])=>Array.isArray(e)?b.en([0,0,0],e,()=>b.torno([[0,r],[L,r]],mt)):b.en([0,0,0],e>0?'x':'-x',()=>b.torno([[si?9:7.5,r],[L,r]],mt)));},u:M.u,up:M.up,w:M.w,kk,ax,SG,PRE:M.f?ADJ(n.id).map(p=>[p,V3.norm(vec(n,N(p.a==n.id?p.b:p.a))),0,pw(p)/2/V.s]):null,x:q[0],y:q[1]};}
 {const pc=portsCalc;portsCalc=function(){const r=pc.apply(this,arguments);try{C=camara(PM());if(activo())S.nodes.forEach(n=>{if(r.H[n.id]&&n.type!='te'&&n.type!='tee_red'&&n.type!='flexible'&&n.type!='tanque'){const m=modelo(n);if(m&&!(m[2]&&m[2].libre)){const ps=ADJ(n.id)[0],o=ps&&N(ps.a==n.id?ps.b:ps.a);if(o&&!(m[2]&&m[2].pie&&Math.abs(V3.norm(vec(n,o))[1])>.9))r.H[n.id]*=proy(V3.norm(vec(n,o)));}}});}catch(e){}return r;};}
 const ORD=ORDEN,TUB0=tubo_(),ACO=acople,DF1=drawFit1;function tubo_(){return window.tubo;}
@@ -18446,6 +18467,8 @@ function paleta(ya){const mat=(document.getElementById('dmt')||{}).value||'Acero
 API.paleta=paleta;
 /* al elegir otro material para dibujar, la paleta muestra las piezas en ese material */
 document.addEventListener('click',()=>setTimeout(()=>{const d=document.getElementById('dmt');if(d&&d.value!=MATP&&MATP)paleta();},60),true);
+/* con el dibujo realista, bridas, roscas y soldaduras de «Conexión a la tubería» ya van en la pieza 3D: se omite el trazo plano que las superponía */
+{const d0=draw;let niv=0;draw=function(){if(niv||!activo())return d0.apply(this,arguments);niv=1;const L=S.nodes.filter(n=>n.sp&&dato(n.sp.con)&&modelo(n));L.forEach(n=>{CNX.set(n.id,n.sp.con);n.sp.con='';});try{return d0.apply(this,arguments);}finally{L.forEach(n=>{n.sp.con=CNX.get(n.id);});CNX.clear();niv=0;}};}
 API.alternar=function(v){API.on=v==null?!API.on:!!v;try{localStorage.setItem('isoflux_dibujo3d',API.on?'1':'0');}catch(e){}const b=document.getElementById('b3dr');if(b)b.classList.toggle('on',API.on);draw();paleta();};
 {const a=document.getElementById('bk');if(a){const b=document.createElement('button');b.id='b3dr';b.textContent='Dibujo realista';b.title='Alternar entre el dibujo 3D realista y el dibujo clásico';b.classList.toggle('on',API.on);b.onclick=()=>API.alternar();a.after(b);}}
 try{draw();setTimeout(paleta,1200);}catch(e){API.error=e.message;}
@@ -18456,39 +18479,206 @@ try{draw();setTimeout(paleta,1200);}catch(e){API.error=e.message;}
 /* ===== V44 · Paleta sin elementos duplicados =====
    · «Unión» y «Coupling» cumplían la misma función: queda un solo botón, «Unión (coupling)», con las opciones de los dos.
    · «Brida ciega» estaba como botón y como configuración de «Brida»: queda solo el botón.
-   Los proyectos guardados no se convierten: sus couplings y bridas ciegas se abren, se editan, se dibujan y se
-   cuentan en el despiece con el mismo nombre de antes (así conservan los precios que ya tenían asignados). */
+   Las fichas correspondientes están en v170_fichas.js. Los proyectos guardados no se convierten: sus couplings y
+   bridas ciegas se abren, se editan, se dibujan y se cuentan en el despiece con el mismo nombre de antes. */
 (function(){
 'use strict';
-const SEG='Según la tubería',SIN='Sin especificar';
-const TIPOS=[SEG,'Roscada (niple)','Soldada (a tope / socket)','Soldada por capilaridad (cobre)','Prensada (press-fit)','Abocinada (flare)','Compresión (PE-AL-PE)','Electrofusión (PE)','Termofusión (PE)','Ranurada (tipo Victaulic)','Mecánica'];
-const CUERPOS=[SEG,'Acero galvanizado','Acero al carbón','Hierro dúctil','Latón','Bronce','Cobre','Acero inoxidable','PE 100'];
-const CLASES=[SIN,'150#','300#','3000#','PN10','PN16'];
-const formUnion=s=>OPT('s_tipo','Tipo de unión',s.tipo||SEG,TIPOS)+OPT('s_cuerpo','Material',s.cuerpo||SEG,CUERPOS)+OPT('s_clase','Clase / presión',s.clase||SIN,CLASES)+OPT('s_norma','Norma',s.norma||SIN,[SIN,'ASME B16.11','ISO 8085 (PE)','Otra'])+TX(s,'marca','Marca / modelo');
-
-const spx0=window.spx;
-window.spx=function(o){
- let h=spx0.apply(this,arguments);const s=(o&&o.sp)||{};
- if(o&&o.type==='union')h=h.replace(spUn(s),()=>formUnion(s));
- if(o&&o.type==='brida'&&s.conf!=='Brida ciega')h=h.replace(/<option\s*>Brida ciega<\/option>/,'');
- return h;
-};
-
-/* despiece: agrega el material y la clase de la unión, y omite lo que se dejó «según la tubería» o «sin especificar» */
-const spt0=window.spt;
-window.spt=function(n){
- if(!n||n.type!=='union'||!n.sp)return spt0.apply(this,arguments);
- const s=n.sp,v=x=>x&&x!==SEG&&x!==SIN?x:'';
- const m=Object.assign({},n,{sp:Object.assign({},s,{tipo:[v(s.tipo),v(s.cuerpo),v(s.clase)].filter(Boolean).join(' · '),norma:v(s.norma)})});
- return spt0.call(this,m);
-};
-
 const c=document.querySelector('button[data-t="coupling"]'),u=document.querySelector('button[data-t="union"]');
 if(c&&u){
  const t=[...u.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(t)t.textContent='Unión (coupling)';
  u.title='Unión o coupling: une dos tubos en línea (roscada, soldada, prensada, electrofusión, compresión, ranurada…)';
  c.remove();
 }
+})();
+
+</script>
+<script>
+/* ===== V44 · Fichas de propiedades coherentes con el dibujo y el despiece =====
+   · Lo que depende de la tubería (material, conexión) parte en «Según la tubería» y muestra el valor real; si se elige
+     otro, el dibujo 3D y el despiece lo usan. El material y la unión se leen de ISO_RENDER.resuelto: una sola fuente.
+   · Un dato que nadie ha llenado aparece «Sin especificar», no como si se hubiera elegido.
+   · Piezas de oxígeno, manifold, tanque criogénico, caja de zona y alarma tienen ficha y nombre propios.
+   · El encabezado de la ficha muestra la misma pieza 3D del dibujo.
+   · Al cambiar material o diámetro de una tubería, sus componentes la siguen.
+   Los precios unitarios ya asignados se conservan aunque la descripción del renglón haya mejorado. */
+(function(){
+'use strict';
+if(typeof NSP==='undefined'||typeof NST==='undefined'||!window.ISO_RENDER)return;
+const R3=window.ISO_RENDER,dato=R3.dato,SEG='Según la tubería',SIN='Sin especificar';
+const E=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+/* data-v59 evita que se agregue «No aplica» donde no tiene sentido */
+const SEL=(k,l,v,ops)=>{const L=ops.map(o=>Array.isArray(o)?o:[o,o]);if(v&&!L.some(o=>o[0]===v))L.push([v,v]);return`<label>${l}</label><select data-k="${k}" data-v59="1">${L.map(o=>`<option value="${E(o[0])}" ${o[0]===v?'selected':''}>${E(o[1])}</option>`).join('')}</select>`;};
+const NUM=(k,l,v,ph)=>`<label>${l}</label><input data-k="${k}" type="number" min="0" step="any" value="${E(v||'')}" placeholder="${E(ph||'')}">`;
+const TXT=(k,l,v,ph)=>`<label>${l}</label><input data-k="${k}" value="${E(v||'')}" placeholder="${E(ph||'')}">`;
+const MARCA=s=>TXT('s_marca','Marca / modelo',s.marca);
+const NOTA=t=>`<div style="font-size:11px;opacity:.75;margin:3px 0 0">${t}</div>`;
+const nodo=()=>{try{return so()||{};}catch(e){return{};}},res=n=>{try{return R3.resuelto(n)||{};}catch(e){return{};}};
+/* valor real si la ficha queda en «Según la tubería» */
+const auto=(n,k)=>{const c=Object.assign({},n,{sp:Object.assign({},n.sp,{[k]:''})});return res(c);};
+const segun=x=>[SEG,x?`${SEG} · ${x}`:SEG];
+const CUERPO=(s,n,L,l)=>SEL('s_cuerpo',l||'Material del cuerpo',s.cuerpo||SEG,[segun(auto(n,'cuerpo').cuerpo),...L]);
+const CONX=(k,l,s,n,L)=>SEL('s_'+k,l,s[k]||SEG,[segun(auto(n,k).union),...L]);
+
+/* ---------- formularios ---------- */
+NSP.union=(s,n)=>CONX('tipo','Tipo de unión',s,n,['Roscada (niple)','Soldada (a tope / socket)','Soldada por capilaridad (cobre)','Prensada (press-fit)','Abocinada (flare)','Compresión (PE-AL-PE)','Electrofusión (PE)','Termofusión (PE)','Ranurada (tipo Victaulic)','Mecánica'])
+ +CUERPO(s,n,['Acero galvanizado','Acero al carbón','Hierro dúctil','Latón','Bronce','Cobre','Acero inoxidable','PE 100'])
+ +SEL('s_clase','Clase / presión',s.clase||SIN,[SIN,'150#','300#','3000#','PN10','PN16'])+SEL('s_norma','Norma',s.norma||SIN,[SIN,'ASME B16.11','ISO 8085 (PE)','Otra'])+MARCA(s);
+NSP.union_u=(s,n)=>SEL('s_conx','Conexión de la unión universal',s.conx||'Roscada',['Roscada','Soldada (socket weld)','Bridada'])
+ +CUERPO(s,n,['Hierro maleable galvanizado','Acero forjado','Latón','Bronce','Acero inoxidable'])
+ +SEL('s_pu','Unidad de presión',s.pu||'psi',['psi','bar','mbar','kPa'])+NUM('s_pmax','Presión máx. de trabajo',s.pmax)
+ +SEL('s_norma','Norma',s.norma||SIN,[SIN,'ASME B16.39','ISO 49','Otra'])+MARCA(s);
+NSP.brida=s=>SEL('s_conf','Configuración',s.conf||'Par de bridas',['Par de bridas','Brida simple'])
+ +SEL('s_tipo','Tipo de brida',s.tipo||'Cuello soldable (WN)',['Cuello soldable (WN)','Deslizante (SO)','Roscada','Loca (lap joint)','Aislante dieléctrica'])
+ +SEL('s_clase','Clase / presión nominal',s.clase||SIN,[SIN,'150#','300#','600#','PN10','PN16','PN25'])+SEL('s_norma','Norma',s.norma||SIN,[SIN,'ASME B16.5','EN 1092-1','ASME B16.47','Otra'])
+ +SEL('s_cara','Cara',s.cara||SIN,[SIN,'RF (cara realzada)','FF (cara plana)'])+SEL('s_emp','Empaque',s.emp||SIN,[SIN,'Grafito','NBR','PTFE','Fibra comprimida'])+MARCA(s);
+const TER=(s,n)=>SEL('s_rosca','Extremo roscado',s.rosca||'NPT',['NPT','BSP (ISO 7)','Soldar (socket)'])+CUERPO(s,n,['Bronce','Latón','Acero galvanizado','Acero inoxidable'])
+ +NOTA(`Se une al tubo por: <b>${E(res(n).union||'—')}</b>`)+MARCA(s);
+NSP.term_m=NSP.term_h=TER;
+NSP.tapon_m=(s,n)=>SEL('s_rosca','Rosca del tapón',s.rosca||'NPT',['NPT','BSP (ISO 7)'])+SEL('s_cabeza','Cabeza',s.cabeza||'Hexagonal',['Hexagonal','Cuadrada','Hexagonal interior (Allen)'])
+ +CUERPO(s,n,['Acero galvanizado','Acero al carbón','Latón','Bronce','Acero inoxidable'])+MARCA(s);
+NSP.tapon_h=(s,n)=>CONX('rosca','Conexión',s,n,['NPT','BSP (ISO 7)','Soldable (socket)','Electrofusión (PE)'])+CUERPO(s,n,['Acero galvanizado','Acero al carbón','Latón','Bronce','Acero inoxidable','PE 100','Cobre'])+MARCA(s);
+NSP.reduccion=(s,n)=>SEL('s_tipo','Tipo de reducción',s.tipo||'Concéntrica',['Concéntrica','Excéntrica','Buje (bushing)','Copa (reducción roscada)','Brida reductora'])
+ +CONX('conx','Conexión',s,n,['Roscada','Soldada','Soldada por capilaridad (cobre)','Prensada (press-fit)','Bridada','Electrofusión (PE)'])
+ +CUERPO(s,n,['Acero galvanizado','Acero al carbón','Latón','Bronce','Cobre','Acero inoxidable','PE 100'])+MARCA(s);
+NSP.tee_red=(s,n)=>{let d='';try{d=redTxt(n);}catch(e){}return NOTA('Diámetros conectados: <b>'+E(d)+'</b>')+CONX('conx','Conexión',s,n,['Roscada','Soldable (socket weld)','A tope (butt weld)','Soldada por capilaridad (cobre)','Prensada (press-fit)','Electrofusión (PE)'])
+ +CUERPO(s,n,['Hierro maleable galvanizado','Acero al carbón forjado','Latón','Acero inoxidable','Cobre','PE 100'])+MARCA(s);};
+{const f=NSP.alivio;NSP.alivio=(s,n)=>f(s,n).replace(/<label>Tipo<\/label><select[\s\S]*?<\/select>/,()=>SEL('s_tipo','Tipo',s.tipo||'Resorte (PSV)',['Resorte (PSV)','Piloto operada','Alivio interno del regulador (token)','PSV de oxígeno']));}
+
+/* válvula, medidor y regulador: se ajusta la ficha original para no perder sus campos */
+if(window.REG_T&&!REG_T.some(x=>x[0]==='Regulador de línea O₂'))REG_T.push(['Regulador de línea O₂','Regulador de línea de O₂','Reduce la presión de la central a la presión de distribución (≈ 4 bar). Cuerpo y asientos limpios para oxígeno']);
+const caja=h=>{const d=document.createElement('div');d.innerHTML=h;return d;};
+const quita=(d,k,re,v)=>{const x=d.querySelector(`[data-k="${k}"]`);if(x)[...x.options].forEach(o=>{if(re.test(o.text)&&o.value!==v)o.remove();});};
+const cambia=(d,k,h)=>{const x=d.querySelector(`[data-k="${k}"]`);if(!x)return;const l=x.previousElementSibling;if(l&&l.tagName==='LABEL')l.remove();x.insertAdjacentHTML('beforebegin',h);x.remove();};
+const CAL={Diafragma:[1.6,100],Rotativo:[10,1000],Turbina:[65,16000]},GS=['G1.6','G2.5','G4','G6','G10','G16','G25','G40','G65','G100','G160','G250','G400','G650','G1000','G1600','G2500','G4000','G6500','G10000','G16000'];
+const spx0=window.spx;
+window.spx=function(o){
+ const h0=spx0.apply(this,arguments);if(!o||!/^(valvula|medidor|regulador)$/.test(o.type))return h0;
+ const s=o.sp||{},d=caja(h0),m=()=>d.querySelector('[data-k="s_marca"]');
+ if(o.type==='valvula'){const L=m()&&m().previousElementSibling,add=x=>L?L.insertAdjacentHTML('beforebegin',x):d.insertAdjacentHTML('beforeend',x);
+  if(s.zona){cambia(d,'s_tipo','');add(TXT('s_zserv','Área o servicio que controla',s.zserv,'Ej. UCI · piso 2')+TXT('s_zgas','Gas',s.zgas,'Ej. Oxígeno')+SEL('s_zcaja','Caja',s.zcaja||SIN,[SIN,'Empotrada con visor','Sobrepuesta con visor'])+NUM('s_zalt','Altura al piso (m)',s.zalt));}
+  add(CUERPO(s,o,['Latón','Bronce','Acero al carbón','Hierro dúctil','Acero inoxidable','PE 100'])+SEL('s_clase','Clase / presión',s.clase||SIN,[SIN,'600 WOG','1000 WOG','150#','300#','600#','PN10','PN16','PN40'])+(/^$|Bola/.test(s.tipo||'')?SEL('s_paso','Paso',s.paso||SIN,[SIN,'Total','Reducido']):''));}
+ if(o.type==='medidor'){const r=CAL[Object.keys(CAL).find(k=>(s.tipo||'Diafragma').startsWith(k))];cambia(d,'s_g',SEL('s_g','Calibre',s.g||SIN,[SIN,...GS.filter(g=>{const v=+g.slice(1);return!r||(v>=r[0]&&v<=r[1]);}),'Otro']));}
+ if(o.type==='regulador'){quita(d,'s_tipo',/^(Etapa simple|Doble etapa|Con alivio)$/,s.tipo);if(!/GLP/.test(s.tipo||''))quita(d,'s_conx',/POL/,s.conx);}
+ return d.innerHTML;
+};
+
+/* ---------- despiece ---------- */
+let VIEJO=false;
+const M1='\u0001',MARCAS={zona:'Caja de válvula de zona',alarma:'Alarma de presión de área',cil:'Manifold de cilindros',vie:'Tanque criogénico (VIE)'};
+const min=c=>/^PE/.test(c)?c:c.charAt(0).toLowerCase()+c.slice(1);
+const J=a=>a.filter(Boolean).join(' · '),cu=n=>{const c=dato((n.sp||{}).cuerpo)||res(n).cuerpo;return c?'cuerpo '+min(c):'';},un=(n,v)=>dato(v)||res(n).union;
+const T170={
+ union:(n,s)=>[un(n,s.tipo),cu(n),dato(s.clase),dato(s.norma),s.marca],
+ union_u:(n,s)=>[dato(s.conx)||'Roscada',cu(n),s.pmax&&`Pmáx ${s.pmax} ${s.pu||'psi'}`,dato(s.norma),s.marca],
+ brida:(n,s)=>[dato(s.conf),dato(s.clase),dato(s.norma),dato(s.cara),dato(s.emp)&&'empaque '+s.emp,s.marca],
+ con_ciego:(n,s)=>[dato(s.tipo)||'Tapa ciega roscada (flare)',cu(n),s.marca],
+ term_m:(n,s)=>[dato(s.rosca)||'NPT',cu(n),un(n)&&'al tubo: '+un(n).toLowerCase(),s.marca],
+ tapon_m:(n,s)=>[dato(s.rosca)||'NPT',cu(n),dato(s.cabeza),s.marca],
+ tapon_h:(n,s)=>[un(n,s.rosca),cu(n),s.marca],
+ reduccion:(n,s)=>[dato(s.tipo)||'Concéntrica',un(n,s.conx),cu(n),s.marca],
+ tee_red:(n,s)=>{let d='';try{d=redTxt(n);}catch(e){}return[d,un(n,s.conx),cu(n),s.marca];},
+ valvula:(n,s)=>[s.zona&&M1+'zona',s.zona&&s.zserv,s.zona&&s.zgas,s.zona&&dato(s.zcaja),cu(n),dato(s.clase),dato(s.paso)&&'paso '+s.paso.toLowerCase(),s.marca],
+ tanque:(n,s)=>/cilindros/i.test(s.tipo||'')?[M1+'cil',sust(n),+s.ncil>0&&s.ncil+' cilindros',+s.ccil>0&&s.ccil+' m³ c/u',dato(s.conm)&&'conmutación '+s.conm.toLowerCase(),s.marca]:/criog/i.test(s.tipo||'')?[M1+'vie',sust(n),capT(n),+s.nvap>0&&s.nvap+' vaporizadores ambientales',s.pserv&&'P servicio '+s.pserv,dato(s.resp)&&'reserva: '+s.resp.toLowerCase(),s.marca]:null};
+T170.term_h=T170.term_m;
+const esCen=n=>n&&n.type==='tanque'&&/cilindros|criog/i.test((n.sp||{}).tipo||'');
+const rec=n=>(n.sp&&n.sp.rec)||{},sust=n=>{const r=rec(n);return r.sust==='Otra sustancia'?(r.otra||'Otra sustancia'):r.sust||(esCen(n)?'Oxígeno':'GLP');},capT=n=>{const r=rec(n);return+r.cap>0?(+r.cap).toLocaleString('es-CO')+' '+(r.ucap||'gal'):'';};
+const spt0=window.spt;
+window.spt=function(n){
+ if(VIEJO||!n)return spt0.apply(this,arguments);
+ if(n.type==='sen_pre'&&/Alarma/.test((n.sp||{}).tipo||''))return' · '+M1+'alarma'+spt0.apply(this,arguments);
+ const f=T170[n.type],a=f&&f(n,n.sp||{});if(!a){const s=n.sp||{};let t=spt0.apply(this,arguments);if(/^(medidor|regulador)$/.test(n.type)){const x=J([dato(s.conx),n.type==='regulador'&&s.opso!=='No'&&dato(s.opso)]);if(x)t+=' · '+x;t=t.replace(' · '+SIN,'');}return t;}
+ const t=J(a);return t?' · '+t:'';
+};
+/* nombre del recipiente aunque solo se haya llenado la capacidad (antes: «Tanque de undefined») */
+if(window.REC25&&REC25.nombre){const f=REC25.nombre;REC25.nombre=n=>VIEJO?f(n):esCen(n)?'Tanque':J(['Tanque de '+sust(n)]).trim()+(capT(n)?' '+capT(n):'');}
+/* tomas de gases medicinales e industriales: caudal, no potencia ni accesorios de combustión */
+const TOMAS=(window.O2_TOMAS||[]).map(x=>x[0]).filter(x=>x!=='Otro equipo'),flu=()=>{try{return V40flu.fl().n;}catch(e){return'Oxígeno';}},porQ=()=>{try{return!!V40flu.porCaudal();}catch(e){return false;}};
+const esToma=n=>n&&n.type==='consumo'&&n.eq&&n.eq.nombre&&n.eq.nombre!=='Ninguno'&&(TOMAS.includes(n.eq.nombre)||porQ());
+const gasToma=n=>porQ()?flu():/aire/i.test(n.eq.nombre)?'Aire':'Oxígeno';
+const clave=r=>[r.cat,r.name,r.spec,r.nw?'N':(r.est||'E')].join('|');
+const bom0=window.bom;
+window.bom=function(){
+ const T=S.nodes.filter(esToma),EQS=T.map(n=>n.eq);let L;
+ T.forEach(n=>{n.eq=null;});try{L=bom0.apply(this,arguments);}finally{T.forEach((n,i)=>{n.eq=EQS[i];});}
+ const vis=n=>!(window.CAPOFF&&CAPOFF(n));
+ L.forEach(r=>{const i=r.spec.indexOf(M1);if(i<0)return;const m=/\u0001(\w+)/.exec(r.spec)[1];r.name=MARCAS[m];r.spec=r.spec.replace(' · '+M1+m,'');r.k=clave(r);});
+ const X=[];T.filter(vis).forEach(n=>{const obra=n.obra||'Nueva',nw=obra==='Nueva',e=n.eq,s=n.sp||{},r={cat:'Equipos',name:e.nombre,spec:J([+e.qlm>0?e.qlm+' L/min':'caudal sin definir',gasToma(n),e.p,dato(s.ut)]),q:1,u:'u',refs:[n.tag],nw,est:obra};r.k=clave(r);const y=X.find(z=>z.k===r.k);if(y){y.q++;y.refs.push(n.tag);}else X.push(r);});
+ if(X.length){let i=-1;L.forEach((r,j)=>{if(/^(Tubería|Accesorios|Componentes|Equipos)$/.test(r.cat))i=j;});L.splice(i+1,0,...X);}
+ if(!VIEJO&&S.prices&&Object.keys(S.prices).length&&L.some(r=>S.prices[r.k]==null))precios(L);
+ return L;
+};
+/* un renglón que cambió de descripción hereda el precio que ya tenía; el precio anterior no se borra */
+function precios(L){let V;VIEJO=true;try{V=bom0();}catch(e){return;}finally{VIEJO=false;}
+ const K=new Set(L.map(r=>r.k)),KV=new Set(V.map(r=>r.k)),sob=V.filter(r=>!K.has(r.k)&&S.prices[r.k]!=null),us=new Set();
+ L.forEach(r=>{if(KV.has(r.k)||S.prices[r.k]!=null)return;const v=sob.find(x=>x.cat===r.cat&&x.refs.some(t=>r.refs.includes(t))&&!us.has(x.k+r.refs[0]));if(v){us.add(v.k+r.refs[0]);S.prices[r.k]=S.prices[v.k];}});}
+
+/* ---------- encabezado: la misma pieza 3D del dibujo ---------- */
+const IC=new Map();
+function pieza3d(o,k){
+ if(!R3.on||!R3.iniciar())return'';let t,sp={},mat,dia=o.dia,op={est:o.est,eq:o.eq};
+ if(k==='p'){t='tubo';mat=o.mat;}
+ else{const r=res(o);mat=r.p?r.p.mat:o.mat;if(r.p)dia=r.p.dia;t=o.type;sp=Object.assign({},o.sp);
+  if(t==='te'){const L=ADJ(o.id);if(L.length<2)t='tubo';else if(L.length>2)t='te';else{const v=L.map(p=>{const q=N(p.a===o.id?p.b:p.a);return dirv(o,q);}),c=v[0][0]*v[1][0]+v[0][1]*v[1][1]+v[0][2]*v[1][2];t=c<-.97?'tubo':'codo';}}}
+ op.dia=dia;const q=[t,mat,dia,R3.gas&&R3.gas(),o.est,(o.eq||{}).nombre,k==='p'?o.union:'',...['tipo','cuerpo','conx','con','rosca','cabeza','conf','ext','prot','act','opso','zona','tapa','dp','func','estado','ncil'].map(x=>sp[x])].join('|');
+ if(!IC.has(q)){let u='';try{const c=R3.icono(t,sp,mat,150,104,op);u=c?c.toDataURL():'';}catch(e){}if(IC.size>300)IC.clear();IC.set(q,u);}
+ const u=IC.get(q);return u?`<img class="p170" src="${u}" width="150" height="104" alt="">`:'';}
+if(window.ELEMICO){const f=ELEMICO.svgFor,g=ELEMICO.nombre;
+ ELEMICO.svgFor=function(o,k){let h='';try{if(o&&!(o.type==='consumo'&&o.eq&&o.eq.nombre&&o.eq.nombre!=='Ninguno'&&!esToma(o)))h=pieza3d(o,k);}catch(e){}return h||f.apply(this,arguments);};
+ ELEMICO.nombre=function(o,k){if(o&&k!=='p'){const s=o.sp||{};if(o.type==='valvula'&&s.zona)return MARCAS.zona;if(esCen(o))return/criog/i.test(s.tipo)?MARCAS.vie:MARCAS.cil;if(o.type==='sen_pre'&&/Alarma/.test(s.tipo||''))return MARCAS.alarma;if(o.type==='te')return acc(o);if(o.type!=='consumo'){try{return cname(o)||g.apply(this,arguments);}catch(e){}}}return g.apply(this,arguments);};}
+/* qué accesorio es un nodo, con el mismo criterio del despiece */
+function acc(o){const L=ADJ(o.id);if(!L.length)return'Nodo';if(L.length===1)return'Extremo de tubería';if(L.length>3)return'Cruz';if(L.length===3)return L.some(p=>p.dia!==L[0].dia)?'Tee reducida':'Tee';
+ const v=L.map(p=>dirv(o,N(p.a===o.id?p.b:p.a))),c=v[0][0]*v[1][0]+v[0][1]*v[1][1]+v[0][2]*v[1][2],g=Math.round(180-Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI);return g>=5?`Codo ${g}°`:L[0].dia!==L[1].dia?'Reducción':L[0].mat!==L[1].mat?'Cambio de material':'Empalme recto';}
+
+/* ---------- panel ---------- */
+const css=document.createElement('style');css.textContent=`#pp .r170{font-size:12px;line-height:1.5;margin:6px 0 8px;padding:7px 10px;border-radius:9px;background:rgba(90,140,200,.12);border:1px solid rgba(143,201,255,.22)}#pp .r170 b{font-weight:600}
+#pp .a170{font-size:12px;margin:5px 0;padding:6px 9px;border-left:3px solid #ffb020;background:rgba(255,176,32,.1)}#pp .a170 button{margin-top:4px}#pp:has(.p170) .phd .symi{display:none}.pheroicbox .p170,.fheroic24 .p170{display:block;width:150px;height:auto;max-width:100%;margin:auto}`;document.head.appendChild(css);
+const sec=(pp,re)=>[...pp.querySelectorAll('details')].find(d=>re.test((d.querySelector('summary')||{}).textContent||''));
+const cuerpoSec=d=>d.querySelector('.pb')||d;
+function nueva(pp,t,h){const ref=sec(pp,/Recipiente|Identificaci/),d=document.createElement('details');d.className='pac';d.open=true;d.dataset.key='s170';d.innerHTML=`<summary><span>⚙️</span><span>${t}</span></summary><div class="pb">${h}</div>`;if(ref)ref.after(d);else pp.appendChild(d);}
+const oculta=(pp,k)=>{const x=pp.querySelector(`[data-k="${k}"]`);if(!x)return;x.style.display='none';const l=x.previousElementSibling;if(l&&l.tagName==='LABEL')l.style.display='none';};
+/* con qué se une al tubo: manda «Conexión a la tubería», luego la conexión propia de la pieza */
+function uneCon(o,r){const s=o.sp||{},c=dato(s.con),x=dato(s.conx);if(c)return c;if(o.type==='tapon_h'&&dato(s.rosca))return s.rosca;if(/^(regulador|medidor|valvula)$/.test(o.type)&&/^(Bridada|Wafer)/.test(x))return x;return r.union;}
+function fichaExtra(){
+ const pp=document.getElementById('pp');if(!pp||!sel||(Array.isArray(ms)&&ms.length>1)||sel.k==='a')return;const o=so();if(!o||pp.querySelector('.r170'))return;
+ /* un valor guardado que la lista no trae se muestra tal cual, no la primera opción */
+ pp.querySelectorAll('select[data-k]').forEach(x=>{const k=x.dataset.k,m={a:'anc',e:'eq',s:'sp'}[k[1]==='_'?k[0]:''],v=m?(o[m]||{})[k.slice(2)]:o[k];if(typeof v==='string'&&v&&![...x.options].some(q=>q.value===v)&&k!=='type'){const q=document.createElement('option');q.value=q.textContent=v;x.appendChild(q);x.value=v;}});
+ const ide=sec(pp,/Identificaci/),r=sel.k==='n'?res(o):null;let h='';
+ if(sel.k==='p'){h=`<b>${E(o.mat)}</b> Ø ${E(o.dia)}"<br>Unión: <b>${E(R3.NOMS[R3.sisDe(o)]||'—')}</b>`;}
+ else if(r.p||r.cuerpo){const c=[];if(o.type==='te')c.push(`<b>${E(acc(o))}</b>${r.cuerpo&&!/Extremo|Nodo|Empalme/.test(acc(o))?' de '+E(min(r.cuerpo)):''}`);else if(r.cuerpo)c.push(`Cuerpo: <b>${E(r.cuerpo)}</b>`);
+  if(r.p)c.push(`Tubería: <b>${E(r.p.mat)}</b> Ø ${E(r.p.dia)}"`);if(r.union&&!/Extremo|Nodo/.test(o.type==='te'?acc(o):''))c.push(`Unión con el tubo: <b>${E(uneCon(o,r))}</b>`);h=c.join('<br>');}
+ if(h){const d=document.createElement('div');d.className='r170';d.innerHTML=h;const ref=pp.querySelector('.phero')||pp.querySelector('.phd');if(ref)ref.after(d);else pp.prepend(d);}
+ /* encabezado: el nombre propio de la pieza; el icono pequeño sobra si arriba ya está la pieza 3D */
+ {const t=pp.querySelector('.phd>b');if(t&&pp.querySelector('.p170'))[...t.parentElement.children].forEach(x=>{if(x!==t&&x.querySelector&&(x.matches('svg,img')||x.querySelector('svg,img')))x.style.display='none';});
+  if(t&&sel.k==='n'&&o.type!=='te'){const m=esCen(o)||(o.sp||{}).zona||/Alarma/.test((o.sp||{}).tipo||'')?ELEMICO.nombre(o,'n'):esToma(o)?'Toma de gas':'';if(m)t.textContent=m+' · '+o.tag;}}
+ if(sel.k!=='n')return;
+ /* el material y el diámetro de un componente son los de su tubería */
+ const Lp=ADJ(o.id);if(ide&&Lp.length&&o.type!=='te'&&o.type!=='tanque'){const m=ide.querySelector('[data-k="mat"]'),l=m&&m.previousElementSibling;if(l&&l.tagName==='LABEL'&&l.textContent.trim()==='Material')l.textContent='Material de la tubería';
+  if(m&&m.style.display!=='none'&&!Lp.some(p=>p.mat===o.mat)&&!RO){const d=document.createElement('div');d.className='a170';d.innerHTML=`La tubería conectada es de <b>${E(r.p.mat)}</b> y aquí dice <b>${E(o.mat)}</b>. El dibujo usa la tubería y el despiece usa este dato.<br><button type="button">Usar ${E(r.p.mat)}</button>`;d.querySelector('button').onclick=()=>{hs();o.mat=r.p.mat;panel();draw();};m.after(d);}}
+ const s=o.sp||{};
+ if(esCen(o)){['vap28','legal28'].forEach(i=>{const x=document.getElementById(i);if(x&&!/GLP|Propano|Butano/.test(sust(o)))x.remove();});
+  const rc=document.getElementById('rc25');if(rc){const x=rc.querySelector('[data-r="sust"]');if(x&&!rec(o).sust){x.value='Oxígeno';const p=rc.querySelector('summary .pn');if(p)p.textContent='Oxígeno';}
+   ['diam','largo','ori','base','az','hbase','gbase','_htot','llen'].forEach(k=>{const y=rc.querySelector(`[data-r="${k}"]`);if(y&&y.parentElement)y.parentElement.style.display='none';});
+   if(/cilindros/i.test(s.tipo))['cap','ucap'].forEach(k=>{const y=rc.querySelector(`[data-r="${k}"]`);if(y&&y.parentElement)y.parentElement.style.display='none';});}
+  nueva(pp,/criog/i.test(s.tipo)?'Tanque criogénico (VIE)':'Manifold de cilindros',/criog/i.test(s.tipo)?NUM('s_nvap','Vaporizadores ambientales',s.nvap,'2')+TXT('s_pserv','Presión de servicio',s.pserv,'Ej. 10 bar')+SEL('s_resp','Reserva',s.resp||SIN,[SIN,'Manifold de cilindros','Segundo tanque','Sin reserva'])+MARCA(s)
+   :NUM('s_ncil','Número total de cilindros',s.ncil,'8')+NUM('s_ccil','Contenido por cilindro (m³)',s.ccil,'Ej. 6,5')+SEL('s_conm','Conmutación entre bancos',s.conm||SIN,[SIN,'Automática','Semiautomática','Manual'])+TXT('s_pserv','Presión de salida',s.pserv,'Ej. 4 bar')+MARCA(s)+NOTA('El dibujo muestra dos bancos con la mitad de los cilindros cada uno (máximo 8 por banco).'));}
+ if(esToma(o)&&!porQ()){const e=o.eq;['e_nombre','e_kw','e_pmin','e_pmed','e_gas','e_red','rTipo','rVol','rVs','rVi'].forEach(k=>oculta(pp,k));
+  const d=sec(pp,/Equipo de consumo/);if(d){const t=d.querySelector('summary span:nth-child(2)');if(t)t.textContent='Toma de gas medicinal o industrial';const i=d.querySelector('summary span');if(i)i.textContent='🫁';
+   cuerpoSec(d).insertAdjacentHTML('afterbegin',SEL('e_nombre','Tipo de toma o equipo',e.nombre,[...TOMAS,'Ninguno']).replace('data-k="e_nombre"','data-k="e_nombre" id="tm170"')+NUM('e_qlm','Caudal de diseño (L/min)',e.qlm)+SEL('s_ut','Unidad terminal / conexión',s.ut||SIN,[SIN,'DISS (CGA V-5)','NIST (ISO 5359)','AFNOR (NF S 90-116)','DIN 13260','Ohmeda / Chemetron (rápida)','Conexión roscada de equipo'])+NOTA('El fluido del proyecto es un gas combustible. Cambia el fluido a oxígeno en el modelador de flujo para calcular con este caudal.'));
+   const x=document.getElementById('tm170');if(x)x.addEventListener('change',()=>{const q=(window.O2_TOMAS||[]).find(t=>t[0]===x.value);if(q&&q[1]>0)o.eq.qlm=q[1];});}}
+}
+const pn0=window.panel;window.panel=function(){const r=pn0.apply(this,arguments);try{fichaExtra();}catch(e){console.error('fichas170',e);}return r;};
+/* las opciones que muestran u ocultan campos, o que cambian la pieza, refrescan la ficha al soltar */
+const REF=/^(s_tipo|s_cuerpo|s_conx|s_con|s_rosca|s_conf|s_cabeza|s_act|s_estado|s_ncil|est|mat|dia|union)$/;
+document.getElementById('pp').addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;const o=nodo();
+ if(k==='type'&&o.sp){/* otro tipo de componente: se sueltan los datos que no existen en su ficha */let q=false;['tipo','conx','cuerpo','rosca','conf','clase','norma','g','opso','cabeza','cara','emp','zona'].forEach(x=>{if(o.sp[x]!=null){delete o.sp[x];q=true;}});if(q)setTimeout(()=>{panel();draw();},0);return;}
+ if(REF.test(k))setTimeout(()=>{panel();},0);});
+/* al cambiar material o diámetro de una tubería, los componentes que tenían ese mismo valor la siguen */
+let ANTES=null;
+const guarda=e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;ANTES=null;if(!sel||sel.k!=='p'||!/^(mat|dia)$/.test(k||''))return;const p=so();if(p)ANTES={p,k,v:p[k]};};
+const sigue=()=>{const a=ANTES;ANTES=null;if(!a||a.p[a.k]===a.v)return;let c=false;[a.p.a,a.p.b].forEach(id=>{const n=N(id);if(!n||n[a.k]!==a.v)return;if(ADJ(id).some(p=>p!==a.p&&p[a.k]===a.v))return;n[a.k]=a.p[a.k];c=true;});if(c)draw();};
+const PP=document.getElementById('pp');PP.addEventListener('input',guarda,true);PP.addEventListener('input',sigue);
+/* central de oxígeno recién insertada: la sustancia queda registrada desde el inicio */
+const ins0=window.V26ins;window.V26ins=function(n){const r=ins0?ins0.apply(this,arguments):undefined;try{if(esCen(n)&&!rec(n).sust){const g=porQ()&&window.REC25&&REC25.SUST[flu()]?flu():'Oxígeno',s=REC25.SUST[g];n.sp.rec=Object.assign({sust:g,rot:s[0],franja:s[1],cuerpo:s[2]},n.sp.rec);}}catch(e){}return r;};
 })();
 
 </script>
