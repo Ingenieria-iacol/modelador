@@ -18944,6 +18944,11 @@ if(!listo()){let n=0;const t=setInterval(()=>{if(listo()||++n>60){clearInterval(
 
 /* la lanza de oxicorte consume oxígeno por caudal además del gas de calentamiento */
 const a0=addNode;addNode=function(){const n=a0.apply(this,arguments);try{if(n&&n.eq&&n.eq.nombre==='Lanza de oxicorte'&&!(+n.eq.qlm>0)){const q=est('Lanza de oxicorte','qlm');if(q)n.eq.qlm=q;}}catch(e){}return n;};
+/* al ubicar el equipo sobre el extremo de una tubería, Isoflux convierte el nodo que ya existe en vez de crear uno,
+   y el equipo elegido se perdía (quedaba «Punto de consumo»). Aquí se le asigna igual que cuando el nodo es nuevo */
+let elegido=null,enEq=false;/* el botón del equipo pulsa por dentro el de «consumo»: ese clic no lo borra */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-eq97],[data-t]');if(b){if(b.dataset.eq97){elegido=b.dataset.eq97;enEq=true;setTimeout(()=>enEq=false,0);}else if(!enEq)elegido=null;}},true);
+if(window.placeEnd){const c0=window.placeEnd;window.placeEnd=function(t){const r=c0.apply(this,arguments);try{if(t!=='flexible'&&r&&r!==true&&window.PRESET&&PRESET.t===t&&window.V26ins)V26ins(r,t);/* tomas de O₂ y demás plantillas */if(t==='consumo'&&elegido&&r&&r!==true&&r.type==='consumo'&&(!r.eq||!r.eq.nombre||r.eq.nombre==='Ninguno')){r.eq=Object.assign({},r.eq,{nombre:elegido,kw:P.kw[elegido]||10});if(/matriz/i.test(elegido))r.eq.zonas=r.eq.zonas||3;if(elegido==='Lanza de oxicorte'){const q=est('Lanza de oxicorte','qlm');if(q)r.eq.qlm=q;}}}catch(e){}return r;};}
 /* al buscar en la paleta los rótulos de grupo estorban: solo quedan los que tienen resultados */
 document.addEventListener('input',e=>{if(e.target.id==='pal24q')setTimeout(()=>document.querySelectorAll('.g171').forEach(h=>{let x=h.nextElementSibling,v=false;while(x&&!x.classList.contains('g171')){if(x.style.display!=='none')v=true;x=x.nextElementSibling;}h.style.display=v?'':'none';}),0);});
 })();
