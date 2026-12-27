@@ -18589,7 +18589,10 @@ Object.assign(API,{racor,famDe,matSolo,cuerpoDe,adaptador,conSisT,conSis,conDe,v
 /* ───────── 6 · Vínculo con Isoflux: solo sustituye funciones de dibujo en memoria; el archivo original no se edita ───────── */
 if(typeof ORDEN!='function'||typeof P!='function')return;
 let C=null,SPR=new Map(),CURP=null;
-const activo=()=>API.on&&!window.LOD_ON&&!(window.CADM&&CADM.on)&&iniciar();
+/* fluidez: si un cuadro realista tarda más de TOPE ms en este equipo, mientras la persona gira, acerca o arrastra se dibuja en modo clásico y al soltar vuelve el realista.
+   No aplica a capturas, videos ni recorridos: solo cuando hay un gesto en curso sobre el lienzo */
+const TOPE=60;let costo=0,gesto=-1e9,ligero=false,vuelve=0;API.fluidez=()=>({costo:Math.round(costo),ligero});
+const activo=()=>!ligero&&API.on&&!window.LOD_ON&&!(window.CADM&&CADM.on)&&iniciar();
 lectura=n=>{try{const R=calcR;if(R&&R.pn&&R.pn[n.id]&&isFinite(R.pn[n.id].P)){let mx=0;for(const k in R.pn)if(isFinite(R.pn[k].P))mx=Math.max(mx,R.pn[k].P);return Math.round(Math.max(0,Math.min(1,R.pn[n.id].P/(mx*1.3||1)))*40)/40;}}catch(e){}return 0;};
 const proy=d=>Math.hypot(V3.dot(C.r0,d),V3.dot(C.up,d));
 function marco(n,o){let u=eje(n);o=o||{};const vert=Math.abs(u[1])>.9;if(o.libre||(o.pie&&vert)){const w=C.h;return{u:V3.cross([0,1,0],w),up:[0,1,0],w,f:1};}
@@ -18619,9 +18622,11 @@ function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=P(n.x,n.y,n.z)
  return{k:m[0]+JSON.stringify(T),f:b=>{m[1](b);T.forEach(([e,L,r,mt,si,mm,bo,ax])=>{if(si)enEscala(b,9,Math.sign(e),r/ax,r,q=>unir(q,si,mm,{hex:bo=='r',brida:bo=='b'}));});T.forEach(([e,L,r,mt,si])=>Array.isArray(e)?b.en([0,0,0],e,()=>b.torno([[0,r],[L,r]],mt)):b.en([0,0,0],e>0?'x':'-x',()=>b.torno([[si?9:7.5,r],[L,r]],mt)));},u:M.u,up:M.up,w:M.w,kk,ax,SG,PRE:M.f?ADJ(n.id).map(p=>[p,V3.norm(vec(n,N(p.a==n.id?p.b:p.a))),0,pw(p)/2/V.s]):null,x:q[0],y:q[1]};}
 {const pc=portsCalc;portsCalc=function(){const r=pc.apply(this,arguments);try{C=camara(PM());if(activo())S.nodes.forEach(n=>{if(r.H[n.id]&&n.type!='te'&&n.type!='tee_red'&&n.type!='flexible'&&n.type!='tanque'){const m=modelo(n);if(m&&!(m[2]&&m[2].libre)){const ps=ADJ(n.id)[0],o=ps&&N(ps.a==n.id?ps.b:ps.a);if(o&&!(m[2]&&m[2].pie&&Math.abs(V3.norm(vec(n,o))[1])>.9))r.H[n.id]*=proy(V3.norm(vec(n,o)));}}});}catch(e){}return r;};}
 const ORD=ORDEN,TUB0=tubo_(),ACO=acople,DF1=drawFit1;function tubo_(){return window.tubo;}
-ORDEN=function(DP,DN,CAD){SPR.clear();if(CAD||!activo())return ORD(DP,DN,CAD);C=camara(PM());const L=[];S.nodes.forEach(n=>{try{const o=pieza(n);if(!o)return;const r=o.kk*30;if(o.x<-r||o.y<-r||o.x>cv.width+r||o.y>cv.height+r)return;L.push(o);SPR.set(n.id,o);}catch(e){API.error=e.message;}});
+ORDEN=function(DP,DN,CAD){SPR.clear();if(CAD||!activo())return ORD(DP,DN,CAD);const t0=performance.now(),q0=API.cuadros;C=camara(PM());const L=[];S.nodes.forEach(n=>{try{const o=pieza(n);if(!o)return;const r=o.kk*30;if(o.x<-r||o.y<-r||o.x>cv.width+r||o.y>cv.height+r)return;L.push(o);SPR.set(n.id,o);}catch(e){API.error=e.message;}});
  try{pintar(L,C);}catch(e){API.error=e.message;SPR.clear();}
- ORD(p=>{CURP=p;try{DP(p);}finally{CURP=null;}},n=>nodo(n,DN),CAD);};
+ const nuevo=API.cuadros!=q0;ORD(p=>{CURP=p;try{DP(p);}finally{CURP=null;}},n=>nodo(n,DN),CAD);if(nuevo){const d=performance.now()-t0;costo=costo?costo*.4+Math.min(d,costo*3)*.6:Math.min(d,TOPE*2);}};
+{const D0=draw;draw=function(){const g=performance.now()-gesto<160&&!snapF;ligero=g&&costo>TOPE;if(ligero){clearTimeout(vuelve);const fin=()=>{if(performance.now()-gesto<160)vuelve=setTimeout(fin,90);else{ligero=false;draw();}};vuelve=setTimeout(fin,170);}return D0.apply(this,arguments);};
+ const toca=e=>{if(e.type=='wheel'||e.buttons)gesto=performance.now();};['pointermove','wheel'].forEach(k=>cv.addEventListener(k,toca,{capture:true,passive:true}));}
 /* la tubería que viene hacia el observador pasa por delante de la pieza */
 function prolongar(n,o){(o.SG||[]).forEach(([p,d,x,h])=>{const l=len(p),i=Math.max(0,x-h*1.1),j=Math.min(l,x+h*1.1),A=P(n.x+d[0]*i,n.y+d[1]*i,n.z+d[2]*i),B=P(n.x+d[0]*j,n.y+d[1]*j,n.z+d[2]*j);CURP=p;ctx.save();ctx.strokeStyle='#999';window.tubo(A,B,pw(p),0,0,1);ctx.restore();CURP=null;});}
 function nodo(n,DN){const o=SPR.get(n.id);if(!o||(window.CAPOFF&&CAPOFF(n)))return DN(n);const on=isS('n',n.id);if(n.type=='te'){if(o.emp){pegar(ctx,o,o.x,o.y);prolongar(n,o);}if(on||n.src)DN(n);return;}if(o.PRE)prolongar(n,{SG:o.PRE});pegar(ctx,o,o.x,o.y);
