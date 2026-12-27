@@ -8939,7 +8939,9 @@ function auto(p){const t=tipo(p),a=N(p.a),b=N(p.b);if(!t||!a||!b)return 0;const 
 function boton(){if(g('bsop67'))return true;const t=g('bimg68')||g('btarj');if(!t)return false;const b=document.createElement('button');b.id='bsop67';b.textContent='🔩 Soportes';b.title='Muestra u oculta la soportería dibujada (soportes de pie, ménsulas y colgantes)';b.classList.toggle('on',ON);b.onclick=()=>setOn(!ON);t.after(b);return true;}
 function setOn(v){ON=!!v;try{localStorage.setItem('isoflux_sop67',ON?'1':'0');}catch(_){}const b=g('bsop67');if(b)b.classList.toggle('on',ON);const c=g('sop67');if(c)c.querySelector('input').checked=ON;try{draw();}catch(_){}}
 {let k=0;const t=setInterval(()=>{if(boton()||++k>40)clearInterval(t);},600);}
-window.SOP67={color:v=>{if(v){COL=v;try{localStorage.setItem('isoflux_sop67c',v);}catch(_){}draw();}return COL;},auto,pre,post,set:v=>setOn(v),on:()=>ON};
+window.SOP67={color:v=>{if(v){COL=v;try{localStorage.setItem('isoflux_sop67c',v);}catch(_){}draw();}return COL;},auto,pre,post,set:v=>setOn(v),on:()=>ON,
+ /* datos para el dibujo realista (v168): mismas posiciones y reglas que el dibujo clásico */
+ puntos,tipo,metal,enterrada,piso:()=>{let m=1e9;S.nodes.forEach(n=>{if(n.y<m)m=n.y;});const e=+((g('el')||{}).value)||0;return Math.min(isFinite(m)?m:0,e);}};
 })();
 
 </script>
