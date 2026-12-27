@@ -3125,6 +3125,8 @@ async function vista(v,o){o=o||{};if(window.closeAc)try{closeAc();}catch(e){}ov.
 /* ---------- Ver en VR: entrega el dibujo al Mundo Virtual (misma página/dominio) ---------- */
 function verVR(){if(!hasWork()){alert('El dibujo está vacío: no hay nada para ver en VR.');return;}
  const h={exp:Date.now()+10*60e3,nombre:(LINK&&LINK.nombre)||PJ.nombre||'Plano Isoflux',proyecto:(LINK&&LINK.proyecto)||PJ.cliente||'',planoId:(LINK&&LINK.planoId)||null,version:(LINK&&LINK.version)||0,ses:SES||null,plan:{nodes:S.nodes,pipes:S.pipes,proyecto:PJ,calculo:CF}};
+ if(window.VRLOCAL)return VRLOCAL(h);
+ if(location.protocol=='file:'){alert('El recorrido en VR no se puede abrir desde un archivo suelto: es una página aparte que está en el portal. Abre Isoflux desde el portal para usar «Ver en VR».');return;}
  try{localStorage.setItem('vr_plano_handoff',JSON.stringify(h));}catch(e){alert('No se pudo preparar el plano para VR (memoria del navegador llena):\n'+e.message);return;}
  window.open('../../Modales%20Plataforma/modal_catalogovr.html?desde=isoflux','_blank');}
 function salir(){const dr=!SES&&DRV();if(dr)try{PIOD.salir();}catch(e){}SES=null;saveSes();LINK=null;saveLink();cerrar();toast(dr?'Sesión de la cuenta Pioneer\'s cerrada. El dibujo sigue en pantalla.':'Sesión del portal cerrada. El dibujo sigue en pantalla.');}
@@ -14637,7 +14639,9 @@ window.VSIM29={abrir,fisica,transitorio,demanda,autonomia,veredicto,repaint,pres
    on:()=>{if(window.HUD127&&HUD127.axvOn)return !!HUD127.axvOn();const c=document.querySelector('[data-v14=axes]');return c?c.checked:true;},
    set:v=>{if(window.HUD127&&HUD127.axv)HUD127.axv(v);else{const c=document.querySelector('[data-v14=axes]');if(c&&c.checked!=v){c.checked=v;c.dispatchEvent(new Event('change',{bubbles:true}));}}}},
   {k:'prof',ic:'⤓',  t:'Percepción de profundidad: alturas respecto al piso y marco de excavación',
-   on:()=>!!(window.DEPTH123&&DEPTH123.on&&DEPTH123.on()), set:v=>window.DEPTH123&&DEPTH123.set(v)}
+   on:()=>!!(window.DEPTH123&&DEPTH123.on&&DEPTH123.on()), set:v=>window.DEPTH123&&DEPTH123.set(v)},
+  {k:'luz',ic:'☀',t:'Encender o apagar la luz y la sombra del dibujo',
+   on:()=>!!window.LUZ, set:v=>{if(window.LUZTOGGLE&&!!window.LUZ!==v)LUZTOGGLE();}}
  ];
  let wrap=null;
  function build(){const hud=g('v14hud');if(!hud)return false;if(g('hudbar131')){refresh();hide();return true;}
@@ -15457,16 +15461,8 @@ window.VSIM29={abrir,fisica,transitorio,demanda,autonomia,veredicto,repaint,pres
   }catch(e){}
  };
 
- /* ---- botón bajo el nombre del dibujo ---- */
- function toggle(){window.LUZ=!window.LUZ;try{localStorage.setItem('isoflux_luz',window.LUZ?'1':'0');}catch(e){}sync();try{draw();}catch(e){}}
- function sync(){const b=document.getElementById('luz_b');if(b){b.classList.toggle('on',!!window.LUZ);b.title=window.LUZ?'Luz y sombra: activada':'Luz y sombra del dibujo';}}
- function mount(){
-  if(document.getElementById('luz_b'))return true;
-  const host=document.getElementById('ptabs')||document.getElementById('tb');if(!host)return false;
-  const css=document.createElement('style');css.textContent=`#luz_b{flex:0 0 auto;align-self:center;margin:0 2px 2px 6px;height:22px;padding:0 9px;border-radius:12px;border:1px solid #234b78;background:#10263f;color:#cfe3f7;font:600 11px system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#luz_b:hover{background:#163355}#luz_b.on{background:#b9892a;border-color:#e3b04e;color:#1a1204}`;document.head.appendChild(css);
-  const b=document.createElement('button');b.id='luz_b';b.innerHTML='☀ Luz';b.onclick=e=>{e.stopPropagation();toggle();};
-  host.appendChild(b);sync();return true;}
- let k=0;const t=setInterval(()=>{try{if(mount()||++k>40)clearInterval(t);}catch(e){clearInterval(t);}},250);
+ /* ---- botón ☀ en la barra inferior del lienzo (HUDBAR131) ---- */
+ function toggle(){window.LUZ=!window.LUZ;try{localStorage.setItem('isoflux_luz',window.LUZ?'1':'0');}catch(e){}try{window.HUDBAR131&&HUDBAR131.refresh();}catch(e){}try{draw();}catch(e){}}
  window.LUZTOGGLE=toggle;
 })();
 

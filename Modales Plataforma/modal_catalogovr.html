@@ -1256,7 +1256,7 @@ async function gunz(b){
 }
 
 /* --- Catálogos de Isoflux (mismos nombres y colores) --- */
-const DM = { '1/4': 6.35, '3/8': 9.53, '1/2': 12.7, '5/8': 15.88, '3/4': 19.05, '1': 25.4, '1 1/4': 31.75, '1 1/2': 38.1, '2': 50.8, '2 1/2': 63.5, '3': 76.2, '4': 101.6 };
+const DM = { '1/4': 6.35, '3/8': 9.53, '1/2': 12.7, '5/8': 15.88, '3/4': 19.05, '1': 25.4, '1 1/4': 31.75, '1 1/2': 38.1, '2': 50.8, '2 1/2': 63.5, '3': 76.2, '4': 101.6, '5': 127, '6': 152.4, '8': 203.2, '10': 254 };
 const MC = { 'PE-AL-PE': '#8fd0ff', 'Acero al carbón': '#9fb3c8', 'Acero galvanizado': '#3ee0d0', 'Polietileno': '#fdd835', 'Cobre rígido': '#c98a4b', 'Cobre flexible': '#e0b07a', 'Acero inoxidable': '#d5d9dd' };
 const TY = { te: 'Nodo / te', valvula: 'Válvula', regulador: 'Regulador', manometro: 'Manómetro', medidor: 'Medidor', consumo: 'Punto de consumo', tanque: 'Tanque', brida: 'Brida', union_u: 'Unión universal', union: 'Unión', reduccion: 'Reducción', ptopres: 'Punto de control de presión', transicion: 'Transición (elevador PE)', term_m: 'Terminal macho', term_h: 'Terminal hembra', coupling: 'Coupling (copla)', filtro_y: 'Filtro en Y', multivalvula: 'Multiválvula de tanque GLP', val_sismica: 'Válvula de corte sísmico', electrocorrector: 'Electrocorrector de volumen', tee_red: 'Tee reducida', filtro_cart: 'Filtro de cartucho', filtro_sep: 'Filtro separador', alivio: 'Válvula de alivio (PSV)', vaporizador: 'Vaporizador GLP', tapon_m: 'Tapón macho', tapon_h: 'Tapón hembra', con_ciego: 'Conector ciego', brida_ciega: 'Brida ciega', flexible: 'Conector flexible', sen_temp: 'Sensor de temperatura', sen_cau: 'Sensor de caudal', sen_pre: 'Sensor de presión', sen_vel: 'Sensor de velocidad', sen_otro: 'Sensor (otra magnitud)' };
 const PALETA = ['#e50914', '#3d8bff', '#1fae6b', '#f2a516', '#a855f7', '#14b8a6', '#ec4899', '#f97316', '#84cc16', '#06b6d4', '#eab308', '#8b5cf6'];
@@ -1269,7 +1269,7 @@ function diaMM(d){
   if (DM[d]) return DM[d];
   const s = String(d || '').replace(/["”]/g, '').replace('½', ' 1/2').replace('¾', '3/4').replace('¼', '1/4').replace(/\s+/g, ' ').trim();
   if (DM[s]) return DM[s];
-  const n = parseFloat(s); return isFinite(n) ? (n > 8 ? n : n * 25.4) : 25.4;
+  const n = parseFloat(s); return isFinite(n) ? (n > 24 ? n : n * 25.4) : 25.4;
 }
 const hashCol = (k) => { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PALETA[h % PALETA.length]; };
 
@@ -1553,7 +1553,9 @@ function piezaRD(n, ps, rOf, centro){
       emp = true;
     }
     const red = n.type === 'tee_red', sF = red ? RD.conSisT(sp.conx) : '', s0 = sF || RD.sisDe(p0), fm = red ? RD.cuerpoDe(sp, '', RD.famDe(p0.mat, s0)) : RD.famDe(p0.mat, s0);
-    const E = T.map(t => { const s = sF || RD.sisDe(t.p), l = +Math.min(emp ? 1.5 : 2.3, 0.45 * t.L / rm).toFixed(1); corte.set(t.p.id, l * rm);
+    // centro a cara del codo o la te, en radios del tubo: medida real según el diámetro y la unión (misma regla del dibujo)
+    const lr = emp ? 1.5 : RD.brazoReal ? RD.brazoReal(ps, Math.min(...T.map(t => t.L))) / (diaMM(p0.dia) / 2000) : 2.3;
+    const E = T.map(t => { const s = sF || RD.sisDe(t.p), l = +Math.min(lr, 0.45 * t.L / rm).toFixed(1); corte.set(t.p.id, l * rm);
       return { d: t.d.map(x => +x.toFixed(3)), l, x: +Math.min(l + 3, t.L / rm * 0.5).toFixed(1), r: +(t.r / rm).toFixed(2), s, m: t.p.mat, tr: RD.adaptador(p0.mat, s0, t.p.mat, s) || undefined, mt: mt(t.p) }; });
     return { ...base, k: 'F' + s0 + fm + JSON.stringify(E), f: b => { RD.accesorio(b, E, fm, s0); E.forEach(e => b.en([0, 0, 0], e.d, () => b.torno([[e.l - 0.5, e.r], [Math.max(e.x, e.l), e.r]], e.mt))); }, u: [1, 0, 0], w: [0, 0, 1], s: rm };
   }
@@ -1726,7 +1728,7 @@ function buildPlan(){
   const k = real ? 1 : (TABLE_R * 1.72) / Math.max(size.x, size.z, size.y * 1.4, 1e-3);
   // exageración visual SOLO en maqueta para que tubería y accesorios se vean (misma proporción entre ellos)
   const E = real ? 1 : THREE.MathUtils.clamp(0.0062 / (0.021 * k), 1, 7);
-  const rOf = p => diaMM(p.dia) * 1.2 / 2000 * E;
+  const rOf = p => diaMM(p.dia) * (real ? 1 : 1.1) / 2000 * E;
   const mmN = n => { const ps = PLAN.adj.get(String(n.id)) || []; return ps.length ? Math.max(...ps.map(p => diaMM(p.dia))) : 19; };
   const sOf = n => THREE.MathUtils.clamp(mmN(n) / 19, 0.7, 4) * E;
   const LH = real ? 0.14 : 0.034 / k;                       // alto de etiqueta (≈ 2,4 cm sobre la mesa)
