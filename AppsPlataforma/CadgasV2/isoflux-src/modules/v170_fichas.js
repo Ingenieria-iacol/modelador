@@ -117,6 +117,18 @@ function precios(L){let V;VIEJO=true;try{V=bom0();}catch(e){return;}finally{VIEJ
  const K=new Set(L.map(r=>r.k)),KV=new Set(V.map(r=>r.k)),sob=V.filter(r=>!K.has(r.k)&&S.prices[r.k]!=null),us=new Set();
  L.forEach(r=>{if(KV.has(r.k)||S.prices[r.k]!=null)return;const v=sob.find(x=>x.cat===r.cat&&x.refs.some(t=>r.refs.includes(t))&&!us.has(x.k+r.refs[0]));if(v){us.add(v.k+r.refs[0]);S.prices[r.k]=S.prices[v.k];}});}
 
+/* equipos de consumo: el renglón dice lo que la ficha ya sabe del equipo; [nombre, descripción, sin conexión flexible] */
+const EQP=window.ISO_EQUIPOS,pl=(v,a,b)=>+v>0?v+' '+(+v===1?a:b):'';
+window.EQDESP=(e,gas)=>{if(VIEJO)return null;const n=EQP.limpio(e.nombre),z=EQP.tipo(e.nombre)==='matriz';
+ return[n,J([+e.kw>0?e.kw+' kW':'potencia sin definir',pl(e.nq,'quemador','quemadores'),pl(e.nf,'flauta','flautas'),pl(e.cub,'cuba','cubas'),pl(e.ban,'bandeja','bandejas'),+e.cap>0&&e.cap+(/risol/.test(n)?' kg':' L'),z&&pl(e.zonas||3,'zona','zonas'),gas,e.red||'Baja presión',e.p]),z];};
+/* datos propios de los equipos de la paleta que aún no los tenían (los del catálogo ya los traían).
+   Estimaciones de referencia: agua ΔT 25 °C y 35 °C con rendimiento 85 % y 80 %; generador, rendimiento eléctrico 30 % */
+{const A=window.EQATTR,v=(e,k,d)=>+e[k]>0?+e[k]:d,P=(k,f,est)=>{if(A&&!A[k])A[k]={f,est};};
+ P('Estufa residencial',[['nq','Nº de quemadores','n',4]],e=>({kw:v(e,'nq',4)*2.25}));P('Estufa industrial',[['nq','Nº de quemadores','n',4]],e=>({kw:v(e,'nq',4)*7.5}));
+ P('Freidora',[['cap','Aceite por cuba (L)','n',8],['cub','Nº de cubas','n',2]],e=>({kw:v(e,'cap',8)*v(e,'cub',2)}));P('Plancha / asador',[['area','Área de cocción (m²)','n',.5]],e=>({kw:v(e,'area',.5)*24}));
+ P('Calentador de paso',[['ca','Agua caliente (L/min)','n',10]],e=>({kw:v(e,'ca',10)*4.186*25/60/.85}));P('Calentador de acumulación',[['cap','Capacidad (L)','n',200]],e=>({kw:v(e,'cap',200)*4.186*35/3600/.8}));
+ P('Caldera',[['pu','Potencia útil (kW)','n',50]],e=>({kw:v(e,'pu',50)/.88}));P('Generador a gas',[['ke','Potencia eléctrica (kW)','n',12]],e=>({kw:v(e,'ke',12)/.3}));}
+
 /* ---------- encabezado: la misma pieza 3D del dibujo ---------- */
 const IC=new Map();
 function pieza3d(o,k){
@@ -124,11 +136,11 @@ function pieza3d(o,k){
  if(k==='p'){t='tubo';mat=o.mat;}
  else{const r=res(o);mat=r.p?r.p.mat:o.mat;if(r.p)dia=r.p.dia;t=o.type;sp=Object.assign({},o.sp);
   if(t==='te'){const L=ADJ(o.id);if(L.length<2)t='tubo';else if(L.length>2)t='te';else{const v=L.map(p=>{const q=N(p.a===o.id?p.b:p.a);return dirv(o,q);}),c=v[0][0]*v[1][0]+v[0][1]*v[1][1]+v[0][2]*v[1][2];t=c<-.97?'tubo':'codo';}}}
- op.dia=dia;const q=[t,mat,dia,R3.gas&&R3.gas(),o.est,(o.eq||{}).nombre,k==='p'?o.union:'',...['tipo','cuerpo','conx','con','rosca','cabeza','conf','ext','prot','act','opso','zona','tapa','dp','func','estado','ncil'].map(x=>sp[x])].join('|');
+ op.dia=dia;const q=[t,mat,dia,R3.gas&&R3.gas(),o.est,o.type==='consumo'&&o.eq?JSON.stringify([o.eq.nombre,(R3.equipo(o.eq)||{}).k]):'',k==='p'?o.union:'',...['tipo','cuerpo','conx','con','rosca','cabeza','conf','ext','prot','act','opso','zona','tapa','dp','func','estado','ncil'].map(x=>sp[x])].join('|');
  if(!IC.has(q)){let u='';try{const c=R3.icono(t,sp,mat,150,104,op);u=c?c.toDataURL():'';}catch(e){}if(IC.size>300)IC.clear();IC.set(q,u);}
  const u=IC.get(q);return u?`<img class="p170" src="${u}" width="150" height="104" alt="">`:'';}
 if(window.ELEMICO){const f=ELEMICO.svgFor,g=ELEMICO.nombre;
- ELEMICO.svgFor=function(o,k){let h='';try{if(o&&!(o.type==='consumo'&&o.eq&&o.eq.nombre&&o.eq.nombre!=='Ninguno'&&!esToma(o)))h=pieza3d(o,k);}catch(e){}return h||f.apply(this,arguments);};
+ ELEMICO.svgFor=function(o,k){let h='';try{if(o)h=pieza3d(o,k);}catch(e){}return h||f.apply(this,arguments);};
  ELEMICO.nombre=function(o,k){if(o&&k!=='p'){const s=o.sp||{};if(o.type==='valvula'&&s.zona)return MARCAS.zona;if(esCen(o))return/criog/i.test(s.tipo)?MARCAS.vie:MARCAS.cil;if(o.type==='sen_pre'&&/Alarma/.test(s.tipo||''))return MARCAS.alarma;if(o.type==='te')return acc(o);if(o.type!=='consumo'){try{return cname(o)||g.apply(this,arguments);}catch(e){}}}return g.apply(this,arguments);};}
 /* qué accesorio es un nodo, con el mismo criterio del despiece */
 function acc(o){const L=ADJ(o.id);if(!L.length)return'Nodo';if(L.length===1)return'Extremo de tubería';if(L.length>3)return'Cruz';if(L.length===3)return L.some(p=>p.dia!==L[0].dia)?'Tee reducida':'Tee';
@@ -149,12 +161,12 @@ function fichaExtra(){
  pp.querySelectorAll('select[data-k]').forEach(x=>{const k=x.dataset.k,m={a:'anc',e:'eq',s:'sp'}[k[1]==='_'?k[0]:''],v=m?(o[m]||{})[k.slice(2)]:o[k];if(typeof v==='string'&&v&&![...x.options].some(q=>q.value===v)&&k!=='type'){const q=document.createElement('option');q.value=q.textContent=v;x.appendChild(q);x.value=v;}});
  const ide=sec(pp,/Identificaci/),r=sel.k==='n'?res(o):null;let h='';
  if(sel.k==='p'){h=`<b>${E(o.mat)}</b> Ø ${E(o.dia)}"<br>Unión: <b>${E(R3.NOMS[R3.sisDe(o)]||'—')}</b>`;}
- else if(r.p||r.cuerpo){const c=[];if(o.type==='te')c.push(`<b>${E(acc(o))}</b>${r.cuerpo&&!/Extremo|Nodo|Empalme/.test(acc(o))?' de '+E(min(r.cuerpo)):''}`);else if(r.cuerpo)c.push(`Cuerpo: <b>${E(r.cuerpo)}</b>`);
+ else if(r.p||r.cuerpo){const c=[];if(o.type==='te')c.push(`<b>${E(acc(o))}</b>${r.cuerpo&&!/Extremo|Nodo|Empalme/.test(acc(o))?' de '+E(min(r.cuerpo)):''}`);else if(o.type==='consumo'&&R3.equipo(o.eq)){const q=R3.equipo(o.eq),f=v=>(+v).toLocaleString('es-CO');c.push(`Medidas: <b>${f(q.W)} × ${f(q.D)} × ${f(q.H)} m</b> (ancho × fondo × alto)`);}else if(r.cuerpo)c.push(`Cuerpo: <b>${E(r.cuerpo)}</b>`);
   if(r.p)c.push(`Tubería: <b>${E(r.p.mat)}</b> Ø ${E(r.p.dia)}"`);if(r.union&&!/Extremo|Nodo/.test(o.type==='te'?acc(o):''))c.push(`Unión con el tubo: <b>${E(uneCon(o,r))}</b>`);h=c.join('<br>');}
  if(h){const d=document.createElement('div');d.className='r170';d.innerHTML=h;const ref=pp.querySelector('.phero')||pp.querySelector('.phd');if(ref)ref.after(d);else pp.prepend(d);}
  /* encabezado: el nombre propio de la pieza; el icono pequeño sobra si arriba ya está la pieza 3D */
  {const t=pp.querySelector('.phd>b');if(t&&pp.querySelector('.p170'))[...t.parentElement.children].forEach(x=>{if(x!==t&&x.querySelector&&(x.matches('svg,img')||x.querySelector('svg,img')))x.style.display='none';});
-  if(t&&sel.k==='n'&&o.type!=='te'){const m=esCen(o)||(o.sp||{}).zona||/Alarma/.test((o.sp||{}).tipo||'')?ELEMICO.nombre(o,'n'):esToma(o)?'Toma de gas':'';if(m)t.textContent=m+' · '+o.tag;}}
+  if(t&&sel.k==='n'&&o.type!=='te'){const m=esCen(o)||(o.sp||{}).zona||/Alarma/.test((o.sp||{}).tipo||'')?ELEMICO.nombre(o,'n'):o.type==='consumo'&&o.eq&&o.eq.nombre&&o.eq.nombre!=='Ninguno'?(/^Toma/.test(o.eq.nombre)?'Toma de gas':EQP.limpio(o.eq.nombre)):'';if(m)t.textContent=m+' · '+o.tag;}}
  if(sel.k!=='n')return;
  /* el material y el diámetro de un componente son los de su tubería */
  const Lp=ADJ(o.id);if(ide&&Lp.length&&o.type!=='te'&&o.type!=='tanque'){const m=ide.querySelector('[data-k="mat"]'),l=m&&m.previousElementSibling;if(l&&l.tagName==='LABEL'&&l.textContent.trim()==='Material')l.textContent='Material de la tubería';
@@ -173,7 +185,7 @@ function fichaExtra(){
 }
 const pn0=window.panel;window.panel=function(){const r=pn0.apply(this,arguments);try{fichaExtra();}catch(e){console.error('fichas170',e);}return r;};
 /* las opciones que muestran u ocultan campos, o que cambian la pieza, refrescan la ficha al soltar */
-const REF=/^(s_tipo|s_cuerpo|s_conx|s_con|s_rosca|s_conf|s_cabeza|s_act|s_estado|s_ncil|est|mat|dia|union)$/;
+const REF=/^(s_tipo|s_cuerpo|s_conx|s_con|s_rosca|s_conf|s_cabeza|s_act|s_estado|s_ncil|est|mat|dia|union|e_nombre|e_an|e_fo|e_al|e_nq|e_nf|e_cub|e_ban|e_zonas|e_enc)$/;
 document.getElementById('pp').addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;const o=nodo();
  if(k==='type'&&o.sp){/* otro tipo de componente: se sueltan los datos que no existen en su ficha */let q=false;['tipo','conx','cuerpo','rosca','conf','clase','norma','g','opso','cabeza','cara','emp','zona'].forEach(x=>{if(o.sp[x]!=null){delete o.sp[x];q=true;}});if(q)setTimeout(()=>{panel();draw();},0);return;}
  if(REF.test(k))setTimeout(()=>{panel();},0);});
