@@ -298,6 +298,9 @@
                 </div>
             </div>
 
+            <!-- Plantilla compartida: estado de la conexión -->
+            <div id="nubeBar" class="panel rounded-xl p-3 mt-6 hidden"></div>
+
             <!-- Indicadores -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8" id="probeKpis"></div>
 
@@ -316,7 +319,7 @@
 
             <div id="probeGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5"></div>
             <div id="probeProjects" class="space-y-4 mt-5 hidden"></div>
-            <p class="text-xs text-steel-500 mt-6"><i class="fa-solid fa-circle-info mr-1"></i>Los registros se guardan en este navegador. Usa Exportar para respaldarlos o llevarlos a otro equipo.</p>
+            <p id="probeNote" class="text-xs text-steel-500 mt-6"><i class="fa-solid fa-circle-info mr-1"></i>Los registros se guardan en este navegador. Usa Exportar para respaldarlos o llevarlos a otro equipo.</p>
         </section>
 
         <!-- ================= SERVICIOS ================= -->
@@ -989,6 +992,7 @@
                 version: 1,
                 sondas: [{
                     id: 'SND-001',
+                    clave: 'centinela-del-quemador',
                     alias: 'Centinela del quemador',
                     tipo: 'Temperatura',
                     modelo: 'DS18B20',
@@ -1010,15 +1014,15 @@
                     monitorCode: '192.168.101.14',
                     notas: 'Primera sonda del Hub. Alimenta el monitor del quemador y la curva de temperatura.',
                     asignaciones: [
-                        { id: uid(), proyecto: 'Banco de pruebas · Monitor de quemador', cliente: "Hub de Ingeniería Pioneer's", ubicacion: 'Laboratorio Entalpía', punto: 'Cámara del quemador', desde: '2026-10-08', hasta: '' }
+                        { id: 'centinela-1', proyecto: 'Banco de pruebas · Monitor de quemador', cliente: "Hub de Ingeniería Pioneer's", ubicacion: 'Laboratorio Entalpía', punto: 'Cámara del quemador', desde: '2026-10-08', hasta: '' }
                     ],
                     calibraciones: [],
                     eventos: [
-                        { id: uid(), fecha: '2026-10-08', tipo: 'Alta', titulo: 'Ingreso a la plantilla', detalle: 'Integrada al ESP32 DevKit (puerto COM8) con OneWire y DallasTemperature.' },
-                        { id: uid(), fecha: '2026-10-08', tipo: 'Falla', titulo: 'Lectura de -127 °C', detalle: 'El nodo no detectaba la sonda: valor de desconexión del DS18B20. Se revisó el cableado del bus 1-Wire.', resuelto: true, resueltoFecha: '2026-10-08' },
-                        { id: uid(), fecha: '2026-10-08', tipo: 'Diagnóstico', titulo: 'Sonda detectada', detalle: 'El nodo reporta "Sensores encontrados: 1" y entrega lecturas válidas.' },
-                        { id: uid(), fecha: '2026-10-08', tipo: 'Asignación', titulo: 'Asignada a Banco de pruebas · Monitor de quemador', detalle: 'Punto de medición: Cámara del quemador.' },
-                        { id: uid(), fecha: '2026-10-08', tipo: 'Nota', titulo: 'Telemetría en línea', detalle: 'Registro en Google Sheets cada 30 s y monitor web del quemador publicado.' }
+                        { id: 'centinela-2', fecha: '2026-10-08', tipo: 'Alta', titulo: 'Ingreso a la plantilla', detalle: 'Integrada al ESP32 DevKit (puerto COM8) con OneWire y DallasTemperature.' },
+                        { id: 'centinela-3', fecha: '2026-10-08', tipo: 'Falla', titulo: 'Lectura de -127 °C', detalle: 'El nodo no detectaba la sonda: valor de desconexión del DS18B20. Se revisó el cableado del bus 1-Wire.', resuelto: true, resueltoFecha: '2026-10-08' },
+                        { id: 'centinela-4', fecha: '2026-10-08', tipo: 'Diagnóstico', titulo: 'Sonda detectada', detalle: 'El nodo reporta "Sensores encontrados: 1" y entrega lecturas válidas.' },
+                        { id: 'centinela-5', fecha: '2026-10-08', tipo: 'Asignación', titulo: 'Asignada a Banco de pruebas · Monitor de quemador', detalle: 'Punto de medición: Cámara del quemador.' },
+                        { id: 'centinela-6', fecha: '2026-10-08', tipo: 'Nota', titulo: 'Telemetría en línea', detalle: 'Registro en Google Sheets cada 30 s y monitor web del quemador publicado.' }
                     ]
                 }]
             };
@@ -1033,8 +1037,308 @@
             return seedData();
         }
         function saveStore() {
+            if (nube.ses) { nubeGuardarCopia(); nubeProgramar(); return; }
             try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); }
             catch (e) { toast('No se pudo guardar en este navegador. Exporta para no perder los cambios.', true); }
+        }
+
+        // =====================================================================
+        // ---------- PLANTILLA COMPARTIDA (AppsScript_Sondas/Sondas.gs) ----------
+        // Con sesión, la plantilla se lee y se guarda en un Google Sheet común.
+        // Sin sesión, todo funciona como siempre: en este navegador.
+        // =====================================================================
+        const SONDAS_API = '';   // URL /exec de la aplicación web «Sondas Psinapsis». Vacía = función apagada.
+        const PORTAL_API = 'https://script.google.com/macros/s/AKfycbzPsHZ7TjSHExWu3dEboPC1_WXl5KMfisX3DKo4SOtQM2PYa66HF7ba0Ary8eET5N08/exec';
+        const NUBE_SES = 'psinapsis_sesion';
+        const NUBE_CADA = 45000;
+        const NUBE_LISTAS = ['asignaciones', 'calibraciones', 'eventos'];
+        // base: última versión conocida de cada sonda en el servidor, por clave → { v, s }
+        const nube = { ses: null, base: {}, borrar: [], rev: 0, proyectos: [], ocupada: false, otra: false, vista: 0, error: '', vencida: false, timer: null };
+
+        const clon = (o) => JSON.parse(JSON.stringify(o));
+        const igual = (a, b) => JSON.stringify(orden(a)) === JSON.stringify(orden(b));
+        function orden(o) {
+            if (Array.isArray(o)) return o.map(orden);
+            if (!o || typeof o !== 'object') return o;
+            return Object.keys(o).sort().reduce((r, k) => { if (o[k] !== undefined && o[k] !== '') r[k] = orden(o[k]); return r; }, {});
+        }
+        const nuevaClave = () => 's' + Date.now().toString(36) + uid();
+        const nubeCopiaKey = () => 'entalpia_psinapsis_sondas_nube_v1:' + nube.ses.email;
+
+        async function nubePedir(url, cuerpo) {
+            let r, tx;
+            try {
+                r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(cuerpo) });
+                tx = await r.text();
+            } catch (e) { throw new Error('Sin conexión con el servidor.'); }
+            let j;
+            try { j = JSON.parse(tx); } catch (e) { throw new Error('El servidor respondió con un error. Intenta de nuevo en un momento.'); }
+            if (j && j.error) { const e = new Error(j.error); e.auth = !!j.auth; e.respondio = true; throw e; }
+            return j;
+        }
+        const nubeApi = (o) => nubePedir(SONDAS_API, { ...o, t: nube.ses.t });
+
+        function nubeGuardarCopia() {
+            try { localStorage.setItem(nubeCopiaKey(), JSON.stringify({ sondas: store.sondas, base: nube.base, borrar: nube.borrar, rev: nube.rev })); }
+            catch (e) { toast('No se pudo guardar la copia en este navegador.', true); }
+        }
+
+        // Une tres versiones de una sonda: la que ambos conocían, la de aquí y la del servidor.
+        function unir(base, aqui, alla) {
+            base = base || {};
+            const r = {};
+            new Set([...Object.keys(alla), ...Object.keys(aqui)]).forEach(k => {
+                if (NUBE_LISTAS.includes(k)) return;
+                r[k] = igual({ x: aqui[k] }, { x: base[k] }) ? alla[k] : aqui[k];
+            });
+            NUBE_LISTAS.forEach(k => {
+                const B = new Map((base[k] || []).map(x => [x.id, x])), A = new Map((aqui[k] || []).map(x => [x.id, x]));
+                const L = new Map((alla[k] || []).map(x => [x.id, x]));
+                r[k] = [];
+                L.forEach((x, id) => {
+                    if (!A.has(id)) { if (!B.has(id)) r[k].push(x); return; }
+                    r[k].push(igual(A.get(id), B.get(id)) ? x : A.get(id));
+                });
+                A.forEach((x, id) => { if (!L.has(id) && !B.has(id)) r[k].push(x); });
+            });
+            r.id = alla.id;
+            // Si dos personas la asignaron a la vez, queda en el proyecto más reciente.
+            const abiertas = r.asignaciones.filter(a => !a.hasta).sort((a, b) => a.desde.localeCompare(b.desde));
+            const ult = abiertas.pop();
+            abiertas.forEach(a => { a.hasta = ult.desde; });
+            if (ult && r.estado === 'disponible') r.estado = 'activa';
+            if (!ult && r.estado === 'activa') r.estado = 'disponible';
+            return r;
+        }
+        // Cambia el contenido sin cambiar el objeto, porque la hoja abierta lo tiene en uso.
+        function reemplazar(p, s) { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, clon(s)); }
+
+        function nubeRecibir(r) {
+            const clave = r.s.clave, b = nube.base[clave];
+            const p = store.sondas.find(x => x.clave === clave);
+            if (nube.borrar.includes(clave)) return;
+            if (!p) { store.sondas.push(clon(r.s)); }
+            else {
+                const antes = p.id;
+                reemplazar(p, unir(b && b.s, p, r.s));
+                if (sheetId === antes) sheetId = p.id;
+            }
+            nube.base[clave] = { v: r.v, s: clon(r.s) };
+            // Una sonda de aquí que aún no se ha enviado cede el código si otra persona ya lo tomó.
+            store.sondas.filter(x => x.id === r.s.id && x.clave !== clave && !nube.base[x.clave]).forEach(x => {
+                const antes = x.id; x.id = nextId();
+                if (sheetId === antes) sheetId = x.id;
+            });
+        }
+        const nubePendientes = () => store.sondas.filter(p => !nube.base[p.clave] || !igual(p, nube.base[p.clave].s));
+        const formAbierto = () => !$('formModal').classList.contains('hidden');
+
+        function nubeProgramar() {
+            nubePintar();
+            clearTimeout(nube.timer);
+            nube.timer = setTimeout(nubeSincronizar, 600);
+        }
+
+        async function nubeSincronizar() {
+            if (!nube.ses || nube.vencida) return;
+            if (nube.ocupada) { nube.otra = true; return; }
+            if (document.hidden && nube.vista && !nubePendientes().length && !nube.borrar.length) { nube.timer = setTimeout(nubeSincronizar, NUBE_CADA); return; }
+            nube.ocupada = true;
+            clearTimeout(nube.timer);
+            nubePintar();
+            const ses = nube.ses;
+            const vigente = () => nube.ses === ses;
+            try {
+                // 1. Traer lo nuevo. Con un formulario abierto se espera, para no cambiarle los datos a quien escribe.
+                if (!formAbierto()) {
+                    const r = await nubeApi({ a: 'listar', desde: nube.rev });
+                    if (!vigente()) return;
+                    Object.assign(ses, r.usuario);
+                    nube.proyectos = r.proyectos || [];
+                    if (!r.igual && !formAbierto()) {
+                        const vivas = new Set(r.sondas.map(x => x.s.clave));
+                        r.sondas.forEach(nubeRecibir);
+                        store.sondas = store.sondas.filter(p => vivas.has(p.clave) || !nube.base[p.clave]);
+                        Object.keys(nube.base).forEach(k => { if (!vivas.has(k)) delete nube.base[k]; });
+                        nube.rev = r.rev;
+                    }
+                }
+                // 2. Enviar lo de aquí
+                for (const clave of [...nube.borrar]) {
+                    try { await nubeApi({ a: 'eliminar', clave }); }
+                    catch (e) { if (e.auth || !/administrador/.test(e.message)) throw e; toast(e.message, true); nube.rev = 0; }
+                    if (!vigente()) return;
+                    nube.borrar = nube.borrar.filter(x => x !== clave);
+                    delete nube.base[clave];
+                }
+                let fallo = '';
+                for (const p of nubePendientes()) {
+                    for (let intento = 0; intento < 4; intento++) {
+                        const enviado = clon(p), b = nube.base[p.clave];
+                        let r;
+                        try { r = await nubeApi({ a: 'guardar', sonda: enviado, base: b ? b.v : 0 }); }
+                        catch (e) { if (e.auth || !e.respondio) throw e; fallo = `${p.id}: ${e.message}`; break; }   // una sonda con problema no frena las demás
+                        if (!vigente()) return;
+                        if (r.eliminada) {
+                            store.sondas = store.sondas.filter(x => x !== p); delete nube.base[p.clave];
+                            toast(`${p.id} fue eliminada por el administrador.`, true); break;
+                        }
+                        if (r.conflicto) { nubeRecibir(r.sonda); if (igual(p, nube.base[p.clave].s)) break; continue; }
+                        // Lo que se haya escrito mientras viajaba el envío se conserva y sale en la siguiente vuelta.
+                        nube.base[p.clave] = { v: r.sonda.v, s: enviado };
+                        nubeRecibir(r.sonda);
+                        break;
+                    }
+                }
+                if (nube.rev) nube.vista = Date.now();
+                nube.error = fallo;
+            } catch (e) {
+                if (!vigente()) return;
+                nube.error = e.message; nube.vencida = !!e.auth;
+            } finally {
+                nube.ocupada = false;
+                if (vigente()) {
+                    nubeGuardarCopia();
+                    nubeRepintar();
+                    const otra = nube.otra; nube.otra = false;
+                    if (!nube.vencida) nube.timer = setTimeout(nubeSincronizar, otra ? 100 : nube.error ? 15000 : nubePendientes().length ? 1500 : NUBE_CADA);
+                } else if (nube.ses) nubeSincronizar();
+            }
+        }
+        function nubeRepintar() {
+            nubePintar();
+            if ($('view-sondas').classList.contains('hidden')) return;
+            const foto = JSON.stringify([store.sondas, !!nube.ses, nube.vista > 0, nube.error]);
+            if (foto === nube.foto) return;   // sin cambios no se redibuja, para no mover la hoja que se está leyendo
+            nube.foto = foto;
+            renderProbes();
+            if (!$('sheet').classList.contains('hidden')) { if (getProbe(sheetId)) renderSheet(); else closeSheet(); }
+        }
+
+        function nubePintar() {
+            const el = $('nubeBar');
+            if (!SONDAS_API) return;
+            el.classList.remove('hidden');
+            const btn = (a, i, t) => `<button type="button" data-nube="${a}" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid ${i} mr-1"></i>${t}</button>`;
+            let icono = 'fa-laptop', color = '#7f9bbb', titulo = 'Plantilla de este navegador', detalle = 'Ingresa con tu cuenta del portal para ver y editar la plantilla compartida.', botones = btn('entrar', 'fa-right-to-bracket', 'Ingresar');
+            if (nube.ses) {
+                const n = nubePendientes().length + nube.borrar.length;
+                const pend = n ? ` ${n} cambio${n > 1 ? 's' : ''} por enviar.` : '';
+                icono = 'fa-users'; titulo = 'Plantilla compartida';
+                botones = btn('traer', 'fa-arrows-rotate', 'Actualizar') + btn('salir', 'fa-right-from-bracket', 'Salir');
+                if (nube.vencida) { color = '#ffb020'; detalle = 'Tu sesión venció.' + (pend || ' Ingresa de nuevo para seguir compartiendo.'); botones = btn('entrar', 'fa-right-to-bracket', 'Ingresar') + btn('salir', 'fa-right-from-bracket', 'Salir'); }
+                else if (nube.error) { color = '#ffb020'; detalle = nube.error + (pend || ' Se reintenta solo.'); }
+                else if (n || !nube.vista) { color = '#7fb4ff'; detalle = n ? 'Guardando…' + pend : 'Conectando…'; }
+                else { color = '#3ddc84'; detalle = `${nube.ses.nombre || nube.ses.email} · al día a las ${new Date(nube.vista).toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}`; }
+            }
+            el.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0"><i class="fa-solid ${icono}" style="color:${color}"></i>
+                    <div class="min-w-0"><div class="text-sm font-semibold text-white">${titulo}</div><div class="text-xs text-steel-400" role="status">${esc(detalle)}</div></div></div>
+                <div class="flex flex-wrap gap-2">${botones}</div></div>`;
+            $('probeNote').innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i>` + (nube.ses
+                ? 'Los registros se guardan en la plantilla compartida: todas las personas con cuenta del portal ven los mismos. Este navegador conserva una copia.'
+                : 'Los registros se guardan en este navegador. Usa Exportar para respaldarlos o llevarlos a otro equipo.');
+        }
+
+        // ---------- Sesión: la misma cuenta del portal ----------
+        function sesionExistente() {
+            const lee = (alm, k) => { try { return JSON.parse(alm.getItem(k) || 'null'); } catch (e) { return null; } };
+            const c = [lee(sessionStorage, NUBE_SES), lee(sessionStorage, 'entalpiaSesion'), lee(localStorage, 'isoflux_ses')]
+                .find(x => x && x.t && x.email && (!x.exp || x.exp > Date.now()));
+            return c ? { t: c.t, email: String(c.email).toLowerCase(), nombre: c.nombre || '', rol: c.rol || '' } : null;
+        }
+        function nubeEntrar() {
+            const campos = (p2) => p2
+                ? [{ name: 'p2', label: 'Clave de seguridad', type: 'password', required: true, full: true }]
+                : [{ name: 'email', label: 'Correo', type: 'email', required: true, full: true, value: nube.ses ? nube.ses.email : '' },
+                   { name: 'p1', label: 'Clave de acceso', type: 'password', required: true, full: true }];
+            openForm({
+                title: 'Ingresar a la plantilla compartida', hint: 'Usa la misma cuenta del Portal de Proyectos.', okLabel: 'Ingresar', fields: campos(false),
+                onSubmit: async (v) => {
+                    const r = await nubePedir(PORTAL_API, { a: 'login1', email: v.email, p: v.p1 });
+                    const ses = { t: r.t, email: (r.email || v.email).toLowerCase(), nombre: r.nombre || '', rol: r.rol || '' };
+                    if (r.ok) { nubeConectar(ses); return; }
+                    setTimeout(() => openForm({
+                        title: 'Segunda validación', hint: 'Escribe tu clave de seguridad del portal.', okLabel: 'Ingresar', fields: campos(true),
+                        onSubmit: async (w) => {
+                            const m = await nubePedir(PORTAL_API, { a: 'login2', t: ses.t, p: w.p2 }) || {};
+                            nubeConectar({ ...ses, nombre: m.nombre || ses.nombre, rol: m.rol || ses.rol, email: (m.email || ses.email).toLowerCase() });
+                        }
+                    }), 0);
+                }
+            });
+        }
+        async function nubeConectar(ses, solo) {
+            clearTimeout(nube.timer);
+            nube.ses = ses;
+            try { sessionStorage.setItem(NUBE_SES, JSON.stringify(ses)); } catch (e) { /* solo dura esta página */ }
+            let c = null;
+            try { c = JSON.parse(localStorage.getItem(nubeCopiaKey()) || 'null'); } catch (e) { /* sin copia */ }
+            const ok = c && Array.isArray(c.sondas);
+            store = { version: 1, sondas: ok ? c.sondas : [] };
+            Object.assign(nube, { base: ok ? c.base : {}, borrar: ok ? c.borrar || [] : [], rev: ok ? c.rev : 0, vista: 0, error: '', vencida: false });
+            closeForm(); closeSheet(); nubeRepintar();   // con el formulario abierto no se traería la plantilla
+            await nubeSincronizar();
+            // Sesión vieja encontrada en el navegador y nada que mostrar: se sigue como si no hubiera sesión.
+            if (solo && nube.ses === ses && nube.vencida && !store.sondas.length) { nube.ses = null; store = loadStore(); nubeRepintar(); return; }
+            if (nube.ses === ses && nube.vista) nubeOfrecerLocales();
+        }
+        function nubeSalir() {
+            const n = nubePendientes().length + nube.borrar.length;
+            if (n && !confirm(`Hay ${n} cambio(s) sin enviar a la plantilla compartida. Si sales ahora se pierden. ¿Salir?`)) return;
+            clearTimeout(nube.timer);
+            // La copia se borra para que en un equipo prestado no queden los datos.
+            try { localStorage.removeItem(nubeCopiaKey()); sessionStorage.removeItem(NUBE_SES); sessionStorage.setItem('psinapsis_salio', '1'); } catch (e) { /* nada que borrar */ }
+            nube.ses = null;
+            store = loadStore();
+            closeSheet(); nubeRepintar();
+        }
+
+        // ---------- Llevar a la plantilla compartida lo que ya estaba en este navegador ----------
+        const huella = (x) => JSON.stringify(orden({ ...x, id: '' }));
+        // Agrega sondas de fuera sin reemplazar nada: las conocidas solo suman lo que les falte.
+        function sumarSondas(lista) {
+            const plan = { nuevas: [], completar: [] };
+            lista.forEach(s => {
+                const p = store.sondas.find(x => (s.clave && x.clave === s.clave) || (x.id === s.id && x.modelo === s.modelo && x.ingreso === s.ingreso));
+                if (!p) { plan.nuevas.push(s); return; }
+                const falta = {};
+                NUBE_LISTAS.forEach(k => {
+                    const hay = new Set((p[k] || []).map(huella)), ids = new Set((p[k] || []).map(x => x.id));
+                    falta[k] = (s[k] || []).filter(x => !hay.has(huella(x)) && !ids.has(x.id));
+                });
+                if (NUBE_LISTAS.some(k => falta[k].length)) plan.completar.push([p, falta]);
+            });
+            plan.aplicar = () => {
+                plan.nuevas.forEach(s => {
+                    const n = clon(s);
+                    n.clave = n.clave || nuevaClave();
+                    NUBE_LISTAS.forEach(k => { n[k] = n[k] || []; });
+                    if (!/^SND-\d{3,6}$/.test(n.id) || getProbe(n.id)) n.id = nextId();
+                    store.sondas.push(n);
+                });
+                plan.completar.forEach(([p, falta]) => {
+                    NUBE_LISTAS.forEach(k => { p[k] = (p[k] || []).concat(clon(falta[k])); });
+                    reemplazar(p, unir(p, p, p));
+                });
+                saveStore(); renderProbes();
+            };
+            return plan;
+        }
+        const planTexto = (pl) => [pl.nuevas.length && `${pl.nuevas.length} sonda(s) nueva(s)`, pl.completar.length && `anotaciones para ${pl.completar.length} sonda(s) que ya están`].filter(Boolean).join(' y ');
+        function nubeOfrecerLocales() {
+            const k = 'psinapsis_locales_ofrecidas:' + nube.ses.email;
+            let raw = null, visto = null;
+            try { raw = localStorage.getItem(STORE_KEY); visto = localStorage.getItem(k); } catch (e) { /* sin almacenamiento */ }
+            // Plantilla compartida vacía y navegador sin cambios: se ofrece la primera sonda del Hub.
+            const local = raw ? loadStore().sondas : store.sondas.length ? [] : seedData().sondas;
+            if (!local.length || (visto && visto === raw)) return;
+            const pl = sumarSondas(local);
+            if (pl.nuevas.length || pl.completar.length) {
+                const si = confirm(`En este navegador hay ${planTexto(pl)} que la plantilla compartida no tiene. ¿Subirlo para que lo vean todos?\n\nLo guardado en este navegador no se borra.`);
+                if (si) { pl.aplicar(); toast('Se está subiendo a la plantilla compartida'); }
+            }
+            try { if (raw) localStorage.setItem(k, raw); } catch (e) { /* se volverá a preguntar */ }
         }
         store = loadStore();
 
@@ -1066,7 +1370,7 @@
             const label = s >= 75 ? 'Saludable' : s >= 45 ? 'Requiere atención' : 'Crítica';
             return { score: s, label, color };
         }
-        const allProjects = () => [...new Set(store.sondas.flatMap(p => (p.asignaciones || []).map(a => a.proyecto)).filter(Boolean))].sort();
+        const allProjects = () => [...new Set(store.sondas.flatMap(p => (p.asignaciones || []).map(a => a.proyecto)).concat(nube.ses ? nube.proyectos : []).filter(Boolean))].sort();
         function nextId() {
             const n = store.sondas.reduce((m, p) => Math.max(m, parseInt(String(p.id).replace(/\D/g, ''), 10) || 0), 0) + 1;
             return 'SND-' + String(n).padStart(3, '0');
@@ -1135,7 +1439,7 @@
         }
 
         function renderGrid(list) {
-            if (!list.length) { $('probeGrid').innerHTML = emptyState(store.sondas.length ? 'Ninguna sonda coincide con el filtro.' : 'Aún no hay sondas en la plantilla.'); return; }
+            if (!list.length) { $('probeGrid').innerHTML = emptyState(store.sondas.length ? 'Ninguna sonda coincide con el filtro.' : nube.ses && !nube.vista ? (nube.error ? 'No se pudo cargar la plantilla compartida.' : 'Cargando la plantilla compartida…') : 'Aún no hay sondas en la plantilla.'); return; }
             $('probeGrid').innerHTML = list.map(p => {
                 const est = ESTADOS[p.estado] || ESTADOS.disponible;
                 const a = currentAssignment(p);
@@ -1356,7 +1660,7 @@
                         ${p.estado !== 'mantenimiento' && !retired ? `<button type="button" data-action="state" data-state="mantenimiento" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>Enviar a mantenimiento</button>` : ''}
                         ${p.estado === 'mantenimiento' || retired ? `<button type="button" data-action="state" data-state="reactivar" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-heart-circle-check mr-1"></i>Reincorporar</button>` : ''}
                         ${!retired ? `<button type="button" data-action="state" data-state="retirada" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-box-archive mr-1"></i>Retirar sonda</button>` : ''}
-                        <button type="button" data-action="delete" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs text-[#ff9a80] ml-auto"><i class="fa-solid fa-trash mr-1"></i>Eliminar registro</button>
+                        ${!nube.ses || nube.ses.rol === 'admin' ? `<button type="button" data-action="delete" class="ghost-btn eng-focus px-3 py-1.5 rounded-lg text-xs text-[#ff9a80] ml-auto"><i class="fa-solid fa-trash mr-1"></i>Eliminar registro</button>` : ''}
                     </div>
                 </div>
 
@@ -1497,10 +1801,16 @@
             $('formModal').classList.remove('flex');
             formSubmit = null;
         }
-        $('formEl').addEventListener('submit', (e) => {
+        $('formEl').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!formSubmit) return;
-            const err = formSubmit();
+            if (!formSubmit || $('formOk').disabled) return;
+            const enviado = formSubmit;
+            let err = formSubmit();
+            if (err && err.then) {
+                $('formOk').disabled = true;
+                try { err = await err; } catch (x) { err = x.message; } finally { $('formOk').disabled = false; }
+                if (formSubmit !== enviado) return;
+            }
             if (err) { $('formError').textContent = err; $('formError').classList.remove('hidden'); return; }
             closeForm();
         });
@@ -1539,7 +1849,7 @@
                 okLabel: 'Contratar',
                 fields: probeFields(),
                 onSubmit: (v) => {
-                    const p = { id: nextId(), ...v, calIntervalo: Number(v.calIntervalo) || 365, estado: 'disponible', asignaciones: [], calibraciones: [], eventos: [] };
+                    const p = { id: nextId(), clave: nuevaClave(), ...v, calIntervalo: Number(v.calIntervalo) || 365, estado: 'disponible', asignaciones: [], calibraciones: [], eventos: [] };
                     addEvent(p, 'Alta', 'Ingreso a la plantilla', `${v.modelo}${v.nodo ? ' conectada a ' + v.nodo : ''}.`, { fecha: v.ingreso || todayISO() });
                     store.sondas.push(p);
                     saveStore(); renderProbes();
@@ -1688,6 +1998,7 @@
                 case 'event': eventProbe(p); break;
                 case 'state': changeState(p, btn.dataset.state); break;
                 case 'monitor':
+                    if (/^\s*[a-z][a-z0-9+.\-]*:/i.test(p.monitorUrl) && !/^https?:\/\//i.test(p.monitorUrl)) { toast('La ruta del monitor no es válida.', true); break; }
                     if (p.monitorCode) openProtoGate({ url: p.monitorUrl, code: p.monitorCode });
                     else window.open(p.monitorUrl, '_blank', 'noopener');
                     break;
@@ -1700,6 +2011,7 @@
                 case 'delete':
                     if (confirm(`¿Eliminar definitivamente el registro de ${p.id}? Se pierde su hoja de vida. Para conservarla usa «Retirar sonda».`)) {
                         store.sondas = store.sondas.filter(x => x.id !== p.id);
+                        if (nube.ses && nube.base[p.clave]) nube.borrar.push(p.clave);
                         saveStore(); closeSheet(); renderProbes(); toast(`${p.id} eliminada`);
                     }
                     break;
@@ -1718,6 +2030,15 @@
         });
         $('probeSearch').addEventListener('input', renderProbes);
         $('btnNewProbe').addEventListener('click', newProbe);
+        $('nubeBar').addEventListener('click', (e) => {
+            const b = e.target.closest('[data-nube]');
+            if (!b) return;
+            if (b.dataset.nube === 'entrar') nubeEntrar();
+            if (b.dataset.nube === 'traer') nubeSincronizar();
+            if (b.dataset.nube === 'salir') nubeSalir();
+        });
+        window.addEventListener('focus', () => { if (nube.ses && Date.now() - nube.vista > 10000) nubeSincronizar(); });
+        window.addEventListener('online', nubeSincronizar);
 
         // Exportar / importar
         $('btnExport').addEventListener('click', () => {
@@ -1736,6 +2057,13 @@
             try {
                 const d = JSON.parse(await file.text());
                 if (!d || !Array.isArray(d.sondas)) throw new Error('formato');
+                if (nube.ses) {
+                    // En la plantilla compartida importar solo suma: nunca reemplaza lo de los demás.
+                    const pl = sumarSondas(d.sondas);
+                    if (!pl.nuevas.length && !pl.completar.length) { toast('La plantilla compartida ya tiene todo lo de ese archivo'); return; }
+                    if (confirm(`Se agregarán ${planTexto(pl)} a la plantilla compartida. ¿Continuar?`)) { pl.aplicar(); toast('Archivo agregado a la plantilla compartida'); }
+                    return;
+                }
                 if (!confirm(`Se cargarán ${d.sondas.length} sonda(s) y se reemplazará la plantilla actual de este navegador. ¿Continuar?`)) return;
                 d.sondas.forEach(s => { s.asignaciones = s.asignaciones || []; s.calibraciones = s.calibraciones || []; s.eventos = s.eventos || []; s.estado = ESTADOS[s.estado] ? s.estado : 'disponible'; });
                 store = d; saveStore(); renderProbes();
@@ -1793,6 +2121,13 @@
         $('maSpan').addEventListener('change', calcMa);
         calcMa();
         runAllSims();
+        if (SONDAS_API) {
+            nubePintar();
+            let salio = false;
+            try { salio = !!sessionStorage.getItem('psinapsis_salio') && !sessionStorage.getItem(NUBE_SES); } catch (e) { /* sin almacenamiento */ }
+            const ses = salio ? null : sesionExistente();
+            if (ses) nubeConectar(ses, true);
+        }
         showView((location.hash || '#inicio').slice(1), false);
         window.addEventListener('hashchange', () => showView((location.hash || '#inicio').slice(1), false));
     </script>
