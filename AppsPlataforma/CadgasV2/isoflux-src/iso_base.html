@@ -11223,7 +11223,7 @@ ed.addEventListener('click',e=>{const b=e.target.closest('[data-x90]');if(!b)ret
 ['keydown','keyup'].forEach(t=>ed.addEventListener(t,e=>e.stopPropagation()));
 function borrar(){if(!cur)return;try{hs();}catch(e){}const id=cur.id;S.elec=L().filter(o=>o.id!=id);S.cables=C_().filter(c=>c.id!=id&&c.a!=id&&c.b!=id);cur=null;ed.style.display='none';draw();revisar(true);}
 /* ───────── revisión de conexiones ───────── */
-let MAL=new Set(),MALT=new Map(),ULT='';
+let MAL=new Set(),MALT=new Map(),ULT='',UE=[];
 function revisar(silencio){const E=[],add=(sev,t,sug,el,fix)=>E.push({sev,t,sug,el,fix});const cabs=C_(),devs=L();const con=(id,tp)=>cabs.filter(c=>(c.a==id||c.b==id)&&(!tp||c.t==tp));const otro=(c,id)=>ext(c.a==id?c.b:c.a);
  const vec=n=>ADJ(n.id).map(p=>N(p.a==n.id?p.b:p.a)).filter(Boolean);
  const ec=S.nodes.filter(n=>n.type=='electrocorrector');ec.forEach(n=>{const med=S.nodes.filter(m=>m.type=='medidor');const junto=vec(n).some(m=>m.type=='medidor')||vec(n).some(v=>vec(v).some(m=>m.type=='medidor'));const pul=con(n.id,'sen').some(c=>{const o=otro(c,n.id);return o&&o.k=='n'&&o.o.type=='medidor';});
@@ -11245,7 +11245,7 @@ function revisar(silencio){const E=[],add=(sev,t,sug,el,fix)=>E.push({sev,t,sug,
    if(!src&&![A,B].some(e=>e.k=='d'&&e.o.t=='caja'))add('media',`Cable de alimentación ${c.id}: ninguno de sus extremos es una fuente`,'Un cable de alimentación debe salir del tablero, la fuente, la batería o el panel solar.',[{k:'c',id:c.id}]);}
   if(c.t=='sen'&&/Pulsos/.test(c.prot||'')&&![A,B].some(e=>e.k=='n'&&e.o.type=='medidor'))add('media',`Cable ${c.id}: señal de pulsos sin medidor en sus extremos`,'Los pulsos salen del emisor del medidor hacia el electrocorrector o la RTU.',[{k:'c',id:c.id}]);});
  MAL=new Set();MALT=new Map();E.forEach(x=>(x.el||[]).forEach(r=>{MAL.add(r.id);const o=r.k=='n'?N(r.id):null;if(o)MALT.set(o.tag,x.t);}));
- const firma=E.map(x=>x.t).join('|');if(!silencio&&false){}if(silencio&&firma&&firma!==ULT&&E.some(x=>x.sev=='alta')){try{bgToast(`⚠ ${E.filter(x=>x.sev=='alta').length} conexión(es) eléctrica(s) o de telemetría con error · 🔎 Revisar conexiones (paleta ⚡).`);}catch(e){}}ULT=firma;try{draw0();}catch(e){}return E;}
+ const firma=E.map(x=>x.t).join('|');if(silencio&&firma&&firma!==ULT&&E.some(x=>x.sev=='alta')&&!ELEC90.enPsinapsis/* V44: lo informa Psinapsis (v172) */){try{bgToast(`⚠ ${E.filter(x=>x.sev=='alta').length} conexión(es) eléctrica(s) o de telemetría con error · 🔎 Revisar conexiones (paleta ⚡).`);}catch(e){}}ULT=firma;UE=E;try{if(ELEC90.alRevisar)ELEC90.alRevisar(E);}catch(e){}try{draw0();}catch(e){}return E;}
 const draw0=()=>{};
 /* panel de revisión */
 const rv=document.createElement('div');rv.className='ov';rv.id='rv90';rv.innerHTML=`<div class="pbx" style="width:min(760px,96vw)"><header><b style="flex:1">🔎 Conexiones eléctricas y de telemetría</b><button id="rv90x">Cerrar</button></header><div id="rv90b" style="overflow:auto;padding:10px 16px 16px"></div></div>`;document.body.appendChild(rv);g('rv90x').onclick=()=>rv.classList.remove('on');
@@ -11254,7 +11254,7 @@ function revisarUI(){const E=revisar(false),ico={alta:'🔴',media:'🟠',baja:'
  g('rv90b').onclick=e=>{const b=e.target.closest('[data-i90],[data-f90]');if(!b)return;const x=E[+(b.dataset.i90||b.dataset.f90)];if(b.dataset.i90)ir(x.el&&x.el[0]);else{try{hs();}catch(_){}const m=x.fix();try{bgToast('✅ '+m);}catch(_){}revisarUI();draw();}};rv.classList.add('on');}
 /* en la revisión del modelado */
 if(window.V73rev&&V73rev.hallazgos){const h0=V73rev.hallazgos;V73rev.hallazgos=function(){const L0=h0.apply(this,arguments);try{revisar(true).forEach((x,i)=>L0.push({id:'E'+i,sev:x.sev,cat:'Eléctrica y telemetría',t:x.t,d:'',sug:x.sug,el:(x.el||[]).filter(r=>r.k=='n'),fix:x.fix}));}catch(e){}return L0;};}
-setInterval(()=>{try{if(S.nodes.some(esElec)||L().length||C_().length)revisar(true);}catch(e){}},4000);
+setInterval(()=>{try{if(S.nodes.some(esElec)||L().length||C_().length||UE.length)revisar(true);}catch(e){}},4000);
 /* ───────── despiece ───────── */
 if(typeof bom=='function'){const b0=bom;bom=function(){const R=b0.apply(this,arguments);try{const add=(cat,name,spec,q,u,ref)=>{if(!(q>0))return;const k=[cat,name,spec,'N'].join('|');let r=R.find(x=>x.k===k);if(!r){r={k,cat,name,spec,q:0,u,refs:[],nw:true};R.push(r);}r.q=Math.round((r.q+q)*100)/100;if(ref&&!r.refs.includes(ref))r.refs.push(ref);};
  L().forEach(o=>{const c=DEV[o.t];add('Electricidad y telemetría',c.n,c.s+(o.v?' · '+o.v:''),1,'u',o.tag||o.id);});
@@ -11263,7 +11263,7 @@ const css=document.createElement('style');css.textContent=`#ed90{position:fixed;
 .m90{font-size:10.5px;opacity:.65}.b90{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.b90 button{font-size:11.5px}.ok90{color:#4cd964}.w90{color:#ffb020}
 #tip90{position:fixed;z-index:60;display:none;width:320px;background:#0b1220f2;border:1px solid #2f86e8;border-radius:10px;padding:8px 11px;font-size:11.8px;line-height:1.42;box-shadow:0 8px 26px #000b;pointer-events:none}#tip90 p{margin:4px 0}
 #rv90 .it90{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--bd);padding:8px 0;font-size:12.5px}#rv90 .it90 .b90{margin:0;flex:none}.i90{font-size:16px;display:block}[data-a90].on{outline:2px solid #ffb020;background:#3a2a0a!important}`;document.head.appendChild(css);
-window.ELEC90={DEV,CAB,INFO,list:L,cables:C_,revisar,revisarUI,ext,largo,armar,esElec};
+window.ELEC90={DEV,CAB,INFO,list:L,cables:C_,revisar,revisarUI,ir,ext,largo,armar,esElec};
 })();
 
 </script>

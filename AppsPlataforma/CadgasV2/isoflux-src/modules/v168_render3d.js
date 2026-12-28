@@ -559,8 +559,18 @@ const ORD=ORDEN,TUB0=window.tubo,ACO=acople,DF1=drawFit1;
 let TBS=new Set(),HOJA=null;const claveT=mt=>'TUBO'+mt.flat().map(x=>(+x).toFixed(3));
 /* la línea de un tubo nunca baja de este grueso en pantalla, para poder seguir el trazado de lejos */
 const TMIN=()=>1.2*Math.max(1,cv.width/1920);
+/* tramo que una pieza tapa de verdad sobre el eje de un tubo, medido en su propia malla (en unidades de la pieza, desde su centro).
+   El tubo solo se recorta ahí: si una pieza falta, sale corta o queda corrida, el tubo sigue entero y conserva su longitud real */
+const ALC=new Map(),MAL=new Map();
+function alcance(g,d,R){const e=[V3.dot(g.u,d)*g.ax,V3.dot(g.up,d),V3.dot(g.w,d)],lim=Math.max(R*1.5/g.kk,g.k[0]=='F'||g.k[0]=='U'?2.5:4.2),k=g.k+'|'+e.map(x=>x.toFixed(2))+'|'+g.ax.toFixed(2)+'|'+lim.toFixed(1);let a=ALC.get(k);if(a)return a;
+ let v=MAL.get(g.k);if(!v){const b0=BAJO;BAJO=true;try{const b=Malla();g.f(b);v=new Float32Array(b.v.length*3);b.v.forEach((q,i)=>{v[i*3]=q[0];v[i*3+1]=q[1];v[i*3+2]=q[2];});}finally{BAJO=b0;}if(MAL.size>400)MAL.clear();MAL.set(g.k,v);}
+ let lo=1e9,hi=-1e9;for(let i=0;i<v.length;i+=3){const x=v[i],y=v[i+1],z=v[i+2],t=x*e[0]+y*e[1]+z*e[2],q=x*x*g.ax*g.ax+y*y+z*z-t*t;if(q>lim*lim)continue;if(t<lo)lo=t;if(t>hi)hi=t;}
+ a=[lo,hi];if(ALC.size>8000)ALC.clear();ALC.set(k,a);return a;}
+function tapado(n,d,R){const o=SPR.get(n.id),I=[];if(!o)return I;for(const g of[o,...(o.mas||[])])try{const w=[(g.p[0]-n.x)*V.s,(g.p[1]-n.y)*V.s,(g.p[2]-n.z)*V.s],c=V3.dot(w,d);if(Math.hypot(...w)**2-c*c>R*R)continue;const[a,b]=alcance(g,d,R);if(b>a)I.push([c+a*g.kk,c+b*g.kk]);}catch(e){API.error=e.message;}return I;}
 function tramos(){const T=[],J=new Map();TBS.clear();for(const p of S.pipes)try{if(window.CAPOFF&&CAPOFF(p))continue;const a=N(p.a),b=N(p.b);if(!a||!b)continue;const v=vec(a,b),l=Math.hypot(...v);if(!(l>1e-6))continue;const d=V3.norm(v),L=l*V.s,on=isS('p',p.id),w=Math.max(TMIN(),pw(p))+(on?2:0),k=w/2,mt=matTubo(p),ca=corte(a,p),cb=corte(b,p);
-  let s=[[ca[0],L-cb[0]]];const quita=(x,y)=>{s=s.flatMap(([i,j])=>y<=i||x>=j?[[i,j]]:[[i,Math.max(i,x)],[Math.min(j,y),j]]);};if(ca.length>1)quita(ca[1],ca[2]);if(cb.length>1)quita(L-cb[2],L-cb[1]);
+  let s=[[0,L]];const quita=(x,y)=>{s=s.flatMap(([i,j])=>y<=i||x>=j?[[i,j]]:[[i,Math.max(i,x)],[Math.min(j,y),j]]);},
+   recorta=(n,c,q,inv)=>{if(!(c[0]>0||c.length>1))return;const I=tapado(n,q,k),H=[[0,c[0]]];if(c.length>1)H.push([c[1],c[2]]);for(const[x,y]of H)for(const[p0,p1]of I){const i=Math.max(0,x,p0),j=Math.min(y,p1-k*.04);if(j>i)inv?quita(L-j,L-i):quita(i,j);}};
+  recorta(a,ca,d,false);recorta(b,cb,V3.mul(d,-1),true);
   let up=Math.abs(d[1])>.9?[0,0,1]:[0,1,0];const ww=V3.norm(V3.cross(d,up));up=V3.cross(ww,d);const ky=claveT(mt),f=c=>c.torno([[0,0],[0,1],[1,1],[1,0]],mt);
   TBS.add(p.id);s.forEach(([i,j])=>{if(j-i<.4)return;T.push({k:ky,f,tb:1,p:[a.x+d[0]*i/V.s,a.y+d[1]*i/V.s,a.z+d[2]*i/V.s],u:d,up,w:ww,kk:k,ax:(j-i)/k,id:p.id});});
   if(k>.1)[[a,ca],[b,cb]].forEach(([n,c])=>{if(c[0]>0||SPR.has(n.id)&&!SPR.get(n.id).des)return;const e=J.get(n.id);if(!e)J.set(n.id,{c:1,k,mt,n});else{e.c++;if(k>e.k){e.k=k;e.mt=mt;}}});}catch(e){API.error=e.message;}
@@ -595,7 +605,7 @@ function situar(o,f){if(f!==1)o.kk*=f;if(o.gira){const m=o.gira();o.u=m.u;o.up=m
 function reunir(){const h=MOV?huella():'';if(MOV&&GU&&GU.h===h){const f=V.s/GU.s;GU.s=V.s;RIO=GU.rio;GU.L.forEach(o=>situar(o,f));GU.T.forEach(o=>situar(o,f));return GU;}
  RIO=rio();const L=[];SPR.clear();S.nodes.forEach(n=>{try{const o=pieza(n);if(!o)return;SPR.set(n.id,o);L.push(o,...(o.mas||[]));}catch(e){API.error=e.message;}});const T=tramos();try{T.push(...apoyos());}catch(e){API.error=e.message;}GU={h:MOV?h:huella(),s:V.s,L,T,rio:RIO};L.forEach(o=>situar(o,1));T.forEach(o=>situar(o,1));return GU;}
 ORDEN=function(DP,DN,CAD){HOJA=null;if(CAD||!activo()){SPR.clear();TBS.clear();GU=null;return ORD(DP,DN,CAD);}
- const t0=performance.now(),rap=!snapF&&(MOV||t0-ult<120);C=camara(PM());let ok=false;try{const g=reunir();const fino=snapF?NIT:FALLOS>1||costo>70?1:FALLOS||costo>35?1.5:NIT;YA=!!snapF||!!API.sinc;escena(g.L,g.T,C,cv.width,cv.height,rap?Math.min(nivel,fino):fino);const mal=g.L.filter(o=>o.mal);if(mal.length){SPR.forEach((o,k)=>{if(o.mal)SPR.delete(k);});g.L=g.L.filter(o=>!o.mal);}if(rap)gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,UNO);/* espera a la tarjeta gráfica para medir el tiempo real */ok=!!gl&&!gl.isContextLost();}catch(e){API.error=MOTIVO=e.message;}
+ const t0=performance.now(),rap=!snapF&&(MOV||t0-ult<120);C=camara(PM());let ok=false;try{const g=reunir();const fino=snapF?NIT:FALLOS>1||costo>70?1:FALLOS||costo>35?1.5:NIT;YA=!!snapF||!!API.sinc;escena(g.L,g.T,C,cv.width,cv.height,rap?Math.min(nivel,fino):fino);const mal=g.L.filter(o=>o.mal);if(mal.length){SPR.forEach((o,k)=>{if(o.mal)SPR.delete(k);});g.L=g.L.filter(o=>!o.mal);/* sin esa pieza, el tubo vuelve a llegar completo */g.T=g.T.filter(o=>!o.tb&&!o.esf).concat(tramos());g.T.forEach(o=>situar(o,1));escena(g.L,g.T,C,cv.width,cv.height,rap?Math.min(nivel,fino):fino);}if(rap)gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,UNO);/* espera a la tarjeta gráfica para medir el tiempo real */ok=!!gl&&!gl.isContextLost();}catch(e){API.error=MOTIVO=e.message;}
  if(!ok){SPR.clear();TBS.clear();GU=null;return ORD(DP,DN,CAD);}
  /* la línea del terreno de los tramos enterrados va detrás de la red, no encima */
  try{if(window.SUPLIN){SUPLIN();window.SUPYA=true;}}catch(e){}
