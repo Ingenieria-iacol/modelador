@@ -120,9 +120,10 @@ function adaptadores(L,vis){const X=[];S.nodes.filter(vis).forEach(n=>{let T=[];
   T.forEach(({p,p0})=>{const r={cat:'Accesorios',name:'Adaptador de transición',spec:`Ø ${p.dia}" ${corta(p0)} × ${corta(p)}`,q:1,u:'u',refs:n.tag?[n.tag]:[],nw,est:nw?'Nueva':'Existente'};r.k=clave(r);const y=X.find(z=>z.k===r.k);if(y){y.q++;if(n.tag&&!y.refs.includes(n.tag))y.refs.push(n.tag);}else X.push(r);});});
  if(!X.length)return;let i=L.findIndex(r=>r.cat==='Accesorios'&&r.name.localeCompare('Adaptador de transición')>0);if(i<0){i=0;L.forEach((r,j)=>{if(/^(Tubería|Accesorios)$/.test(r.cat))i=j+1;});}L.splice(i,0,...X);}
 /* un renglón que cambió de descripción hereda el precio que ya tenía; el precio anterior no se borra */
-function precios(L){let V;VIEJO=true;try{V=bom0();}catch(e){return;}finally{VIEJO=false;}
- const K=new Set(L.map(r=>r.k)),KV=new Set(V.map(r=>r.k)),sob=V.filter(r=>!K.has(r.k)&&S.prices[r.k]!=null),us=new Set();
- L.forEach(r=>{if(KV.has(r.k)||S.prices[r.k]!=null)return;const v=sob.find(x=>x.cat===r.cat&&x.refs.some(t=>r.refs.includes(t))&&!us.has(x.k+r.refs[0]));if(v){us.add(v.k+r.refs[0]);S.prices[r.k]=S.prices[v.k];}});}
+function precios(L){let V;const RT=window.REG_T,io=RT?RT.findIndex(x=>x[0]==='Regulador de línea O₂'):-1,ro=io<0?null:RT.splice(io,1)[0];/* con los nombres de antes, también el de este regulador */
+ VIEJO=true;try{V=bom0();}catch(e){return;}finally{VIEJO=false;if(ro)RT.splice(io,0,ro);}
+ const K=new Set(L.map(r=>r.k)),KV=new Set(V.map(r=>r.k)),MK=Object.values(MARCAS),sob=V.filter(r=>S.prices[r.k]!=null),us=new Set();
+ L.forEach(r=>{if(KV.has(r.k)||S.prices[r.k]!=null||r.name==='Adaptador de transición')return;const v=sob.find(x=>x.cat===r.cat&&(!K.has(x.k)||MK.includes(r.name))&&/* un renglón que se separó de otro que sigue existiendo (p. ej. la alarma, antes «Sensor de presión») */x.refs.some(t=>r.refs.includes(t))&&!us.has(x.k+r.refs[0]));if(v){us.add(v.k+r.refs[0]);S.prices[r.k]=S.prices[v.k];}});}
 
 /* equipos de consumo: el renglón dice lo que la ficha ya sabe del equipo; [nombre, descripción, sin conexión flexible] */
 const EQP=window.ISO_EQUIPOS,pl=(v,a,b)=>+v>0?v+' '+(+v===1?a:b):'';
