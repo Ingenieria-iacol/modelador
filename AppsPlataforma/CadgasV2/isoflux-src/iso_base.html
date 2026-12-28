@@ -9916,7 +9916,8 @@ R_('proceder',/(proceder|entregar el proyecto|paquete|empaquet|enviar (el proyec
 R_('fuente',/(fuente|acometida|suministro|alimentacion)/,(q,E)=>fuenteR(q,E),.8);
 R_('como',/^(como|donde|en que parte|que pasos|cual es el paso)\b|como (hago|agrego|pongo|cambio|dibujo|creo|exporto|descargo|cargo|importo|borro|elimino)/,q=>comoHago(q),.95);
 
-function responder(t){const q=nrm(t);let E=entidades(q);
+function responder(t){/* órdenes de dibujo (v173): van antes que las preguntas */if(window.PS79&&PS79.antes){const r=PS79.antes(t);if(r)return r;}
+ const q=nrm(t);let E=entidades(q);
  if(!E.length&&ctx.last&&/\b(su|sus|ese|esa|este|esta|ahi|alli|el mismo|y la|y el)\b/.test(' '+q+' '))E=[ctx.last];
  if(E.length)ctx.last=E[0];
  const cand=I.map(x=>({x,s:(q.match(x.re)?1:0)*x.peso})).filter(c=>c.s>0).sort((a,b)=>b.s-a.s);
