@@ -12,6 +12,7 @@ importa vive en **tu repositorio de GitHub**, no en una carpeta temporal.
 | `modules/` | Carpeta para **nuevas funciones** que se agreguen de aquí en adelante, una por archivo `.js`. Se cargan en **orden alfabético** del nombre. |
 | `build.py` | Arma el archivo publicado: toma `iso_base.html` y le agrega cada módulo de `modules/`. |
 | `README.md` | Este documento. |
+| `../isoflux-img/` | **Capturas de la Guía de uso** (desde la V43.3). Ya no van incrustadas en el HTML: el navegador las trae al abrir la Ayuda, y el módulo `v168_capturas_manual.js` las incrusta en las descargas de la guía (PDF, HTML y Markdown). Se publican junto al HTML. |
 
 ## Por qué la base está "congelada"
 
@@ -65,7 +66,7 @@ Después de compilar, el archivo publicado ya quedó actualizado. Solo falta sub
 
 ```bash
 cd ..                      # carpeta CadgasV2
-git add "Isoflux_V18_Entalpia_Lab (1).html" isoflux-src
+git add "Isoflux_V18_Entalpia_Lab (1).html" isoflux-src isoflux-img
 git commit -m "Isoflux: <qué cambió>"
 git push origin main
 ```
