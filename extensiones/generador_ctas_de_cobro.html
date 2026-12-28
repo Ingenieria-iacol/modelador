@@ -15,6 +15,14 @@
         button { width: 100%; background: var(--accent); color: #0a0c10; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
         button:hover { filter: brightness(1.2); transform: translateY(-1px); }
         button:disabled { background: #333; cursor: not-allowed; }
+        input.falta, textarea.falta { border-color: #f87171; }
+        .logo-guardado { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.75rem; color: #9ca3af; }
+        .logo-guardado img { max-height: 40px; max-width: 120px; background: white; border-radius: 4px; padding: 3px; }
+        .logo-guardado button { width: auto; margin: 0 0 0 auto; padding: 5px 10px; background: transparent; color: #9ca3af; border: 1px solid var(--border); font-weight: normal; }
+        .aviso { margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 0.85rem; line-height: 1.4; border: 1px solid; }
+        .aviso.error { color: #fca5a5; border-color: #7f1d1d; background: #1f1215; }
+        .aviso.ok { color: #86efac; border-color: #14532d; background: #0f1c15; }
+        [hidden] { display: none !important; }
         .footer { text-align: center; margin-top: 1.5rem; font-size: 0.7rem; color: #4b5563; border-top: 1px solid var(--border); padding-top: 1rem; }
     </style>
 </head>
@@ -24,6 +32,11 @@
         
         <label>Logo de Empresa</label>
         <input type="file" id="logo" accept="image/*">
+        <div class="logo-guardado" id="logoGuardado" hidden>
+            <img id="logoVista" alt="Logo que se usará">
+            <span id="logoTexto"></span>
+            <button type="button" id="logoQuitar">Quitar</button>
+        </div>
 
         <label>Información del Deudor</label>
         <input type="text" id="deudor" placeholder="Nombre completo">
@@ -38,6 +51,7 @@
         <textarea id="novedades" rows="2" placeholder="Novedades..." style="margin-top:5px"></textarea>
 
         <button id="btnAction">GENERAR DOCUMENTO</button>
+        <div id="aviso" role="alert" hidden></div>
 
         <div class="footer">Hub de Ingeniería - ENTALPIA 2025</div>
     </div>
@@ -45,48 +59,134 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXWwQazGTMi_YQeu1rXiYrXtNss1RB6X7LLey8Lrze8kXQlZwTRTaIF3m633dp5-2-/exec';
 
-        document.getElementById('btnAction').onclick = async function() {
+        const CLAVE_LOGO = 'ENTALPIA_ctas_logo';
+        const ESPERA_MS = 90000;
+        const $ = id => document.getElementById(id);
+        // Las novedades son opcionales.
+        const OBLIGATORIOS = [
+            ['deudor', 'nombre del deudor'],
+            ['nit', 'NIT o cédula'],
+            ['monto', 'monto mayor que cero'],
+            ['beneficiario', 'nombre del beneficiario'],
+            ['conceptos', 'conceptos']
+        ];
+        let logoActual = null;
+
+        function avisar(texto, tipo) {
+            const a = $('aviso');
+            a.textContent = texto;
+            a.className = 'aviso ' + tipo;
+            a.hidden = !texto;
+        }
+
+        function mostrarLogo(datos, texto) {
+            logoActual = datos;
+            $('logoGuardado').hidden = !datos;
+            if (datos) $('logoVista').src = datos; else $('logoVista').removeAttribute('src');
+            $('logoTexto').textContent = texto || '';
+        }
+
+        function leerArchivo(archivo) {
+            return new Promise((ok, falla) => {
+                const lector = new FileReader();
+                lector.onload = () => ok(lector.result);
+                lector.onerror = () => falla(new Error('No se pudo leer el logo. Elige la imagen de nuevo.'));
+                lector.readAsDataURL(archivo);
+            });
+        }
+
+        // El logo se recuerda solo en este navegador.
+        try {
+            const guardado = localStorage.getItem(CLAVE_LOGO);
+            if (guardado && guardado.startsWith('data:image/')) mostrarLogo(guardado, 'Logo recordado');
+        } catch (e) { /* almacenamiento bloqueado: se pide el logo como siempre */ }
+
+        $('logo').onchange = async function() {
+            const archivo = this.files[0];
+            if (!archivo) return;
+            avisar('', '');
+            try {
+                if (!archivo.type.startsWith('image/')) throw new Error('El logo debe ser una imagen.');
+                const datos = await leerArchivo(archivo);
+                let recordado = true;
+                try { localStorage.setItem(CLAVE_LOGO, datos); }
+                catch (e) { recordado = false; try { localStorage.removeItem(CLAVE_LOGO); } catch (e2) { /* sin almacenamiento */ } }
+                mostrarLogo(datos, recordado ? 'Logo recordado' : 'Se usará solo esta vez (no se pudo recordar)');
+            } catch (err) {
+                this.value = '';
+                avisar(err.message, 'error');
+            }
+        };
+
+        $('logoQuitar').onclick = () => {
+            try { localStorage.removeItem(CLAVE_LOGO); } catch (e) { /* sin almacenamiento */ }
+            $('logo').value = '';
+            mostrarLogo(null);
+        };
+
+        function camposFaltantes() {
+            const faltan = [];
+            OBLIGATORIOS.forEach(([id, nombre]) => {
+                const valor = $(id).value.trim();
+                const falta = id === 'monto' ? !(Number(valor) > 0) : !valor;
+                $(id).classList.toggle('falta', falta);
+                if (falta) faltan.push([id, nombre]);
+            });
+            if (!logoActual) faltan.unshift(['logo', 'logo']);
+            return faltan;
+        }
+
+        async function pedirDocumento(datos) {
+            const dudoso = ' Es posible que la cuenta sí haya quedado registrada: revisa el registro antes de generarla otra vez.';
+            const corte = new AbortController();
+            const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
+            let texto;
+            try {
+                const respuesta = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(datos), signal: corte.signal });
+                if (!respuesta.ok) throw new Error('estado ' + respuesta.status);
+                texto = await respuesta.text();
+            } catch (err) {
+                throw new Error((corte.signal.aborted ? 'El servidor tardó demasiado en responder.' : 'No se recibió respuesta del servidor. Revisa tu conexión.') + dudoso);
+            } finally {
+                clearTimeout(reloj);
+            }
+            let res;
+            try { res = JSON.parse(texto); } catch (e) { throw new Error('El servidor dio una respuesta que no se entiende.' + dudoso); }
+            if (!res || res.status !== 'success') throw new Error('El servidor no generó la cuenta: ' + ((res && res.message) || 'no indicó el motivo') + '.');
+            if (!res.pdf) throw new Error('El servidor respondió sin el PDF.' + dudoso);
+            return res;
+        }
+
+        $('btnAction').onclick = async function() {
             const btn = this;
+            avisar('', '');
+            const faltan = camposFaltantes();
+            if (faltan.length) {
+                avisar('Falta completar: ' + faltan.map(f => f[1]).join(', ') + '.', 'error');
+                $(faltan[0][0]).focus();
+                return;
+            }
+
             btn.disabled = true;
             btn.innerText = 'PROCESANDO EN HUB...';
-
             try {
-                const logoFile = document.getElementById('logo').files[0];
-                if(!logoFile) throw new Error("Por favor carga un logo.");
-
-                const reader = new FileReader();
-                reader.readAsDataURL(logoFile);
-                reader.onload = async () => {
-                    const payload = {
-                        deudor: document.getElementById('deudor').value,
-                        nit: document.getElementById('nit').value,
-                        monto: document.getElementById('monto').value,
-                        beneficiario: document.getElementById('beneficiario').value,
-                        conceptos: document.getElementById('conceptos').value,
-                        novedades: document.getElementById('novedades').value,
-                        logo: reader.result
-                    };
-
-                    const response = await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        body: JSON.stringify(payload)
-                    });
-
-                    const res = await response.json();
-                    if(res.status === 'success') {
-                        const link = document.createElement('a');
-                        link.href = 'data:application/pdf;base64,' + res.pdf;
-                        link.download = res.nombre;
-                        link.click();
-                        alert("Cuenta generada y registrada con éxito.");
-                    } else {
-                        throw new Error(res.message);
-                    }
-                    btn.disabled = false;
-                    btn.innerText = 'GENERAR DOCUMENTO';
-                };
+                const res = await pedirDocumento({
+                    deudor: $('deudor').value.trim(),
+                    nit: $('nit').value.trim(),
+                    monto: $('monto').value,
+                    beneficiario: $('beneficiario').value.trim(),
+                    conceptos: $('conceptos').value.trim(),
+                    novedades: $('novedades').value.trim(),
+                    logo: logoActual
+                });
+                const link = document.createElement('a');
+                link.href = 'data:application/pdf;base64,' + res.pdf;
+                link.download = res.nombre || 'cuenta_de_cobro.pdf';
+                link.click();
+                avisar('Cuenta generada y registrada con éxito.', 'ok');
             } catch (err) {
-                alert("Error: " + err.message);
+                avisar(err.message, 'error');
+            } finally {
                 btn.disabled = false;
                 btn.innerText = 'GENERAR DOCUMENTO';
             }
