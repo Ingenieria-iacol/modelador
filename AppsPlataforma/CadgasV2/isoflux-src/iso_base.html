@@ -14699,15 +14699,17 @@ window.VSIM29={abrir,fisica,transitorio,demanda,autonomia,veredicto,repaint,pres
   const a=e.target.closest('[data-go]');if(a){try{if(window.V26buscar&&V26buscar.ir)V26buscar.ir({k:'n',id:a.dataset.go});}catch(_){}return;}
   if(e.target.closest('[data-x]')){dismissed=lastSig;bar.style.display='none';return;}
  });
- bar.addEventListener('change',e=>{if(e.target.id=='fuga_off'){window.OPENQ_OFF=e.target.checked;try{if(window.SOLVE_CACHE)SOLVE_CACHE.limpiar();}catch(_){}lastSig='\u0000';try{if(typeof calcR!='undefined')calcR=solve();}catch(_){}try{draw();}catch(_){}try{scan();}catch(_){}}});
- function scan(){let L;try{L=servidos();}catch(e){return;}
+ bar.addEventListener('change',e=>{if(e.target.id=='fuga_off')sinSumar(e.target.checked);});
+ function sinSumar(v){window.OPENQ_OFF=!!v;try{if(window.SOLVE_CACHE)SOLVE_CACHE.limpiar();}catch(_){}lastSig='\u0000';try{if(typeof calcR!='undefined')calcR=solve();}catch(_){}try{draw();}catch(_){}try{scan();}catch(_){}}
+ /* con enPsinapsis el aviso lo da el asistente (v172) y esta barra no aparece */
+ function scan(){if(window.FUGAS.enPsinapsis){bar.style.display='none';return;}let L;try{L=servidos();}catch(e){return;}
   const sig=L.map(x=>x.id).join(',')+'|'+(window.OPENQ_OFF?'off':'on');
   if(sig===lastSig)return;lastSig=sig;
   if(!L.length||sig===dismissed){bar.style.display='none';return;}
   const qt=L.reduce((a,x)=>a+(x.q||0),0),n=L.length;
   bar.innerHTML=`<span class="fi">⚠️</span><div class="ft"><b>${n} extremo${n>1?'s':''} abierto${n>1?'s':''} sin taponar</b> — el gas fluye sin control${qt>0?` · fuga estimada ≈ ${nf(qt,1)} m³/h`:''}.<br><span class="fl">${L.slice(0,8).map(x=>`<a data-go="${esc(x.id)}" title="Ir al extremo">${esc(x.tag)}</a>`).join(' · ')}${n>8?` +${n-8} más`:''}</span></div><label class="fo" title="Mientras dibujas puedes no sumar estas fugas al cálculo"><input type="checkbox" id="fuga_off" ${window.OPENQ_OFF?'checked':''}> No sumar al cálculo</label><button data-x title="Ocultar el aviso">✕</button>`;
   bar.style.display='flex';}
- window.FUGAS={scan,servidos,abierto:esAbierto};
+ window.FUGAS={scan,servidos,abierto:esAbierto,sinSumar};
 
  /* engancha a draw(): tras recalcular calcR se revisa (con control de cambios para no parpadear) */
  try{const _d=draw;draw=function(){const r=_d.apply(this,arguments);try{scan();}catch(e){}return r;};}catch(e){}

@@ -1,4 +1,4 @@
-/* ===== V44 · Revisión de choques entre tubos =====
+/* ===== V44 · Avisos del dibujo en Psinapsis: choques entre tubos, extremos abiertos y piso =====
    El dibujo realista respeta la posición de cada tubo, así que dos líneas trazadas por el mismo sitio se ven atravesadas.
    Este módulo las encuentra y dice cuánto falta separarlas. Solo avisa: no mueve ni guarda nada en el plano.
    Los avisos viven en Psinapsis (🧠), no sobre el lienzo: el botón lleva un contador, la lista está en «Avisos del dibujo» y se puede
@@ -75,14 +75,15 @@ function marcas(){if(SELC&&!sel_(SELC)){SELC=null;tablero();}/* al elegir otra c
   if(c===SELC){const t=TIT[c.k]+' · '+consejo(c);ctx.font='600 12px Inter,Arial,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';const w=ctx.measureText(t).width+18,x=lim(q[0]+r+10,6,Math.max(6,cv.width-w-6)),y=Math.max(20,q[1]-r-16);ctx.fillStyle='rgba(20,10,14,.94)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x,y-12,w,24,6);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(t,x+9,y+.5);}}}
 /* la revisión corre aparte del dibujo, como mucho cada 0,4 s y nunca mientras se arrastra, para no frenar planos grandes */
 let reloj=0,puls=false;for(const[k,v]of[['pointerdown',true],['pointerup',false],['pointercancel',false],['blur',false]])root.addEventListener(k,()=>{puls=v;},true);
-const luego=()=>{if(!reloj)reloj=setTimeout(function f(){if(puls){reloj=setTimeout(f,300);return;}reloj=0;try{const a=firma;ver();if(a!==firma){avisos();if(VER||SELC)draw();}}catch(e){API.error=e.message;}},400);};
+const luego=()=>{if(!reloj)reloj=setTimeout(function f(){if(puls){reloj=setTimeout(f,300);return;}reloj=0;try{const a=firma,h=fugas();ver();if(a!==firma||h){avisos();if(a!==firma&&(VER||SELC))draw();}}catch(e){API.error=e.message;}},400);};
 /* en capturas, PDF y videos no se marcan */
 {const d0=draw;let niv=0;draw=function(){if(niv)return d0.apply(this,arguments);niv=1;let r;try{r=d0.apply(this,arguments);}finally{niv=0;}
  if(!(typeof snapF!=='undefined'&&snapF)){luego();if((VER||SELC)&&!root.REC){ctx.save();try{ctx.setTransform(1,0,0,1,0,0);ctx.setLineDash([]);marcas();}catch(e){API.error=e.message;}finally{ctx.restore();}}}
  return r;};}
 
 /* lleva al sitio, en la parte del lienzo que la ventana de Psinapsis deja libre */
-function irA(c){SELC=c;V.s=lim(Math.max(V.s,34/(c.A.r+c.B.r)),40,900);let x=cv.width/2;try{const w=document.querySelector('#ps79.open .win'),k=cv.getBoundingClientRect(),r=w&&w.getBoundingClientRect(),e=cv.width/k.width;if(r&&r.width&&r.left-k.left>260)x=Math.min(x,(r.left-k.left)*e/2);}catch(e){}
+function centroX(){let x=cv.width/2;try{const w=document.querySelector('#ps79.open .win'),k=cv.getBoundingClientRect(),r=w&&w.getBoundingClientRect(),e=cv.width/k.width;if(r&&r.width&&r.left-k.left>260)x=Math.min(x,(r.left-k.left)*e/2);}catch(e){}return x;}
+function irA(c){SELC=c;V.s=lim(Math.max(V.s,34/(c.A.r+c.B.r)),40,900);const x=centroX();
  const q=P(...c.x);V.ox+=x-q[0];V.oy+=cv.height/2-q[1];/* se seleccionan sin abrir el panel de propiedades */ms=[{k:'p',id:c.a.id},{k:'p',id:c.b.id}];sel=null;draw();tablero();}
 
 /* ───── dentro de Psinapsis ───── */
@@ -92,18 +93,26 @@ const css=document.createElement('style');css.textContent=`#bps79{position:relat
 #av172 label{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:12px}#av172 input{width:62px}
 #av172 .l{max-height:min(210px,24vh);overflow:auto;display:grid;gap:5px}
 #av172 .l button{display:block;width:100%;text-align:left;background:#182538;color:#eaf3ff;border:1px solid #2a3648;border-left:4px solid var(--k);border-radius:7px;padding:6px 8px;cursor:pointer;font:12px/1.4 Inter,system-ui,Arial;white-space:normal}
-#av172 .l button.on{background:#21406a;border-color:#8fe0ff;border-left-color:var(--k)}#av172 .l span{display:block;opacity:.85}#av172 p{margin:8px 0 0;opacity:.8;font-size:11.5px}#av172 .v{margin-top:8px}`;document.head.appendChild(css);
-const box=document.createElement('details');box.id='av172';box.hidden=true;box.innerHTML='<summary></summary><div class="c"><div class="q"><label>Espacio libre mínimo entre tubos <input type="number" min="0" max="100" step="0.5"> cm</label><div class="l"></div><button type="button" class="v"></button><p>Haz clic en un caso para verlo en el dibujo. Se revisan los tubos; no los accesorios, equipos ni muros.</p></div><p class="t"></p></div>';
-const li=box.querySelector('.l'),inp=box.querySelector('input'),bv=box.querySelector('.v');
+#av172 .l button.on{background:#21406a;border-color:#8fe0ff;border-left-color:var(--k)}#av172 .l span{display:block;opacity:.85}#av172 p{margin:8px 0 0;opacity:.8;font-size:11.5px}#av172 .v{margin-top:8px}#av172 .f{margin-top:10px;padding:8px;border:1px solid #8a641f;border-radius:8px;background:#2a2010}#av172 .f[hidden]{display:none}#av172 .f b{color:#ffd480}#av172 .k{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;max-height:88px;overflow:auto}#av172 .k button{padding:2px 8px;font-size:11.5px;width:auto}#av172 .f label{margin:0;font-size:11.5px}#av172 .f input{width:auto}`;document.head.appendChild(css);
+const box=document.createElement('details');box.id='av172';box.hidden=true;box.innerHTML='<summary></summary><div class="c"><div class="q"><label>Espacio libre mínimo entre tubos <input type="number" min="0" max="100" step="0.5"> cm</label><div class="l"></div><button type="button" class="v"></button><p>Haz clic en un caso para verlo en el dibujo. Se revisan los tubos; no los accesorios, equipos ni muros.</p></div><div class="f"><b></b><div class="k"></div><label><input type="checkbox"> No sumar estas fugas al cálculo mientras dibujo</label></div><p class="t"></p></div>';
+const fg=box.querySelector('.f'),li=box.querySelector('.l'),inp=box.querySelector('input'),bv=box.querySelector('.v');
 box.addEventListener('keydown',e=>e.stopPropagation());box.addEventListener('toggle',()=>tablero());
 inp.value=+(MIN*100).toFixed(1);inp.onchange=()=>{const v=parseFloat(inp.value);if(v>=0&&v<=100){MIN=v/100;pon('isoflux_choques_min',MIN);ver();avisos();draw();}inp.value=+(MIN*100).toFixed(1);};
 li.onclick=e=>{const b=e.target.closest('button');if(b&&CH[+b.dataset.i])irA(CH[+b.dataset.i]);};bv.onclick=()=>alternar();
+/* extremos por los que el gas saldría sin control: la detección y el caudal son los de FUGAS (V33.13) */
+let AB=[],firAB='';
+function fugas(){let L=[];try{L=root.FUGAS?FUGAS.servidos():[];}catch(e){}const h=L.map(x=>x.id+':'+x.tag+':'+Math.round((x.q||0)*10)).join()+'|'+!!root.OPENQ_OFF;AB=L;const c=h!==firAB;firAB=h;return c;}
+const nAb=()=>AB.length+(AB.length>1?' extremos abiertos sin taponar':' extremo abierto sin taponar'),qAb=()=>{const q=AB.reduce((a,x)=>a+(x.q||0),0);return root.OPENQ_OFF?'no se suman al cálculo':q>0?'fuga estimada ≈ '+q.toLocaleString('es-CO',{maximumFractionDigits:1})+' m³/h, sumada al cálculo':'';};
+function irAb(id){const n=N(id);if(!n)return;try{V26buscar.ir({k:'n',id,tag:n.tag||id,tipo:'extremo abierto'});}catch(e){sel={k:'n',id};ms=[];}V.ox+=centroX()-cv.width/2;draw();}
+fg.onclick=e=>{const b=e.target.closest('[data-n]');if(b)irAb(b.dataset.n);};fg.querySelector('input').onchange=e=>{try{FUGAS.sinSumar(e.target.checked);}catch(x){API.error=x.message;}fugas();avisos();};
 const cuenta=()=>{const g=CH.filter(c=>c.k!=='cerca').length;return[g,CH.length-g];},
- frase=()=>{const[g,k]=cuenta();return[g?g+(g>1?' choques de tubos':' choque de tubos'):'',k?k+(k>1?' cruces muy cercanos':' cruce muy cercano'):''].filter(Boolean).join(' · ');};
+ frase=()=>{const[g,k]=cuenta();return[g?g+(g>1?' choques de tubos':' choque de tubos'):'',k?k+(k>1?' cruces muy cercanos':' cruce muy cercano'):''].filter(Boolean).join(' · ');},
+ todo=()=>[AB.length?nAb():'',frase()].filter(Boolean).join(' · ');
 const piso=()=>{let y=0;try{y=PISO();}catch(e){}const b=S.pipes.filter(p=>{const a=N(p.a),c=N(p.b);return a&&c&&Math.max(a.y,c.y)<y-.02;}).length;return{y,b,t:'Piso a '+y.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' m · '+(b?b+(b>1?' tramos enterrados':' tramo enterrado'):'ningún tramo enterrado')};};
-function avisos(){const[g,k]=cuenta(),b=$('bps79');if(b){let n=b.querySelector('.n172');if(!CH.length){if(n)n.remove();}else{if(!n){n=document.createElement('span');n.className='n172';b.appendChild(n);}n.textContent=CH.length>99?'99+':CH.length;n.classList.toggle('am',!g);}
-  b.title='🧠 Psinapsis · pregúntale al dibujo'+(CH.length?'\n⚠ '+frase():'');}tablero();}
-function tablero(){box.hidden=!S.nodes.length;if(box.hidden)return;box.firstChild.textContent=CH.length?'⚠ '+frase():'✓ Avisos del dibujo: sin choques entre tubos';if(!box.open)return;
+function avisos(){const[g,k]=cuenta(),b=$('bps79');if(b){let n=b.querySelector('.n172');const T=CH.length+AB.length;if(!T){if(n)n.remove();}else{if(!n){n=document.createElement('span');n.className='n172';b.appendChild(n);}n.textContent=T>99?'99+':T;n.classList.toggle('am',!g&&!AB.length);}
+  b.title='🧠 Psinapsis · pregúntale al dibujo'+(CH.length||AB.length?'\n⚠ '+todo():'');}tablero();}
+function tablero(){box.hidden=!S.nodes.length;if(box.hidden)return;box.firstChild.textContent=todo()?'⚠ '+todo():'✓ Avisos del dibujo: sin pendientes';if(!box.open)return;
+ fg.hidden=!AB.length&&!root.OPENQ_OFF;if(!fg.hidden){fg.querySelector('b').textContent=AB.length?'⚠ '+nAb()+(qAb()?' · '+qAb():''):'Sin extremos abiertos';fg.querySelector('.k').innerHTML=AB.slice(0,200).map(x=>`<button type="button" data-n="${E(x.id)}" title="Ir al extremo">${E(x.tag)}</button>`).join('')+(AB.length>200?` y ${AB.length-200} más`:'');fg.querySelector('input').checked=!!root.OPENQ_OFF;}
  box.querySelector('.t').textContent='🟫 '+piso().t;box.querySelector('p').hidden=li.hidden=bv.hidden=!CH.length;
  bv.textContent=VER?'Quitar las marcas del dibujo':'Marcar todos en el dibujo';
  li.innerHTML=CH.slice(0,200).map((c,i)=>`<button type="button" data-i="${i}" class="${c===SELC?'on':''}" style="--k:${COL(c)}"><b>${TIT[c.k]}</b><span>${E(nom(c.a))} con ${E(nom(c.b))}</span><span>${E(consejo(c))}</span></button>`).join('')+(CH.length>200?`<span>Y ${CH.length-200} más.</span>`:'');}
@@ -116,9 +125,13 @@ const abrirLista=()=>{box.open=true;tablero();};
    return{h:`<p>Encontré <b>${frase()}</b>. ${CH.length>5?'Los más graves:':''}</p><ul>${CH.slice(0,5).map(li_).join('')}</ul><p class="u79">Lo mido entre tubos, por su diámetro exterior; no incluye accesorios, equipos ni muros.</p>`,a:[Q.btn('📍 Ir al primero',()=>CH[0]&&irA(CH[0])),Q.btn('📋 Ver la lista completa',abrirLista),Q.btn('Marcar todos en el dibujo',()=>alternar(true))]};};
   Q.regla('choques',/(choque|choca|atravies|se cruza|cruce|interferencia|superpuest|encima|colision|muy cerca)/,resp,1.28/* por debajo de «normas» (1,3) */);
   Q.regla('piso',/(enterrad|bajo el piso|nivel del piso|cota del piso|bajo tierra|terreno)/,()=>({h:`<p>${E(piso().t)}.</p><p class="u79">Se ajusta en Parametrización ▸ Piso / terreno.</p>`}),1.1);
+  const respAb=()=>{fugas();avisos();if(!AB.length)return{h:'<p class="ok">No hay extremos abiertos: todas las puntas a las que llega el gas están tapadas o terminan en un equipo.</p>'};
+   return{h:`<p>Hay <b>${nAb()}</b>: por ahí el gas saldría sin control${qAb()?' ('+qAb()+')':''}.</p><p>${AB.slice(0,12).map(x=>E(x.tag)).join(' · ')}${AB.length>12?` y ${AB.length-12} más`:''}</p><p class="u79">Pon un tapón, una brida ciega o el equipo que va en cada punta.</p>`,a:[Q.btn('📍 Ir al primero',()=>AB[0]&&irAb(AB[0].id)),Q.btn('📋 Ver todos',abrirLista)]};};
+  Q.regla('abiertos',/(extremos? abiert|puntas? abiert|sin tapon|sin tapar|fuga|escap)/,respAb,1.28);
+  if(root.FUGAS&&FUGAS.sinSumar){FUGAS.enPsinapsis=true;FUGAS.scan();}
   /* «¿qué debo mejorar?» también los menciona */
-  const r=Q.reglas.find(x=>x.id==='revision');if(r){const f0=r.fn;r.fn=function(){const o=f0.apply(this,arguments);try{ver();if(o&&CH.length&&S.nodes.length){o.h=o.h.replace('no encontré observaciones. La red cumple los límites configurados.','la red cumple los límites configurados.')+`<p><b>Cruces entre tubos</b>: ${frase()}.</p>`;o.a=[...(o.a||[]),Q.btn('⚠ Ver los choques',abrirLista)];}}catch(e){}return o;};}}}
+  const r=Q.reglas.find(x=>x.id==='revision');if(r){const f0=r.fn;r.fn=function(){const o=f0.apply(this,arguments);try{ver();fugas();if(o&&(CH.length||AB.length)&&S.nodes.length){o.h=o.h.replace('no encontré observaciones. La red cumple los límites configurados.','la red cumple los límites configurados.')+`<p><b>Avisos del dibujo</b>: ${todo()}.</p>`;o.a=[...(o.a||[]),Q.btn('⚠ Ver los avisos',abrirLista)];}}catch(e){}return o;};}}}
 const API=root.CHOQUES={error:null,alternar,lista:()=>ver(),piso,irA:i=>CH[i]&&irA(CH[i]),consejo,ms:()=>ms_};
-try{const v=(root.ISO_VER||[]).find(x=>x.v==='44');if(v)v.c.push('Psinapsis (🧠) avisa qué tubos se atraviesan, están uno encima del otro o quedan muy cerca, y dice cuánto separarlos; también informa el nivel del piso y los tramos enterrados. Vista › «Choques de tubos» los marca todos en el dibujo.');}catch(e){}
+try{const v=(root.ISO_VER||[]).find(x=>x.v==='44');if(v)v.c.push('Psinapsis (🧠) avisa qué tubos se atraviesan, están uno encima del otro o quedan muy cerca, y dice cuánto separarlos; también informa los extremos abiertos sin taponar, el nivel del piso y los tramos enterrados. Vista › «Choques de tubos» los marca todos en el dibujo.');}catch(e){}
 try{draw();}catch(e){API.error=e.message;}
 })(window);
