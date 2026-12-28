@@ -504,8 +504,8 @@ const matTubo=p=>{const on=isS('p',p.id),col=window.DIB82&&DIB82.col(p);if(on)re
 const ABRAZA=/^(reduccion|union|coupling|transicion|term_m|term_h|tapon_m|tapon_h|con_ciego|ptopres|consumo)$/;
 function medida(n,M){const ax=M.f?1:((window.AXF&&AXF[n.id])||1),k=nodeK(n),s=n.sp||{};if(!(ABRAZA.test(n.type)||M.chico)||s.tl||s.td||s.tesc)return[k,ax];let w=0;for(const p of ADJ(n.id))w=Math.max(w,pw(p));if(!w)return[k,ax];const q=w/2/3.1;if(n.type=='consumo')return[q*(PARED.test((n.eq||{}).nombre||'')?1.6:1.15),1];return[q,Math.max(.6,Math.min(3,k*ax/q))];}
 /* unión en un punto de la red (codo, te, cruz o cambio de material): brazos en metros reales, iguales desde cualquier ángulo */
-function ajuste(n,ps0,q,h,emp){let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<4)return null;const red=n.type=='tee_red',cr=red?dato((n.sp||{}).conx):'',sF=conSisT(cr),s0=sF||sisDe(p0),fm=red?cuerpoDe(n.sp,'',famDe(p0.mat,s0)):famDe(p0.mat,s0),k=wm/2,cut={};
- const E=ps0.map(p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),L=Math.hypot(...v)*V.s,d=V3.norm(v),si=sF||sisDe(p),l0=emp?1.5:Math.min(6,Math.min(h,L*.5)/k),l=l0>1.5?Math.floor(l0*4)/4:+l0.toFixed(1);cut[p.id]=[Math.max(0,l-.3)*k];return{p,d:d.map(x=>+x.toFixed(2)),l,r:+(pw(p)/wm).toFixed(2),s:si,m:p.mat,tr:adaptador(p0.mat,s0,p.mat,si)||undefined};});
+function ajuste(n,ps0,q,h,emp){let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<.3)return null;const red=n.type=='tee_red',cr=red?dato((n.sp||{}).conx):'',sF=conSisT(cr),s0=sF||sisDe(p0),fm=red?cuerpoDe(n.sp,'',famDe(p0.mat,s0)):famDe(p0.mat,s0),k=wm/2,cut={};
+ const E=ps0.map(p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),L=Math.hypot(...v)*V.s,d=V3.norm(v),si=sF||sisDe(p),l0=emp?1.5:Math.min(6,Math.min(h,L*.5)/k),l=l0>1.5?Math.floor(l0*4+1e-6)/4:+(l0+1e-6).toFixed(1);cut[p.id]=[Math.max(0,l-.3)*k];return{p,d:d.map(x=>+x.toFixed(2)),l,r:+(pw(p)/wm+1e-6).toFixed(2),s:si,m:p.mat,tr:adaptador(p0.mat,s0,p.mat,si)||undefined};});
  const col=window.DIB82&&DIB82.col(p0),mt=col&&/^#/.test(col)?[lin(col),0,.32,.05]:fm;
  return{emp,cut,k:'F'+s0+(col||fm)+JSON.stringify(E.map(e=>[e.d,e.l,e.r,e.s,e.m,e.tr])),f:b=>accesorio(b,E,mt,s0),u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:k,ax:1,p:q};}
 /* largo del brazo de un codo en píxeles (misma regla de tamaño que usa Isoflux) */
@@ -521,15 +521,15 @@ const recto=(n,ps)=>{try{return colineal(n,ps);}catch(e){return true;}};
 /* cada pieza lleva: p = posición real, cut = lo que ocupa sobre cada tubería (px desde el nodo), mas = piezas de apoyo, gira = orientación que depende del ángulo de vista */
 function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=[n.x,n.y,n.z],ps0=ADJ(n.id);
  if(n.type=='te'||(n.type=='tee_red'&&ps0.length>2)){let h=n.type=='te'&&!(PORTS&&PORTS.F[n.id])?0:(PORTS&&PORTS.H[n.id])||0,emp=false;
-  if(!h){if(n.type!='te'||ps0.length!=2)return null;const[a,c]=ps0;if(a.mat==c.mat&&a.dia==c.dia&&sisDe(a)==sisDe(c))return null;emp=true;}else if(h<4)return null;
+  if(!h){if(n.type!='te'||ps0.length!=2)return null;const[a,c]=ps0;if(a.mat==c.mat&&a.dia==c.dia&&sisDe(a)==sisDe(c))return null;emp=true;}else if(h<.3)return null;
   return ajuste(n,ps0,q,h,emp);}
- if(n.type=='tanque'){const r=(n.sp&&n.sp.rec)||{},v=(n.sp&&n.sp.vapor)||{};const tt=(n.sp&&n.sp.tipo)||'',g0=gasK();if(/cilindros|criog/i.test(tt)){const cr=/criog/i.test(tt),o2=g0=='O2'||g0=='GLP'||g0=='GN',nn=Math.max(2,Math.min(8,Math.round((+(n.sp.ncil||0)||8)/2)));let u=[1,0,0];const pp=ps0[0];if(pp){const v=vec(n,N(pp.a==n.id?pp.b:pp.a)),h=Math.hypot(v[0],v[2]);if(h>1e-3)u=[v[0]/h,0,v[2]/h];}const w=V3.cross(u,[0,1,0]),g=()=>V3.dot(w,C.v)<0?{u:V3.mul(u,-1),up:[0,1,0],w:V3.mul(w,-1)}:{u,up:[0,1,0],w};return{k:'TX'+cr+o2+nn,f:b=>cr?criogenico(b,o2):manifold(b,o2,nn),...g(),gira:g,kk:Math.max(3,V.s),ax:1,p:q,fijo:1};}const[D,L]=medTanque(r,v);let fx=0,fz=0;ADJ(n.id).forEach(p=>{const o=N(p.a==n.id?p.b:p.a);if(o){const h=Math.hypot(o.x-n.x,o.z-n.z);if(h>1e-3){fx+=(o.x-n.x)/h;fz+=(o.z-n.z)/h;}}});const az=(Math.hypot(fx,fz)>1e-3?Math.atan2(fx,-fz):0)+(+r.az||0)*Math.PI/180;let u=[Math.cos(az),0,Math.sin(az)],w=V3.cross(u,[0,1,0]);const l=+(L/(D/2)).toFixed(1),s=+(+r.hbase>0?Math.min(2,r.hbase/(D/2)):.55).toFixed(2);if(/Vertical/i.test(r.ori||''))return{k:'TV'+l,f:b=>tanqueV(b,l),u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:Math.max(3,D/2*V.s),ax:1,p:q};return{k:'T'+l+'|'+s+g0,f:b=>tanque(b,l,s,g0),u,up:[0,1,0],w,kk:Math.max(3,D/2*V.s),ax:1,p:q};}
+ if(n.type=='tanque'){const r=(n.sp&&n.sp.rec)||{},v=(n.sp&&n.sp.vapor)||{};const tt=(n.sp&&n.sp.tipo)||'',g0=gasK();if(/cilindros|criog/i.test(tt)){const cr=/criog/i.test(tt),o2=g0=='O2'||g0=='GLP'||g0=='GN',nn=Math.max(2,Math.min(8,Math.round((+(n.sp.ncil||0)||8)/2)));let u=[1,0,0];const pp=ps0[0];if(pp){const v=vec(n,N(pp.a==n.id?pp.b:pp.a)),h=Math.hypot(v[0],v[2]);if(h>1e-3)u=[v[0]/h,0,v[2]/h];}const w=V3.cross(u,[0,1,0]),g=()=>V3.dot(w,C.v)<0?{u:V3.mul(u,-1),up:[0,1,0],w:V3.mul(w,-1)}:{u,up:[0,1,0],w};return{k:'TX'+cr+o2+nn,f:b=>cr?criogenico(b,o2):manifold(b,o2,nn),...g(),gira:g,kk:Math.max(.05,V.s),ax:1,p:q,fijo:1};}const[D,L]=medTanque(r,v);let fx=0,fz=0;ADJ(n.id).forEach(p=>{const o=N(p.a==n.id?p.b:p.a);if(o){const h=Math.hypot(o.x-n.x,o.z-n.z);if(h>1e-3){fx+=(o.x-n.x)/h;fz+=(o.z-n.z)/h;}}});const az=(Math.hypot(fx,fz)>1e-3?Math.atan2(fx,-fz):0)+(+r.az||0)*Math.PI/180;let u=[Math.cos(az),0,Math.sin(az)],w=V3.cross(u,[0,1,0]);const l=+(L/(D/2)).toFixed(1),s=+(+r.hbase>0?Math.min(2,r.hbase/(D/2)):.55).toFixed(2);if(/Vertical/i.test(r.ori||''))return{k:'TV'+l,f:b=>tanqueV(b,l),u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:Math.max(.05,D/2*V.s),ax:1,p:q};return{k:'T'+l+'|'+s+g0,f:b=>tanque(b,l,s,g0),u,up:[0,1,0],w,kk:Math.max(.05,D/2*V.s),ax:1,p:q};}
  if(n.type=='consumo'){const e=equipo(n.eq);if(e){const p=ps0[0],o=p&&N(p.a==n.id?p.b:p.a);let u=[1,0,0];if(o){const v=vec(o,n),h=Math.hypot(v[0],v[2]);if(h>1e-3)u=[v[0]/h,0,v[2]/h];}const g=(+(n.eq.rot)||0)*Math.PI/180;if(g){const c=Math.cos(g),s=Math.sin(g);u=[u[0]*c-u[2]*s,0,u[0]*s+u[2]*c];}
    /* el grueso dibujado del tubo cambia con el zoom: el racor lo sigue por escalones para no rehacer la malla */
    const r=p?Math.pow(1.3,Math.round(Math.log(Math.max(.008,Math.min(.06,pw(p)/2/V.s)))/Math.log(1.3))):.012;
    return{k:e.k+'|'+r.toFixed(4),f:b=>{e.f(b);racor(b,r);},u,up:[0,1,0],w:V3.cross(u,[0,1,0]),kk:V.s,ax:1,p:q,eq:e};}}
  let clave,cons,op={},kk,ax=1,medio;
- if(n.type=='flexible'){if(!ps0.length)return null;kk=Math.max(...ps0.map(pw))/2;const hl=+(flexL(n)*V.s/2/kk).toFixed(1);if(!(hl>1.2)||kk<1.2)return null;const s=n.sp||{},t=s.tipo||'Acero inoxidable corrugado',e=s.ext||'Macho – Hembra',d=eje(n),sg=/Tubing/.test(t)||Math.abs(d[1])>.5?0:+Math.min(1.5,hl*.13).toFixed(1);clave='flex|'+t+hl+e+sg;cons=b=>flexible(b,t,hl,e,sg);medio=hl;}
+ if(n.type=='flexible'){if(!ps0.length)return null;kk=Math.max(...ps0.map(pw))/2;const hl=+(flexL(n)*V.s/2/kk+1e-6).toFixed(1);if(!(hl>1.2)||kk<.05)return null;const s=n.sp||{},t=s.tipo||'Acero inoxidable corrugado',e=s.ext||'Macho – Hembra',d=eje(n),sg=/Tubing/.test(t)||Math.abs(d[1])>.5?0:+Math.min(1.5,hl*.13).toFixed(1);clave='flex|'+t+hl+e+sg;cons=b=>flexible(b,t,hl,e,sg);medio=hl;}
  else{const m=modelo(n);if(!m)return null;clave=m[0];cons=m[1];op=m[2]||{};}
  const E0=eje(n),flex=n.type=='flexible',L3=p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),l=Math.hypot(...v);return[V3.norm(v),l*V.s];};let ue=E0,pA=null,des=0,q1=q,mas=[],cut={};
  const esq=ps0.length==2&&!op.libre&&!recto(n,ps0);
@@ -537,23 +537,25 @@ function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=[n.x,n.y,n.z],
  let M=marco(n,op,ue);if(!flex)[kk,ax]=medida(n,M);let hp=(flex?medio:9*ax)*kk;
  /* pieza en una esquina: en obra va sobre uno de los tramos, junto al codo; se corre sobre su eje y en el nodo queda el codo que une los dos tubos */
  if(esq&&!M.f){const c=ps0.map(p=>[p,...L3(p)]).find(o=>Math.abs(V3.dot(o[1],M.u))>.97);if(c){const[p,d,l]=c,o=N(p.a==n.id?p.b:p.a),hb=brazo(ps0),wm=Math.max(...ps0.map(pw)),lo=ps0.map(p=>L3(p)[1]),re=Math.min(hb,Math.min(...lo)*.4)+wm*.15,otro=o.type=='te'||o.type=='consumo'?((PORTS&&PORTS.H[o.id])||0):o.type=='tanque'?0:Math.min(l*.4,nodeK(o)*9),lib=l*.96-otro-re,f=Math.min(1,lib/(2*hp));
-   if(f>.3&&lib>4){kk*=f;hp*=f;des=re+hp;pA=p;q1=q.map((x,i)=>x+d[i]*des/V.s);const co=hb>=4?ajuste({id:n.id,type:'te',x:n.x,y:n.y,z:n.z},ps0,q,hb,false):null;if(co)mas.push(co);ps0.forEach(z=>{cut[z.id]=co?[...co.cut[z.id]]:[0];});}}}
+   if(f>.3&&lib>.1*wm){kk*=f;hp*=f;des=re+hp;pA=p;q1=q.map((x,i)=>x+d[i]*des/V.s);const co=hb>0?ajuste({id:n.id,type:'te',x:n.x,y:n.y,z:n.z},ps0,q,hb,false):null;if(co)mas.push(co);ps0.forEach(z=>{cut[z.id]=co?[...co.cut[z.id]]:[0];});}}}
  /* las uniones con cada tubo son piezas aparte: así todas las válvulas iguales comparten un solo modelo, sin importar largo ni diámetro */
- for(const p of ps0){const o=N(p.a==n.id?p.b:p.a);if(!o)continue;const[d,l]=L3(p),e=V3.dot(d,M.u);if(Math.abs(e)<=.97){if(!pA)cut[p.id]=[0];continue;}const r=+(pw(p)/2/kk).toFixed(2);
+ for(const p of ps0){const o=N(p.a==n.id?p.b:p.a);if(!o)continue;const[d,l]=L3(p),e=V3.dot(d,M.u);if(Math.abs(e)<=.97){if(!pA)cut[p.id]=[0];continue;}const r=+(pw(p)/2/kk+1e-6).toFixed(2);
   if(flex){if(!pA)cut[p.id]=[Math.min(hp,l*.5)];else cut[p.id]=[cut[p.id][0],des-hp,des+hp];continue;}
   const bo=op.boca||0,cn=conDe(n),b2=/Bridada/.test(cn)?'b':/Roscada/.test(cn)?'r':cn?'s':bo,une=(x1,sg)=>{const si=(bo||cn)&&x1>=9*ax+8.5?(conSis(cn,p)||sisDe(p)):0;if(!si)return 7.6*ax*kk;const u=V3.mul(M.u,sg),D=9*ax*kk/V.s;mas.push({k:'U'+si+p.mat+b2,f:b=>unir(b,si,p.mat,{hex:b2=='r',brida:b2=='b'}),u,up:M.up,w:V3.cross(u,M.up),kk:kk*r,ax:1,p:q1.map((x,i)=>x+u[i]*D)});return(9*ax-1)*kk;};
   if(pA){const x1=Math.min(9*ax+10,(l-des)/kk*.5+4.5*ax);cut[p.id]=[cut[p.id][0],des-(9*ax-1)*kk,des+(9*ax-1)*kk];if(x1>9*ax)une(x1,Math.sign(e));}
   else{const x1=Math.min(9*ax+10,l/kk*.5);cut[p.id]=[op.libre?0:Math.min(x1,7.6*ax)*kk];if(x1>9*ax)cut[p.id]=[une(x1,Math.sign(e))];}}
  return{k:clave,f:cons,u:M.u,up:M.up,w:M.w,gira:(op.frente||op.libre||M.f)?()=>marco(n,op,ue):null,kk,ax,p:q1,des,cut,mas};}
-{const pc=portsCalc;portsCalc=function(){const r=pc.apply(this,arguments);try{C=camara(PM());if(activo())S.nodes.forEach(n=>{if(r.H[n.id]&&(r.F[n.id]||n.type=='tee_red')){const a=ADJ(n.id);if(n.type=='te'||a.length>2)r.H[n.id]=brazo(a);}if(r.H[n.id]&&n.type!='te'&&n.type!='tee_red'&&n.type!='flexible'&&n.type!='tanque'){const m=modelo(n);if(m&&!(m[2]&&m[2].libre)){const ps=ADJ(n.id)[0],o=ps&&N(ps.a==n.id?ps.b:ps.a);if(o&&!(m[2]&&m[2].pie&&Math.abs(V3.norm(vec(n,o))[1])>.9))r.H[n.id]*=proy(V3.norm(vec(n,o)));}}});}catch(e){}return r;};}
+{const pc=portsCalc;portsCalc=function(){const r=pc.apply(this,arguments);try{C=camara(PM());if(activo())S.nodes.forEach(n=>{{const a=ADJ(n.id);if(r.H[n.id]&&n.type=='tee_red'&&a.length>2)r.H[n.id]=brazo(a);else if(n.type=='te'&&(a.length>2||a.length==2&&!colineal(n,a))){r.H[n.id]=brazo(a);r.F[n.id]=a.length>2?'tee':'codo';}}if(r.H[n.id]&&n.type!='te'&&n.type!='tee_red'&&n.type!='flexible'&&n.type!='tanque'){const m=modelo(n);if(m&&!(m[2]&&m[2].libre)){const ps=ADJ(n.id)[0],o=ps&&N(ps.a==n.id?ps.b:ps.a);if(o&&!(m[2]&&m[2].pie&&Math.abs(V3.norm(vec(n,o))[1])>.9))r.H[n.id]*=proy(V3.norm(vec(n,o)));}}});}catch(e){}return r;};}
 const ORD=ORDEN,TUB0=window.tubo,ACO=acople,DF1=drawFit1;
 /* tramos de tubería como cilindros reales, de boca a boca de las piezas; donde no hay accesorio, una esfera cierra la junta */
 let TBS=new Set(),HOJA=null;const claveT=mt=>'TUBO'+mt.flat().map(x=>(+x).toFixed(3));
-function tramos(){const T=[],J=new Map();TBS.clear();for(const p of S.pipes)try{if(window.CAPOFF&&CAPOFF(p))continue;const a=N(p.a),b=N(p.b);if(!a||!b)continue;const v=vec(a,b),l=Math.hypot(...v);if(!(l>1e-6))continue;const d=V3.norm(v),L=l*V.s,on=isS('p',p.id),w=pw(p)+(on?2:0),k=w/2,mt=matTubo(p),ca=corte(a,p),cb=corte(b,p);
+/* la línea de un tubo nunca baja de este grueso en pantalla, para poder seguir el trazado de lejos */
+const TMIN=()=>1.2*Math.max(1,cv.width/1920);
+function tramos(){const T=[],J=new Map();TBS.clear();for(const p of S.pipes)try{if(window.CAPOFF&&CAPOFF(p))continue;const a=N(p.a),b=N(p.b);if(!a||!b)continue;const v=vec(a,b),l=Math.hypot(...v);if(!(l>1e-6))continue;const d=V3.norm(v),L=l*V.s,on=isS('p',p.id),w=Math.max(TMIN(),pw(p))+(on?2:0),k=w/2,mt=matTubo(p),ca=corte(a,p),cb=corte(b,p);
   let s=[[ca[0],L-cb[0]]];const quita=(x,y)=>{s=s.flatMap(([i,j])=>y<=i||x>=j?[[i,j]]:[[i,Math.max(i,x)],[Math.min(j,y),j]]);};if(ca.length>1)quita(ca[1],ca[2]);if(cb.length>1)quita(L-cb[2],L-cb[1]);
   let up=Math.abs(d[1])>.9?[0,0,1]:[0,1,0];const ww=V3.norm(V3.cross(d,up));up=V3.cross(ww,d);const ky=claveT(mt),f=c=>c.torno([[0,0],[0,1],[1,1],[1,0]],mt),ds=p.obra=='Existente'?Math.max(5,16/k):0;
   TBS.add(p.id);s.forEach(([i,j])=>{if(j-i<.4)return;T.push({k:ky,f,tb:1,p:[a.x+d[0]*i/V.s,a.y+d[1]*i/V.s,a.z+d[2]*i/V.s],u:d,up,w:ww,kk:k,ax:(j-i)/k,ds,id:p.id});});
-  if(k>.8)[[a,ca],[b,cb]].forEach(([n,c])=>{if(c[0]>0||SPR.has(n.id)&&!SPR.get(n.id).des)return;const e=J.get(n.id);if(!e)J.set(n.id,{c:1,k,mt,n});else{e.c++;if(k>e.k){e.k=k;e.mt=mt;}}});}catch(e){API.error=e.message;}
+  if(k>.1)[[a,ca],[b,cb]].forEach(([n,c])=>{if(c[0]>0||SPR.has(n.id)&&!SPR.get(n.id).des)return;const e=J.get(n.id);if(!e)J.set(n.id,{c:1,k,mt,n});else{e.c++;if(k>e.k){e.k=k;e.mt=mt;}}});}catch(e){API.error=e.message;}
  J.forEach(e=>{if(e.c>1)T.push({k:'JUNTA'+claveT(e.mt),f:c=>c.esfera([0,0,0],1,e.mt),esf:1,p:[e.n.x,e.n.y,e.n.z],u:[1,0,0],up:[0,1,0],w:[0,0,1],kk:e.k,ax:1});});return T;}
 /* soportería declarada en cada tubería (panel ▸ Condiciones de instalación ▸ Soportería) como piezas reales de la escena.
    Posiciones, separación y alturas son las de SOP67; el muro queda detrás del equipo que alimenta el tramo o en el muro dibujado más cercano */
@@ -650,22 +652,48 @@ document.addEventListener('click',()=>setTimeout(()=>{const d=document.getElemen
 /* con el dibujo realista, bridas, roscas y soldaduras de «Conexión a la tubería» ya van en la pieza 3D: se omite el trazo plano que las superponía */
 {const d0=draw;let niv=0;draw=function(){if(niv||!activo())return d0.apply(this,arguments);niv=1;const L=S.nodes.filter(n=>n.sp&&dato(n.sp.con)&&modelo(n));L.forEach(n=>{CNX.set(n.id,n.sp.con);n.sp.con='';});try{return d0.apply(this,arguments);}finally{L.forEach(n=>{n.sp.con=CNX.get(n.id);});CNX.clear();niv=0;}};}
 /* ───── proporción real ───── El diámetro y las piezas se dibujan a la misma escala que la longitud (un tubo de 6" mide 6").
-   De lejos solo se engruesan los tubos que serían un hilo. */
+   La escala es la misma a cualquier acercamiento; lo que de lejos no se alcanza a ver se señala con su etiqueta. */
 /* En una vista isométrica las longitudes sobre los tres ejes se acortan a raíz(2/3) = 81,6 % y los grosores no, así que un tubo a escala
    se ve 22 % más grueso de lo que dicen sus cotas. ISO aplica ese mismo acortamiento a los grosores: en pantalla, diámetro y longitud guardan la relación real. */
 const ISO=Math.sqrt(2/3);
 let REAL=true;try{REAL=localStorage.getItem('isoflux_escala_real')!=='0';}catch(e){}
-if(typeof root.SCALE_E==='function'){const SE0=root.SCALE_E;let NE=0;
- const real=()=>REAL&&API.on&&gl!==false&&!(root.CADM&&CADM.on),mu=()=>(root.V39rep&&V39rep.R.mult)||1;
- /* de lejos, solo el tubo que quedaría más fino que un hilo se engruesa hasta verse; los tubos grandes conservan siempre su medida */
- const esc=D=>{const m=mu();return Math.max(ISO,Math.min(SE0()/m,2*Math.max(1,cv.width/1920)/(D*V.s)))*m;};
- root.SCALE_E=function(){return real()?NE||ISO*mu():SE0();};
- root.PWE=p=>real()&&GKM()=='auto'?esc((dmm(p.dia)||25.4)/1000):gk();
- /* cada pieza usa la escala de su tubo mayor, para que ambos guarden proporción */
- const nk=nodeK;nodeK=function(n){if(!real())return nk.apply(this,arguments);const a=NE;let D=0;for(const p of ADJ(n.id))D=Math.max(D,dmm(p.dia)||0);NE=D?esc(D/1000):0;try{return nk.apply(this,arguments);}finally{NE=a;}};root.nodeK=nodeK;}
+if(typeof root.SCALE_E==='function'){const SE0=root.SCALE_E,
+ real=()=>REAL&&API.on&&gl!==false&&!(root.CADM&&CADM.on)&&GKM()=='auto',mu=()=>(root.V39rep&&V39rep.R.mult)||1;API.fija=real;
+ /* una sola escala a cualquier acercamiento: nada se engruesa de lejos ni se adelgaza de cerca */
+ root.SCALE_E=function(){return real()?ISO*mu():SE0();};
+ root.PWE=p=>real()?(dmm(p.dia)||25.4)/1000*V.s*ISO*mu():0;
+ /* la cadena de reglas de nodeK trae mínimos en píxeles que hacían crecer las piezas al alejar: se mide siempre a una escala de referencia */
+ const REF=4000,nk=nodeK;nodeK=function(n){if(!real())return nk.apply(this,arguments);const z=V.s;V.s=REF;try{return nk.apply(this,arguments)*z/REF;}finally{V.s=z;}};root.nodeK=nodeK;}
+/* ───── etiquetas de lejos ───── Cuando una pieza queda más chica de lo que se alcanza a reconocer, su etiqueta avisa que está ahí.
+   Se reparten sin montarse: si no caben todas, manda la pieza más importante y «+n» cuenta las vecinas que representa. */
+let ETQ=true,ET=[];try{ETQ=localStorage.getItem('isoflux_etq_lejos')!=='0';}catch(e){}
+const EPRI=['tanque','consumo','regulador','medidor','vaporizador','val_sismica','valvula','alivio','filtro_sep','filtro_cart','filtro_y','electrocorrector','multivalvula','manometro'],
+ EPR=t=>{const i=EPRI.indexOf(t);return i>=0?i:SENS.test(t)?14:t=='ptopres'?15:16;},
+ ECOL={tanque:'#ff8a65',consumo:'#c58bff',regulador:'#3d9bff',medidor:'#8f82ff',valvula:'#ffc93c',val_sismica:'#ff5a4d',alivio:'#ff5a4d',manometro:'#4fd06a',ptopres:'#4fd06a'};
+/* si la pieza no tiene etiqueta propia (N12…), se muestra qué es */
+const ENOM={tanque:'Tanque',consumo:'Equipo',regulador:'Regulador',medidor:'Medidor',vaporizador:'Vaporizador',val_sismica:'V. sísmica',valvula:'Válvula',alivio:'Alivio',filtro_sep:'Filtro sep.',filtro_cart:'Filtro',filtro_y:'Filtro Y',electrocorrector:'Corrector',multivalvula:'Multiválvula',manometro:'Manómetro',ptopres:'Toma'},
+ rot=n=>{const t=String(n.tag||'').trim();if(t&&!/^N\d+$/.test(t))return t.slice(0,18);const q=n.type=='consumo'&&n.eq&&n.eq.nombre;return q&&q!='Ninguno'?String(q).slice(0,18):ENOM[n.type]||(SENS.test(n.type)?'Sensor':t);};
+function etiquetas(){ET=[];if(!ETQ||!activo()||!API.fija||!API.fija()||!GU||(root.CADM&&CADM.on))return;const u=Math.max(1,snapF?cv.width/1920:1),L=[];
+ for(const n of S.nodes){if(n.type=='te'||n.type=='tee_red')continue;const pr=EPR(n.type);if(pr>15)continue;/* uniones, reducciones, tapones: son parte del tubo */const o=SPR.get(n.id);if(!o||(root.CAPOFF&&CAPOFF(n)))continue;const x=o.x,y=o.y;if(x<0||y<0||x>cv.width||y>cv.height||Math.max(o.w0,o.h0)>=14*u)continue;
+  if(labs&&(n.lab!==false||snapF)&&inFoc('n',n.id)||isH('n',n.id))continue;L.push({n,x,y,p:pr});}
+ if(!L.length)return;L.sort((a,b)=>a.p-b.p||a.y-b.y||a.x-b.x);ctx.save();ctx.font='600 '+10.5*u+'px Inter,Arial,sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
+ const h=16*u,C2=new Map(),cel=90*u,cerca=(x,y)=>{const R=[],i=Math.floor(x/cel),j=Math.floor(y/cel);for(let a=-2;a<3;a++)for(let b=-1;b<2;b++){const q=C2.get((i+a)+','+(j+b));if(q)R.push(...q);}return R;};
+ for(const e of L){const t=rot(e.n),w=ctx.measureText(t).width+20*u,V=cerca(e.x,e.y);let ok=null;
+  for(const[dx,dy]of[[10,-24],[-10-w/u,-24],[10,9],[-10-w/u,9]]){const X=e.x+dx*u,Y=e.y+dy*u;if(!V.some(v=>X<v.X+v.w+26*u&&X+w+26*u>v.X&&Y<v.Y+h+8*u&&Y+h+8*u>v.Y)){ok=[X,Y];break;}}
+  if(ok){const c={n:e.n,x:e.x,y:e.y,X:ok[0],Y:ok[1],w,h,t,m:0},k=Math.floor(e.x/cel)+','+Math.floor(e.y/cel);C2.has(k)?C2.get(k).push(c):C2.set(k,[c]);ET.push(c);}
+  else{let v0=null,d0=1e9;for(const v of V){const d=Math.hypot(v.x-e.x,v.y-e.y);if(d<d0){d0=d;v0=v;}}if(v0)v0.m++;}}
+ for(const c of ET){const col=ECOL[c.n.type]||'#9fc3e6',on=isS('n',c.n.id);if(c.m){c.t+='  +'+c.m;c.w=ctx.measureText(c.t).width+20*u;}
+  const ax=Math.max(c.X,Math.min(c.X+c.w,c.x)),ay=c.Y>c.y?c.Y:c.Y+h;ctx.strokeStyle=col;ctx.lineWidth=u;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(ax,ay);ctx.stroke();
+  ctx.fillStyle=snapF?'#ffffff':'rgba(9,20,36,.9)';ctx.strokeStyle=on?'#8fe0ff':col;ctx.lineWidth=(on?2:1)*u;ctx.beginPath();ctx.roundRect(c.X,c.Y,c.w,h,4*u);ctx.fill();ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(c.X+8*u,c.Y+h/2,3*u,0,7);ctx.fill();ctx.fillStyle=snapF?'#10233a':'#e6f1ff';ctx.fillText(c.t,c.X+14*u,c.Y+h/2+.5*u);}
+ ctx.restore();}
+{const d1=draw;let dn=0;draw=function(){if(dn)return d1.apply(this,arguments);dn=1;try{return d1.apply(this,arguments);}finally{dn=0;try{etiquetas();}catch(e){API.error=e.message;}}};}
+/* clic en la etiqueta = clic en la pieza */
+if(typeof nodeAt==='function'){const na=nodeAt;nodeAt=function(mx,my){if(/^(sel|mov|rotb)$/.test(tool))for(const c of ET)if(mx>=c.X&&mx<=c.X+c.w&&my>=c.Y&&my<=c.Y+c.h){const n=N(c.n.id);if(n)return n;}return na.apply(this,arguments);};}
+API.etiquetas=function(v){ETQ=v==null?!ETQ:!!v;try{localStorage.setItem('isoflux_etq_lejos',ETQ?'1':'0');}catch(e){}const b=document.getElementById('b3et');if(b)b.classList.toggle('on',ETQ);draw();return ETQ;};API.verEtiquetas=()=>ET.map(c=>({id:c.n.id,t:c.t,X:c.X,Y:c.Y,w:c.w,h:c.h}));
 API.escalaReal=function(v){REAL=v==null?!REAL:!!v;try{localStorage.setItem('isoflux_escala_real',REAL?'1':'0');}catch(e){}const b=document.getElementById('b3er');if(b)b.classList.toggle('on',REAL);draw();return REAL;};
 API.alternar=function(v){API.on=v==null?!API.on:!!v;try{localStorage.setItem('isoflux_dibujo3d_v2',API.on?'1':'0');}catch(e){}const b=document.getElementById('b3dr');if(b)b.classList.toggle('on',API.on);draw();paleta();};
-{const a=document.getElementById('bk');if(a){const b=document.createElement('button');b.id='b3dr';b.textContent='Dibujo realista';b.title='Alternar entre el dibujo 3D realista y el dibujo clásico';b.classList.toggle('on',API.on);b.onclick=()=>API.alternar();a.after(b);const e=document.createElement('button');e.id='b3er';e.textContent='Proporción real';e.title='Dibuja el diámetro y las piezas a la misma escala que la longitud. Apagado: tuberías y piezas ampliadas para verlas mejor de lejos';e.classList.toggle('on',REAL);e.onclick=()=>API.escalaReal();b.after(e);}}
+{const a=document.getElementById('bk');if(a){const b=document.createElement('button');b.id='b3dr';b.textContent='Dibujo realista';b.title='Alternar entre el dibujo 3D realista y el dibujo clásico';b.classList.toggle('on',API.on);b.onclick=()=>API.alternar();a.after(b);const e=document.createElement('button');e.id='b3er';e.textContent='Proporción real';e.title='Dibuja el diámetro y las piezas a la misma escala que la longitud. Apagado: tuberías y piezas ampliadas para verlas mejor de lejos';e.classList.toggle('on',REAL);e.onclick=()=>API.escalaReal();b.after(e);const t=document.createElement('button');t.id='b3et';t.textContent='Etiquetas al alejar';t.title='Señala con una etiqueta las piezas que de lejos quedan muy pequeñas para verse';t.classList.toggle('on',ETQ);t.onclick=()=>API.etiquetas();e.after(t);}}
 /* aviso visible: si el dibujo realista no se está usando, dice por qué y deja reactivarlo */
 let AV=null;function aviso(){const cad=window.CADM&&CADM.on,m=cad||snapF?'':!API.on?'Dibujo clásico: el realista está apagado.':gl===false?'Dibujo clásico por ahora: '+MOTIVO+'.':'';if(!m){if(AV)AV.style.display='none';return;}
  if(!AV){AV=document.createElement('div');AV.id='av168';AV.style.cssText='position:absolute;left:12px;top:12px;z-index:30;max-width:430px;background:#1a2433;color:#ffe2b0;border:1px solid #b9791f;border-radius:9px;padding:7px 10px;font:12px/1.4 system-ui,Arial;display:flex;gap:9px;align-items:center';AV.innerHTML='<span></span><button type="button" style="white-space:nowrap"></button>';AV.lastChild.onclick=()=>API.reintentar();AV.addEventListener('pointerdown',e=>e.stopPropagation());(document.getElementById('cw')||document.body).appendChild(AV);}
