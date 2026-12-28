@@ -18518,8 +18518,9 @@ vec3 env(vec3 d,float r){float s=.05+r*.95;float y=d.y;vec3 e=mix(vec3(.15,.16,.
  float w=1./(1.+r*1.8);e+=vec3(2.9,2.8,2.6)*w*caja(d,K,.42,s*.55);e+=vec3(1.15,1.28,1.5)*w*caja(d,normalize(vec3(.86,.22,.46)),.30,s*.5);e+=vec3(.9,.95,1.)*w*caja(d,normalize(vec3(.15,.55,-.82)),.4,s*.5);e+=vec3(1.5,1.55,1.6)*w*caja(d,normalize(vec3(-.42,-.58,.70)),.2,s*.5);e+=vec3(.16,.13,.10)*caja(d,normalize(vec3(-.2,-.9,.3)),.5,s*.6);return e;}
 float sombra(){vec2 px=vec2(1./4096.);float a=0.;vec2 lo=SA.xy+px*2.,hi=SA.xy+SA.z-px*2.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 q=clamp(vS.xy+vec2(i,j)*px*1.15,lo,hi);a+=step(vS.z-.0035,texture(sm,q).r);}return a/25.;}
 void main(){if(sh){o=vec4(1);return;}
- if(ds.x>0.&&mod(vP.x,ds.x)>ds.y)discard;
  vec3 N=normalize(vN),al=vC;float me=vM.x,ro=vM.y,ao=vM.w;
+ /* tubería existente: continua, con franjas de otro tono (antes se cortaba a trozos y parecía desempalmada) */
+ if(ds.x>0.&&mod(vP.x,ds.x)>ds.y){al=mix(al,vec3(.62,.66,.70),.38);ro=min(1.,ro+.12);}
  if(grano>0.&&vM.z>0.&&vT.x<0.){float g=grano*vM.z,f=2.6;vec3 q=vP*f;float a=ns(q),e=.09;N=normalize(N+g*.55*vec3(a-ns(q+vec3(e,0,0)),a-ns(q+vec3(0,e,0)),a-ns(q+vec3(0,0,e)))/e*.22);ro=clamp(ro+(ns(vP*1.1)-.5)*.16*step(.04,vM.z),.05,1.);}
  if(grano>0.&&vM.z<0.){float k=cel(vP*1.05);al*=1.+(k-.5)*.34*grano;ro+=(k-.5)*.16*grano;}
  if(vT.x>=0.){vec4 t=texture(tex,vT);al=pow(t.rgb,vec3(2.2));}
@@ -18648,7 +18649,7 @@ const ABRAZA=/^(reduccion|union|coupling|transicion|term_m|term_h|tapon_m|tapon_
 function medida(n,M){const ax=M.f?1:((window.AXF&&AXF[n.id])||1),k=nodeK(n),s=n.sp||{};if(!(ABRAZA.test(n.type)||M.chico)||s.tl||s.td||s.tesc)return[k,ax];let w=0;for(const p of ADJ(n.id))w=Math.max(w,pw(p));if(!w)return[k,ax];const q=w/2/3.1;if(n.type=='consumo')return[q*(PARED.test((n.eq||{}).nombre||'')?1.6:1.15),1];return[q,Math.max(.6,Math.min(3,k*ax/q))];}
 /* unión en un punto de la red (codo, te, cruz o cambio de material): brazos en metros reales, iguales desde cualquier ángulo */
 function ajuste(n,ps0,q,h,emp){let wm=0,p0=null;for(const p of ps0){if(!N(p.a==n.id?p.b:p.a))return null;const w=pw(p);if(w>wm){wm=w;p0=p;}}if(emp&&wm<.3)return null;const red=n.type=='tee_red',cr=red?dato((n.sp||{}).conx):'',sF=conSisT(cr),s0=sF||sisDe(p0),fm=red?cuerpoDe(n.sp,'',famDe(p0.mat,s0)):famDe(p0.mat,s0),k=wm/2,cut={};
- const E=ps0.map(p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),L=Math.hypot(...v)*V.s,d=V3.norm(v),si=sF||sisDe(p),l0=emp?1.5:Math.min(6,Math.min(h,L*.5)/k),l=l0>1.5?Math.floor(l0*4+1e-6)/4:+(l0+1e-6).toFixed(1);cut[p.id]=[Math.max(0,l-.3)*k];return{p,d:d.map(x=>+x.toFixed(2)),l,r:+(pw(p)/wm+1e-6).toFixed(2),s:si,m:p.mat,tr:adaptador(p0.mat,s0,p.mat,si)||undefined};});
+ const E=ps0.map(p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),L=Math.hypot(...v)*V.s,d=V3.norm(v),si=sF||sisDe(p),l0=emp?1.5:Math.min(6,Math.min(h,L*.5)/k),l=l0>1.5?Math.floor(l0*4+1e-6)/4:+(l0+1e-6).toFixed(1);cut[p.id]=[Math.max(0,l-(pw(p)<wm*.9?.6:.3))*k];return{p,d:d.map(x=>+x.toFixed(2)),l,r:+(pw(p)/wm+1e-6).toFixed(2),s:si,m:p.mat,tr:adaptador(p0.mat,s0,p.mat,si)||undefined};});
  /* tee de reducción sin ramal todavía: se dibuja la tee completa, con la salida tapada */
  if(red&&E.length==1)E.push({d:E[0].d.map(x=>-x),l:E[0].l,r:1,s:s0,m:p0.mat});
  if(red&&E.length==2){const d=E[0].d,u=Math.abs(d[1])>.9?[1,0,0]:V3.norm(V3.add([0,1,0],V3.mul(d,-d[1])));E.push({d:u.map(x=>+x.toFixed(2)),l:E[0].l,r:.6,s:s0,m:p0.mat});}
@@ -18678,7 +18679,8 @@ function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=[n.x,n.y,n.z],
  if(n.type=='flexible'){if(!ps0.length)return null;kk=Math.max(...ps0.map(pw))/2;const hl=+(flexL(n)*V.s/2/kk+1e-6).toFixed(1);if(!(hl>1.2)||kk<.05)return null;const s=n.sp||{},t=s.tipo||'Acero inoxidable corrugado',e=s.ext||'Macho – Hembra',d=eje(n),sg=/Tubing/.test(t)||Math.abs(d[1])>.5?0:+Math.min(1.5,hl*.13).toFixed(1);clave='flex|'+t+hl+e+sg;cons=b=>flexible(b,t,hl,e,sg);medio=hl;}
  else{const m=modelo(n);if(!m)return null;clave=m[0];cons=m[1];op=m[2]||{};}
  const E0=eje(n),flex=n.type=='flexible',L3=p=>{const v=vec(n,N(p.a==n.id?p.b:p.a)),l=Math.hypot(...v);return[V3.norm(v),l*V.s];};let ue=E0,pA=null,des=0,q1=q,mas=[],cut={};
- const esq=ps0.length==2&&!op.libre&&!recto(n,ps0);
+ /* tramos casi en línea (hasta unos 14°, por puntos corridos unos milímetros): no es una esquina, la pieza se queda en su punto */
+ const casi=ps0.length==2&&V3.dot(L3(ps0[0])[0],L3(ps0[1])[0])<(n.type=='reduccion'?-.985:-.97),esq=ps0.length==2&&!op.libre&&!casi&&!recto(n,ps0);
  if(esq&&op.pie&&Math.abs(ue[1])>.9){/* aparato que cuelga: se monta sobre el tramo horizontal */const h=ps0.find(p=>Math.abs(L3(p)[0][1])<.3);if(h)ue=L3(h)[0];}
  const cr=enCodo(n,ps0);
  let M=marco(n,op,ue);if(!flex)[kk,ax]=medida(n,M);let hp=(flex?medio:9*ax)*kk;
@@ -18686,10 +18688,10 @@ function pieza(n){if(window.CAPOFF&&CAPOFF(n))return null;const q=[n.x,n.y,n.z],
  if(esq&&!M.f){const c=ps0.map(p=>[p,...L3(p)]).find(o=>Math.abs(V3.dot(o[1],M.u))>.97);if(c){const[p,d,l]=c,o=N(p.a==n.id?p.b:p.a),hb=brazo(ps0),wm=Math.max(...ps0.map(pw)),lo=ps0.map(p=>L3(p)[1]),re=Math.min(hb,Math.min(...lo)*.4)+wm*.15,otro=o.type=='te'||o.type=='consumo'?((PORTS&&PORTS.H[o.id])||0):o.type=='tanque'?0:Math.min(l*.4,nodeK(o)*9),lib=l*.96-otro-re,f=Math.min(1,lib/(2*hp));
    if(f>.3&&lib>.1*wm){kk*=f;hp*=f;des=re+hp;pA=p;q1=q.map((x,i)=>x+d[i]*des/V.s);const co=hb>0?ajuste({id:n.id,type:'te',x:n.x,y:n.y,z:n.z},cr?ps0.map(p=>p===cr.ch?Object.assign({},p,{dia:cr.gr.dia,mat:cr.gr.mat}):p):ps0,q,hb,false):null;if(co)mas.push(co);ps0.forEach(z=>{cut[z.id]=co?[...co.cut[z.id]]:[0];});}}}
  /* las uniones con cada tubo son piezas aparte: así todas las válvulas iguales comparten un solo modelo, sin importar largo ni diámetro */
- for(const p of ps0){const o=N(p.a==n.id?p.b:p.a);if(!o)continue;const[d,l]=L3(p),e=V3.dot(d,M.u);if(Math.abs(e)<=.97){if(!pA)cut[p.id]=[0];continue;}const r=+(pw(p)/2/kk+1e-6).toFixed(2);
+ for(const p of ps0){const o=N(p.a==n.id?p.b:p.a);if(!o)continue;const[d,l]=L3(p),e=V3.dot(d,M.u);if(Math.abs(e)<=.97){if(!pA)cut[p.id]=[0];continue;}if(pA&&p!==pA)continue;/* el hueco se abre solo en el tramo donde quedó la pieza */const r=+(pw(p)/2/kk+1e-6).toFixed(2);
   if(flex){if(!pA)cut[p.id]=[Math.min(hp,l*.5)];else cut[p.id]=[cut[p.id][0],des-hp,des+hp];continue;}
   const bo=op.boca||0,cn=conDe(n),b2=/Bridada/.test(cn)?'b':/Roscada/.test(cn)?'r':cn?'s':bo,une=(x1,sg)=>{const si=(bo||cn)&&x1>=9*ax+8.5?(conSis(cn,p)||sisDe(p)):0;if(!si)return 7.6*ax*kk;const u=V3.mul(M.u,sg),D=9*ax*kk/V.s;mas.push({k:'U'+si+p.mat+b2,f:b=>unir(b,si,p.mat,{hex:b2=='r',brida:b2=='b'}),u,up:M.up,w:V3.cross(u,M.up),kk:kk*r,ax:1,p:q1.map((x,i)=>x+u[i]*D)});return(9*ax-1)*kk;};
-  if(pA){const x1=Math.min(9*ax+10,(l-des)/kk*.5+4.5*ax);cut[p.id]=[cut[p.id][0],des-(9*ax-1)*kk,des+(9*ax-1)*kk];if(x1>9*ax)une(x1,Math.sign(e));}
+  if(pA){const x1=Math.min(9*ax+10,(l-des)/kk*.5+4.5*ax);const m=(bo||cn?9*ax-1:7.6*ax)*kk;cut[p.id]=[cut[p.id][0],des-m,des+m];if(x1>9*ax)une(x1,Math.sign(e));}
   else{const x1=Math.min(9*ax+10,l/kk*.5);cut[p.id]=[op.libre?0:Math.min(x1,7.6*ax)*kk];if(x1>9*ax)cut[p.id]=[une(x1,Math.sign(e))];}}
  return{k:clave,f:cons,u:M.u,up:M.up,w:M.w,gira:(op.frente||op.libre||M.f)?()=>marco(n,op,ue):null,kk,ax,p:q1,des,cut,mas};}
 {const pc=portsCalc;portsCalc=function(){const r=pc.apply(this,arguments);try{C=camara(PM());if(activo())S.nodes.forEach(n=>{{const a=ADJ(n.id);if(n.type=='tee_red'&&a.length)r.H[n.id]=brazo(a);else if(n.type=='te'&&(a.length>2||a.length==2&&!colineal(n,a))){r.H[n.id]=brazo(a);r.F[n.id]=a.length>2?'tee':'codo';}}if(r.H[n.id]&&n.type!='te'&&n.type!='tee_red'&&n.type!='flexible'&&n.type!='tanque'){const m=modelo(n);if(m&&!(m[2]&&m[2].libre)){const ps=ADJ(n.id)[0],o=ps&&N(ps.a==n.id?ps.b:ps.a);if(o&&!(m[2]&&m[2].pie&&Math.abs(V3.norm(vec(n,o))[1])>.9))r.H[n.id]*=proy(V3.norm(vec(n,o)));}}});}catch(e){}return r;};}
