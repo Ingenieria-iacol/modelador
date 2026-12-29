@@ -1,4 +1,4 @@
-/* v189 · Isoflux en el teléfono (V45.4)
+/* v189 · Isoflux en el teléfono (V45.4; 45.6: Psinapsis con la misma ventana del PC)
    Solo actúa si window.MOVIL (cabecera de iso_base: pantalla táctil con lado corto de 600 px o menos). Todo el estilo cuelga de html.movil,
    así que computador y tableta no cambian.
    · Vertical: un aviso cubre la pantalla y pide girar. En Android el botón la pone horizontal y completa; iPhone no lo permite desde la página.
@@ -60,8 +60,20 @@ ${M} #ppg24 .a177{display:none!important}${M} #ppg24 .b177{min-width:38px;height
 ${M} #pp input,${M} #pp select,${M} #pp textarea,${M} #ps79 input{font-size:16px!important}
 ${M} body.le189 #pp :disabled{opacity:1;color:var(--tx);background:none!important;border-color:transparent!important;-webkit-appearance:none;appearance:none;padding-left:0!important;resize:none}${M} body.le189 #pp input[type=checkbox]:disabled,${M} body.le189 #pp input[type=radio]:disabled{-webkit-appearance:auto;appearance:auto}${M} body.le189 #pp button:disabled,${M} body.le189 #pp .ed,${M} body.le189 #pp .pdrop,${M} body.le189 #pp input[type=file]{display:none!important}
 ${M} body.le189 #tb>#c185edi,${M} body.le189 #tb>#bpa189,${M} body.le189 #tb>#bu,${M} body.le189 #fm,${M} body.le189 #menu178,${M} body.le189 #tb>#ptabs .pa,${M} body.le189 #tb>#ptabs .pt>b,${M} body.le189 #bvoz61,${M} body.le189 #dib173{display:none!important}
-${M} #ps79:not(.open){display:none!important}${M} body #ps79{top:6px!important;bottom:6px!important;--wp:min(600px,calc(100vw - 96px - var(--li) - var(--ld)));left:calc((100vw - var(--wp)) / 2)!important;right:auto!important;transform:none!important;width:var(--wp)!important;flex-direction:column}${M} #ps79.open{display:flex}${M} #ps79 .win{flex:1;min-height:0;height:auto!important;margin-bottom:6px}${M} #ps79 .bar{flex:none}
-${M} #ps79 .hd{padding:4px 10px;flex-wrap:nowrap}${M} #ps79 .hd .cara180{width:30px!important;height:30px!important}${M} #ps79 .hd .n180{flex:1 1 60px}${M} #ps79 .hd .n180 span{display:none}${M} #ps79 .hd button{min-width:36px;min-height:32px}${M} #ps79h,${M} #la180{display:none!important}${M} #ps79 .chips{flex-wrap:nowrap;overflow-x:auto;flex:none}${M} #ps79 .chips>*{flex:none}
+${M} #ps79:not(.open){display:none!important}
+/* la misma ventana del PC, a toda la pantalla: Sofía, conversación y dibujo */
+${M} body.sa183 .pe189{display:none}${M} body.sa183 #ps79{border:0;border-radius:0;box-shadow:none;padding:0 var(--ld) 0 var(--li);grid-template-columns:minmax(0,22%) minmax(0,1fr) minmax(0,38%)}
+${M} body.sa183.gr184 #ps79{grid-template-columns:0 minmax(0,38%) minmax(0,1fr)!important}${M} body.sa183.vivo186 #ps79{grid-template-columns:minmax(0,38%) 0 minmax(0,1fr)}${M} body.sa183.vivo186.it186 #ps79{grid-template-columns:minmax(0,32%) minmax(0,32%) minmax(0,1fr)}
+${M} .r183,${M} .c183 [data-w=min],${M} .c183 [data-w=max],${M} #la180{display:none!important}
+${M} body.sa183 #ps79 .hd{padding:3px 8px;gap:6px;cursor:default}${M} body.sa183 #ps79 .hd .cara180{width:30px;height:30px}${M} #ps79 .hd .n180 span{display:none}${M} #ps79 .hd button{min-width:38px;height:32px}
+${M} #ps79 .n182{padding:3px 6px 0}${M} body.sa183 #ps79 .chips{flex-wrap:nowrap;overflow-x:auto;padding-top:5px;padding-bottom:0}${M} #ps79 .chips>*{flex:none}${M} body.sa183 #ps79 .bar{margin:5px 6px}${M} #ps79 #ps79h{display:none}
+${M} body.sa183 #ps79 .n182{gap:0}${M} body.sa183 #ps79 .n182 button{font-size:clamp(9.5px,1.42vw,12.5px);padding:7px 1px}${M} body.sa183.vivo186 #ps79 .n182 button{font-size:clamp(8px,1.12vw,10.5px)}
+${M} body.sa183 #av172 summary{padding:5px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}${M} body.sa183 #ps79 #bo186 button{font-size:11.5px;padding:6px 8px}${M} #so183 .p{padding:30px 8px 8px;gap:6px}${M} #so183 .p p{font-size:12.5px;line-height:1.35;-webkit-line-clamp:4}
+/* visor: la barra de abajo en una sola línea que se desliza y un cubo más pequeño */
+${M} body.sa183 #vi180 .h184{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none;padding:4px 6px}${M} #vi180 .h184>*{flex:none}${M} #vi180 .h184 button{width:32px;height:30px}${M} body.sa183 #vi180 .c184{width:74px;height:74px;top:28px}${M} body.sa183 #vi180 .z184 button{width:32px;height:32px}${M} body.sa183 #vi180 .r184{width:58px;height:58px}
+${M} #simp button{min-height:30px}
+/* con el teclado abierto quedan la conversación y la caja para escribir */
+${M} body.te189.sa183 #ps79 :is(.hd,.n182,#av172,.chips,#bo186){display:none!important}
 ${M} #con59{left:50%!important;right:auto!important;top:6px!important;width:auto!important;transform:translateX(-50%);max-width:44vw}
 ${M} .v99b,${M} #v29hint{top:10px!important}
 /* girar el teléfono */
@@ -96,6 +108,10 @@ function junta(){['cubo175','v14z','v14hud'].forEach(i=>{const e=$(i);if(e&&e.pa
 /* elegir una orden oculta el cajón; las hojas, sus interruptores y el modo no */
 tb.addEventListener('click',e=>{const b=e.target.closest('button,summary,.brand,#sgcchip');if(!b||b.closest('.plh,#mo189,#ptabs')||b.matches('details.ac:not(#captab)>summary,details.acc>summary'))return;setTimeout(()=>{if(!tb.querySelector(':scope>details[open]'))izq(false);},160);});
 cv.addEventListener('pointerdown',()=>{if(B.classList.contains('mi189'))izq(false);},true);
+
+/* ---------- teclado: Psinapsis se ajusta al espacio que deja ---------- */
+if(root.SOFIA180&&root.visualViewport){let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;if(!B.classList.contains('sa183'))return;const A=root.SOFIA180,t=A.marco().teclado&&!!D.activeElement&&D.activeElement.id==='ps79i';
+ if(B.classList.contains('te189')!==t){B.classList.toggle('te189',t);const m=D.querySelector('#ps79 .msgs');if(m)setTimeout(()=>{m.scrollTop=m.scrollHeight;},60);}A.mide();A.repinta();});};new Set([root.visualViewport,A0()]).forEach(v=>{if(v){v.addEventListener('resize',f);v.addEventListener('scroll',f);}});D.addEventListener('focusin',f);D.addEventListener('focusout',()=>setTimeout(f,60));function A0(){return root.SOFIA180.marco().v;}}
 
 /* ---------- lectura y edición ---------- */
 let LE=!solo;try{if(localStorage.getItem('iso_movil_modo')==='edicion')LE=false;}catch(e){}

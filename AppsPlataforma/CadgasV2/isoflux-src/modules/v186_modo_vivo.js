@@ -9,7 +9,7 @@ const $=i=>document.getElementById(i),A=root.SOFIA180,box=$('ps79'),so=$('so183'
 try{localStorage.removeItem('iso_vivo186');}catch(e){}
 const V='body.sa183.vivo186';
 const css=document.createElement('style');css.textContent=`#bo186{display:flex;flex-wrap:wrap;gap:6px}
-@media(min-width:900px){${V} #ps79{grid-template:auto auto auto auto minmax(0,1fr) auto auto/minmax(290px,31%) 0 minmax(240px,1fr)}${V}.it186 #ps79{grid-template-columns:minmax(min(292px,34%),28%) minmax(min(272px,35%),28%) minmax(220px,1fr)}
+@media ${window.MOVIL?'all':'(min-width:900px)'}{${V} #ps79{grid-template:auto auto auto auto minmax(0,1fr) auto auto/minmax(290px,31%) 0 minmax(240px,1fr)}${V}.it186 #ps79{grid-template-columns:minmax(min(292px,34%),28%) minmax(min(272px,35%),28%) minmax(220px,1fr)}
 ${V} #ps79 .hd{grid-area:1/1/2/-1}${V} #so183{grid-area:2/1/8/2;z-index:0}${V} #vi180{grid-area:2/3/8/4}${V}:not(.it186) #vi180{border-left:0}
 ${V} #ps79 .n182,${V} #ps79 #av172,${V} #ps79 .msgs,${V} #ps79 .chips,${V} #ps79 .bar,${V} #ps79 #bo186,${V} #ps79 #gu182{position:relative;z-index:1;min-width:0}
 ${V} #ps79 .n182{grid-area:2/1;background:none;padding:5px 4px 0;gap:1px}${V} #ps79 .n182 button{font-size:11.5px;padding:6px 1px;overflow:hidden;text-overflow:ellipsis}
