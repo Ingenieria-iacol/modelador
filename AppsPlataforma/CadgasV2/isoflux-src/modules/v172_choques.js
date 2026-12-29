@@ -115,7 +115,7 @@ fe.onclick=e=>{const b=e.target.closest('[data-e]');if(b){const x=EL[+b.dataset.
 const cuenta=()=>{const g=CH.filter(c=>c.k!=='cerca').length;return[g,CH.length-g];},
  frase=()=>{const[g,k]=cuenta();return[g?g+(g>1?' choques de tubos':' choque de tubos'):'',k?k+(k>1?' cruces muy cercanos':' cruce muy cercano'):''].filter(Boolean).join(' · ');},
  propios=()=>[AB.length?nAb():'',frase()].filter(Boolean).join(' · '),
- todo=()=>[AB.length?nAb():'',nEl(),frase()].filter(Boolean).join(' · ');
+ todo=()=>[AB.length?nAb():'',nEl(),frase(),API.mas?API.mas():''/* v174 */].filter(Boolean).join(' · ');
 const piso=()=>{let y=0;try{y=PISO();}catch(e){}const b=S.pipes.filter(p=>{const a=N(p.a),c=N(p.b);return a&&c&&Math.max(a.y,c.y)<y-.02;}).length;return{y,b,t:'Piso a '+y.toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2})+' m · '+(b?b+(b>1?' tramos enterrados':' tramo enterrado'):'ningún tramo enterrado')};};
 function avisos(){const[g,k]=cuenta(),b=$('bps79');if(b){let n=b.querySelector('.n172');const T=CH.length+AB.length+altas();if(!T){if(n)n.remove();}else{if(!n){n=document.createElement('span');n.className='n172';b.appendChild(n);}n.textContent=T>99?'99+':T;n.classList.toggle('am',!g&&!AB.length&&!altas());}
   b.title='🧠 Psinapsis · pregúntale al dibujo'+(todo()?'\n⚠ '+todo():'');}tablero();}
@@ -141,7 +141,7 @@ const abrirLista=()=>{box.open=true;tablero();};
   if(root.ELEC90&&ELEC90.ir){ELEC90.enPsinapsis=true;ELEC90.alRevisar=L=>{EL=L;const h=JSON.stringify(L.map(x=>[x.sev,x.t,x.el]));if(h!==firEL){firEL=h;avisos();}};}
   /* «¿qué debo mejorar?» también los menciona */
   const r=Q.reglas.find(x=>x.id==='revision');if(r){const f0=r.fn;r.fn=function(){const o=f0.apply(this,arguments);try{ver();fugas();if(o&&(CH.length||AB.length)&&S.nodes.length){o.h=o.h.replace('no encontré observaciones. La red cumple los límites configurados.','la red cumple los límites configurados.')+`<p><b>Avisos del dibujo</b>: ${propios()/* lo eléctrico ya viene en la revisión */}.</p>`;o.a=[...(o.a||[]),Q.btn('⚠ Ver los avisos',abrirLista)];}}catch(e){}return o;};}}}
-const API=root.CHOQUES={error:null,alternar,lista:()=>ver(),piso,irA:i=>CH[i]&&irA(CH[i]),consejo,ms:()=>ms_};
+const API=root.CHOQUES={error:null,avisos,alternar,lista:()=>ver(),piso,irA:i=>CH[i]&&irA(CH[i]),consejo,ms:()=>ms_};
 try{const v=(root.ISO_VER||[]).find(x=>x.v==='44');if(v)v.c.push('Psinapsis (🧠) avisa qué tubos se atraviesan, están uno encima del otro o quedan muy cerca, y dice cuánto separarlos; también informa los extremos abiertos sin taponar, las conexiones eléctricas o de telemetría con error, el nivel del piso y los tramos enterrados. Vista › «Choques de tubos» los marca todos en el dibujo.');}catch(e){}
 try{draw();}catch(e){API.error=e.message;}
 })(window);

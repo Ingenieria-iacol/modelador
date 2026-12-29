@@ -13,6 +13,8 @@
   {c:'#2f86e8',d:[10,6],t:'Tramo existente',s:'Tubo a trazos en el color del material: obra «Existente». La línea continua es obra nueva.'},
   {c:'#ff2d2d',d:[5,5],t:'Sentido del flujo',s:'Rojo animado que recorre el tubo durante la simulación; su velocidad refleja el caudal.'},
   {c:'rgba(255,90,90,.9)',d:[3,3],t:'Alerta de traslape',s:'Rojo punteado fijo al lado de un tramo: los accesorios no caben en su longitud. Corrige el diseño.'},
+  {c:'rgba(255,98,40,.95)',d:[6,4],t:'Sin protección',s:'Naranja a trazos a ambos lados del tubo: tubería metálica nueva sin recubrimiento anticorrosivo asignado.'},
+  {c:'#b07c40',d:[2,3],ori:'v',t:'Proyección al piso',s:'Naranja oscuro punteada: une un tramo que está bajo el nivel del piso con la superficie. Se oculta con el ojo de la barra inferior.'},
   {c:'#6c7a8c',d:[4,5],t:'Sin flujo (cálculo)',s:'Gris a trazos sobre el tramo: resultado de cálculo «no fluye».'},
   {c:'#ffd24a',d:[],t:'Revisar (cálculo)',s:'Amarillo sobre el tramo: resultado fuera de rango; conviene revisarlo.'},
   {c:'#3df08a',d:[5,4],t:'Guías de fondo',s:'Verde a trazos: calibración de una imagen o plano de fondo.'},
