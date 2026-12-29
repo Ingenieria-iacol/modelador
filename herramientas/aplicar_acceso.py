@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pone el control de ingreso (AppsPlataforma/_kit/entalpia-acceso.js) en todas las páginas que exigen cuenta.
+"""Pone el control de ingreso (AppsPlataforma/acceso/entalpia-acceso.js) en todas las páginas que exigen cuenta.
 
 Uso (desde la raíz del repositorio):
     python3 herramientas/aplicar_acceso.py             # aplica; no duplica si ya está
@@ -11,7 +11,8 @@ Isoflux: se marca iso_base.html; después hay que compilar con isoflux-src/build
 import glob, os, re, sys
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LINEA = '<script src="/AppsPlataforma/_kit/entalpia-acceso.js"></script>'
+# Ojo: GitHub Pages no publica carpetas que empiezan por "_"; por eso el control no vive en _kit.
+LINEA = '<script src="/AppsPlataforma/acceso/entalpia-acceso.js"></script>'
 CARPETAS = ['AppsPlataforma', 'CursosPlataforma', 'extensiones', 'concali', 'hl_gas']
 SUELTAS = ['Modales Plataforma/ModalERP_CRM_V1.html', 'inse/Mensajeria _INSE.html',
            'comservicios/interfaz_colgas.html', 'comservicios/interfaz_colgas_v3.html']

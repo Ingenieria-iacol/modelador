@@ -8,7 +8,7 @@
              requiere, 2ª validación (clave de seguridad).
            - La clave nunca se guarda: solo viaja al servidor al pulsar "Iniciar".
            - La sesión se comparte entre las pestañas de este navegador y vence
-             a las 2 h de inactividad (ver _kit/entalpia-acceso.js).
+             a las 2 h de inactividad (ver acceso/entalpia-acceso.js).
            ===================================================================== */
         const API = 'https://script.google.com/macros/s/AKfycbzPsHZ7TjSHExWu3dEboPC1_WXl5KMfisX3DKo4SOtQM2PYa66HF7ba0Ary8eET5N08/exec';
         const PORTAL = 'ModalPortalProyectosClaude.html';
