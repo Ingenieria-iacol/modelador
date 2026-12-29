@@ -74,7 +74,7 @@ function caudal(t){const q=nor(t).replace(/[¿?¡!]/g,' ').replace(/[.,;](?=\s|$
  if(!m[3]){const y=new RegExp('(?:cuant[oa]s? |en |a )('+TU+')(?= (?:son|es|hay en|equivalen))').exec(q);if(y)m[3]=y[1];}
  if(!suelto&&!m[3]&&!/\b(convierte|convertir|convierteme|conversion|pasa|pasar|equivale|equivalen|equivalencias?)\b/.test(q))return null;
  const d=m[3]&&uni(m[3]);if(!isFinite(v)||!a)return null;
- if(!CONVFLOW.glp()&&[a,d].some(k=>k==='galh'||k==='Lh'))return{h:'<p>Los galones y litros por hora son de <b>GLP líquido</b>, y el fluido de este proyecto es otro. Cámbialo en Parametrización si necesitas esa conversión.</p>',a:[boton('⇄ Abrir el conversor','conversor')]};
+ if(!CONVFLOW.glp()&&[a,d].some(k=>k==='galh'||k==='Lh'))return{h:'<p>Los galones y litros por hora son de <b>GLP líquido</b>, y el fluido de este proyecto es otro. Cámbialo en Cálculo ▸ 🧮 Cálculo si necesitas esa conversión.</p>',a:[boton('⇄ Abrir el conversor','conversor')]};
  const R=CONVFLOW.conv(v,a),N=k=>R.find(x=>x.k===k),A=N(a),D=d&&N(d);if(!R)return null;
  return{h:(D?`<p><b>${CONVFLOW.num(v)} ${A.n}</b> equivalen a <b>${CONVFLOW.num(D.v)} ${D.n}</b>.</p>`:`<p><b>${CONVFLOW.num(v)} ${A.n}</b> equivalen a:</p><table class="cvt">${R.filter(x=>x.k!==a).map(x=>`<tr><td>${x.n}</td><td>${CONVFLOW.num(x.v)}</td></tr>`).join('')}</table>`)+`<p><small>${CONVFLOW.nota()}</small></p>`,a:[boton('⇄ Ver todas las unidades',`conversor:${v}:${a}`)]};}
 function mia(t){const cq=caudal(t);if(cq)return cq;const q=nor(t).replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
