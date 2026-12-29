@@ -19,7 +19,7 @@ body.sa183 #vi180 .v{right:calc(var(--mr184,40px) + 8px);flex-wrap:wrap}body.sa1
 #vi180 .b184 input{width:100%;box-sizing:border-box;padding:8px 10px;font-size:13px;margin:0}#vi180 .b184 .l{overflow:auto;margin-top:6px;min-height:0;font-size:12.5px}#vi180 .b184 .l button{display:block;width:100%;text-align:left;padding:7px 9px;margin:0 0 3px;font-size:12.5px;line-height:1.35;background:#ffffff0a;border-color:transparent;white-space:normal}#vi180 .b184 .l button:hover,#vi180 .b184 .l button:first-child{border-color:#2f6fcf}#vi180 .b184 small{opacity:.75}
 #vi180.mano canvas:not(.c184){cursor:move}#vi180.medir canvas:not(.c184){cursor:crosshair}
 /* dibujo ampliado: ocupa también el puesto de Sofía; la conversación sigue a la vista */
-@media(min-width:900px){body.sa183.gr184 #ps79{grid-template-columns:0 minmax(356px,30%) minmax(240px,1fr)!important}body.sa183.gr184 #so183{display:none}}`;document.head.appendChild(css);
+@media ${window.MOVIL?'all':'(min-width:900px)'}{body.sa183.gr184 #ps79{grid-template-columns:0 minmax(356px,30%) minmax(240px,1fr)!important}body.sa183.gr184 #so183{display:none}}`;document.head.appendChild(css);
 
 const svg=d=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ico=(s,d)=>{const b=Z.querySelector(s);return b&&b.innerHTML.trim()||d;};

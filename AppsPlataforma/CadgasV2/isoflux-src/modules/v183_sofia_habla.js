@@ -6,7 +6,7 @@
 'use strict';
 const $=i=>document.getElementById(i),box=$('ps79');if(!box||!root.SOFIA180)return;
 const HABLA="isoflux-img/sofia_habla.mp4",REPOSO="isoflux-img/sofia_reposo.mp4",FOTO="isoflux-img/sofia_reposo.jpg";
-const css=document.createElement('style');css.textContent=`#so183{display:none}@media(min-width:900px){body.sa183 #so183{display:block;grid-area:2/1/7/2;position:relative;overflow:hidden;background:#0a0f1c;border-right:1px solid var(--bd);min-width:0}}
+const css=document.createElement('style');css.textContent=`#so183{display:none}@media ${window.MOVIL?'all':'(min-width:900px)'}{body.sa183 #so183{display:block;grid-area:2/1/7/2;position:relative;overflow:hidden;background:#0a0f1c;border-right:1px solid var(--bd);min-width:0}}
 #so183 video,#so183 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#so183 .h{opacity:0;transition:opacity .16s}#so183.habla .h{opacity:1}
 #so183 .p{position:absolute;left:0;right:0;bottom:0;padding:46px 14px 14px;background:linear-gradient(transparent,#070b14e6 45%);display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 #so183 .p p{margin:0;font-size:14px;line-height:1.45;color:#eef5ff;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}#so183 .p button{font-size:12.5px;padding:6px 12px;background:#11223ae6;border-color:#2f6fcf}#so183 .p button.on{background:#1f4c80}`;document.head.appendChild(css);
