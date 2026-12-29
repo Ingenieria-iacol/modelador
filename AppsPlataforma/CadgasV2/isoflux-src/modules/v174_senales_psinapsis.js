@@ -42,25 +42,32 @@ function rProy(){const v=!!((root.PISO24&&PISO24.sup())||(root.PLOMOS39&&PLOMOS3
  return{h:`<p>${vert}<b>Líneas punteadas verticales:</b> son de proyección y no avisan ningún error.</p><ul><li><b>Naranja oscuro o café:</b> van de un tramo que está bajo el nivel del piso hasta la superficie, y la línea horizontal muestra su recorrido sobre el terreno.</li><li><b>Azules:</b> los plomos, que marcan la altura de cada punto.</li></ul><p>${v?'Se ocultan':'Ahora están ocultas. Se muestran'} con el botón del ojo de la barra inferior.</p>`,a:[Q.btn(v?'Ocultarlas':'Mostrarlas',()=>{const b=document.querySelector('[data-k=proy]');if(b&&b.classList.contains('on')===v)b.click();})]};}
 const flujo=()=>typeof sim!=='undefined'&&sim?'<p>Como la simulación está encendida, los trazos rojos que se mueven sobre el tubo muestran el sentido del flujo.</p>':'';
 function rTodo(){const t=traslapes().length,p=sinProt().length,e=electricos().length,f=(n)=>n?` En este plano: ${n}.`:' En este plano no hay.';
- return{h:`<p>Estas son las señales del dibujo:</p><p>${raya('#ff5a5a','3 3')}<b>Roja fina, a un lado del tubo:</b> las piezas no caben en el tramo.${f(t)}</p><p>${raya('#ff6228','6 4',1)}<b>Naranja, a ambos lados:</b> tubo metálico sin protección anticorrosiva.${f(p)}</p><p>${bola}<b>Círculo rojo con «!»:</b> conexión eléctrica o de telemetría por corregir.${f(e)}</p><p>${vert}<b>Punteadas verticales:</b> proyección al nivel del piso. No son un error.</p>${flujo()}`,c:['¿Qué significa la línea roja?','¿Qué significan las líneas naranjas?','¿Qué significa el círculo rojo?']};}
+ return{h:`<p>Estas son las señales que más preguntan:</p><p>${raya('#ff5a5a','3 3')}<b>Roja fina, a un lado del tubo:</b> las piezas no caben en el tramo.${f(t)}</p><p>${raya('#ff6228','6 4',1)}<b>Naranja, a ambos lados:</b> tubo metálico sin protección anticorrosiva.${f(p)}</p><p>${bola}<b>Círculo rojo con «!»:</b> conexión eléctrica o de telemetría por corregir.${f(e)}</p><p>${vert}<b>Punteadas verticales:</b> proyección al nivel del piso. No son un error.</p>${flujo()}<p>Las demás señales, símbolos y colores están en la tabla completa.</p>`,a:API.boton?[API.boton()]:[],c:['¿Qué significa la línea roja?','¿Qué significan las líneas naranjas?','¿Qué significa el círculo rojo?']};}
 
 const LIN=/\b(lineas?|rayas?|rayitas?|trazos?|contornos?|puntead[oa]s?|discontinu[oa]s?)\b/,CIR=/\b(circulos?|bolitas?|bolas?|puntos?|simbolos?|iconos?|globos?|exclamacion|admiracion)\b/,ROJ=/\broj[oa]s?\b/,NAR=/\b(naranjas?|anaranjad[oa]s?)\b/;
-const RE=/\b(lineas?|rayas?|rayitas?|trazos?|contornos?|puntead[oa]s?|discontinu[oa]s?|circulos?|bolitas?|bolas?|puntos?|simbolos?|iconos?|globos?|exclamacion|admiracion|traslapes?|traslapan?|leyenda|colores|senales|sin proteccion|sin recubrimiento|no caben?|plomos?)\b/;
-Q.regla('senales',RE,(q,Ent)=>{
+const FAM=/\b(rayas?|rayitas?|lineas?|trazos?|contornos?|puntead[oa]s?|discontinu[oa]s?|circulos?|bolitas?|bolas?|puntos?|simbolos?|iconos?|globos?|exclamacion|admiracion|traslapes?|traslapan?|leyenda|colores|senales|sin proteccion|sin recubrimiento|no caben?|plomos?)\b/;
+Q.regla('senales',/(?:)/,(q,Ent)=>{
+ if(API.esTabla&&API.esTabla(q))return API.abrirT();
+ const fam=FAM.test(q);
+ if(fam){const r=propias(q,Ent);if(r)return r;}
+ return API.responde?API.responde(q):null;
+},1.4);
+function propias(q,Ent){
  /* de qué elemento habla: el que nombra o, si dice «esta válvula» o «este tubo», el seleccionado */
  let X=(Ent||[]).slice();const s=typeof sel!=='undefined'&&sel;if(s&&(s.k==='n'||s.k==='p')&&(!X.length||X.some(x=>x.gen&&x.id===s.id))&&/\b(es[ae]|est[ae]|aqui|ahi)\b/.test(q)){const o=s.k==='n'?N(s.id):Pi(s.id);if(o)X=[{k:s.k,id:s.id,o}];}
  const T=X.filter(x=>x.k==='p'&&Pi(x.id)).map(x=>Pi(x.id))[0]||null,Ns=X.filter(x=>x.k==='n'&&N(x.id)).map(x=>N(x.id));
  if(/\btraslap|no caben?\b/.test(q))return rTras(T);
  if(/\bsin (proteccion|recubrimiento)\b/.test(q))return rProt(T);
- if(/\b(exclamacion|admiracion)\b/.test(q)||(CIR.test(q)&&ROJ.test(q)&&!LIN.test(q)))return rElec(Ns);
+ if(/\b(exclamacion|admiracion)\b/.test(q)||(CIR.test(q)&&ROJ.test(q)&&!LIN.test(q))){const r=rElec(Ns);if(API.boton){r.h+='<p class="u79">Si es un punto rojo pequeño sin «!», es un mantenimiento vencido; si es un aro con «!», una norma que no se cumple.</p>';r.a.push(API.boton('▦ Ver todos los rojos','rojo'));}return r;}
  const li=LIN.test(q);
- if(/\bplomos?\b/.test(q)&&!/\bplomo (de|en)\b/.test(q)||li&&(/\b(proyeccion|verticales|vertical|cafes?|marron(es)?|azul(es)?|amarill[oa]s?)\b/.test(q)))return rProy();
+ if(/\bplomos?\b/.test(q)&&!/\bplomo (de|en)\b/.test(q)||li&&(/\b(proyeccion|verticales|vertical|cafes?|marron(es)?)\b/.test(q)||/\bpuntead/.test(q)&&/\bazul/.test(q)))return rProy();
  if(li&&ROJ.test(q)&&NAR.test(q)||li&&ROJ.test(q)&&/\b(ambos|dos|cada) lados?\b/.test(q)){const a=rTras(T),b=rProt(T);return{h:a.h+b.h,a:[...a.a,...b.a]};}
  if(li&&ROJ.test(q)){const r=rTras(T);r.h+=flujo()+'<p class="u79">Si va a ambos lados del tubo y es más anaranjada, es otro aviso: tubería sin protección.</p>';r.c=['¿Qué significan las líneas naranjas?','¿Qué significa el círculo rojo?'];return r;}
  if(li&&NAR.test(q)){const r=rProt(T);r.h+='<p class="u79">Si son verticales y punteadas, son las líneas de proyección al nivel del piso y no avisan ningún error.</p>';r.c=['¿Qué son las líneas verticales?','¿Qué significa la línea roja?'];return r;}
+ {const r=API.responde&&API.buscar(q).length&&API.responde(q);if(r)return r;}
  if(/\b(leyenda|que (significan?|son|indican?|quieren? decir)|explica(me)?)\b/.test(q)&&(li&&!/\b(tuberia|gas|agua|suministro|produccion|electrica)\b/.test(q)||/\b(leyenda|simbolos?|iconos?|colores|senales)\b/.test(q)))return rTodo();
- return null;/* no es sobre una señal: que respondan los demás temas */
-},1.4);
+ return null;/* no es una de estas: la busca la tabla y, si tampoco, responden los demás temas */
+}
 
 /* ───── en «Avisos del dibujo» ───── */
 const cont=document.querySelector('#av172 .c');let fir='';
