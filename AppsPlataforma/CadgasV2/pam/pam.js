@@ -99,7 +99,7 @@
  let ov=null;
  function buildModal(){
   if(ov)return;ov=document.createElement('div');ov.className='ov';ov.id='pam96';
-  ov.innerHTML=`<div class="pbx" style="width:min(1150px,97vw);max-height:92vh"><header style="cursor:grab;flex-wrap:wrap"><b style="flex:1">🔬 Plan de Aseguramiento Metrológico (P.A.M.)</b><button id="pam_pdf" title="Descargar el plan de calibración en PDF">⬇ PDF</button><button id="pam_norma">📖 Marco normativo</button><button id="pam_x">Cerrar</button></header><div id="pam_b" style="overflow:auto;padding:12px 16px"></div></div>`;
+  ov.innerHTML=`<div class="pbx" style="width:min(1150px,97vw);max-height:92vh"><header style="cursor:grab;flex-wrap:wrap"><b style="flex:1">🔬 Plan de Aseguramiento Metrológico (P.A.M.)</b><button id="pam_pdf" title="Descargar el plan de calibración en PDF">⬇ PDF</button><button id="pam_norma">📖 Marco normativo</button><button id="pam_x" title="Cerrar" aria-label="Cerrar">✕</button></header><div id="pam_b" style="overflow:auto;padding:12px 16px"></div></div>`;
   document.body.appendChild(ov);
   $('pam_x').onclick=()=>ov.classList.remove('on');
   $('pam_pdf').onclick=pamPDF;
