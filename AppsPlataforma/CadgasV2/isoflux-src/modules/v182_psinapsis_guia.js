@@ -24,10 +24,10 @@ nav.innerHTML=[['chat','💬 Preguntar'],['explorador','🧭 Explorador'],['ayud
 const pg=document.createElement('div');pg.id='gu182';pg.setAttribute('role','tabpanel');win.appendChild(pg);
 let modo='chat',paso=-1,cap=-1,busca='';
 function pon(m){if(m!=='explorador')suelta();if(m!==modo){modo=m;cap=-1;}win.classList.toggle('g182',m!=='chat');nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.g182===m)));if(m==='explorador')explora();else if(m==='ayuda')ayuda();else if(m==='conversor'){pg.innerHTML='';CONVFLOW.montar(pg);}pg.scrollTop=0;}
-function abre(m){PS79.abrir(true);pon(m);if(m==='ayuda'||m==='conversor')setTimeout(()=>{const i=m==='ayuda'?$('q182'):pg.querySelector('.cvflow input');if(i&&innerWidth>=900)i.focus();},60);}
+function abre(m){PS79.abrir(true);pon(m);if(m==='ayuda'||m==='conversor')setTimeout(()=>{const i=m==='ayuda'?$('q182'):pg.querySelector('.cvflow input');if(i&&innerWidth>=900&&!window.MOVIL)i.focus();},60);}
 
 /* ---------- Explorador ---------- */
-const suelta=()=>{paso=-1;document.body.classList.toggle('ex182',false);EXPLORADOR.quita();},ancho=()=>innerWidth>=900;
+const suelta=()=>{paso=-1;document.body.classList.toggle('ex182',false);EXPLORADOR.quita();},ancho=()=>innerWidth>=900&&!window.MOVIL;
 function explora(){pg.innerHTML=`<div class="ac"><button type="button" class="pr" data-e="rec">▶ Recorrido completo</button><button type="button" data-e="pdf" title="Descargar la guía del Explorador en PDF">⬇ Guía en PDF</button></div>`+PA.map((s,i)=>i===paso?`<div class="ps"><b>${s.icon} ${X(s.title)}</b><p>${X(s.desc)}</p><div class="ac"><button type="button" data-p="${i-1}"${i?'':' disabled'}>‹ Anterior</button><button type="button" class="pr" data-p="${i+1}">${i===PA.length-1?'Terminar':'Siguiente ›'}</button><span style="flex:1"></span><button type="button" data-e="fin">Dejar de señalar</button></div></div>`:`<button type="button" class="it" data-p="${i}">${s.icon} ${X(s.title)}</button>`).join('');}
 function va(i){if(i<0)return;if(i>=PA.length){suelta();explora();return;}
  if(!ancho()){PS79.abrir(false);EXPLORADOR.start(i);return;}/* en celular el panel taparía lo señalado: se usa la tarjeta flotante */

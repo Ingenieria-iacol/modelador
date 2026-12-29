@@ -10,7 +10,7 @@ const $=i=>document.getElementById(i),pp=$('pp');if(!pp)return;
 const X=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),lee=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},pon=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 let M='clasico';try{if(localStorage.getItem('iso_panel')==='visor')M='visor';}catch(e){}
 let G=lee('iso_panel_geo'),EST='';/* '', 'max' o 'min' */
-const pc=()=>innerWidth>760,visible=()=>!document.body.classList.contains('nopp')&&!document.body.classList.contains('fs50')&&getComputedStyle(pp).display!=='none';
+const pc=()=>innerWidth>760&&!window.MOVIL,visible=()=>!document.body.classList.contains('nopp')&&!document.body.classList.contains('fs50')&&getComputedStyle(pp).display!=='none';
 const uno=()=>typeof sel!=='undefined'&&sel&&(sel.k==='n'||sel.k==='p')&&!(ms&&ms.length>1);
 const VP='body.pp177 #pp',css=document.createElement('style');
 css.textContent=`#pp #x24{display:none!important}#ppg24{position:relative}#ppg24 .b177{display:grid;place-items:center;width:28px;height:22px;border:1px solid var(--bd);border-radius:6px;color:#9fc4e8;background:#0d1826;cursor:pointer;flex:none}#ppg24 .b177:hover,#ppg24 .b177:focus-visible{border-color:#ff9a3c;color:#fff}
@@ -56,7 +56,7 @@ const fija=(e,o)=>{for(const k in o){const v=typeof o[k]==='number'?Math.round(o
 let AS=[];
 function lugar(){const ok=visible(),vi=ok&&M==='visor'&&uno()&&EST!=='min';document.body.classList.toggle('vi177',vi);document.body.classList.toggle('min177',ok&&EST==='min'&&pc());vis.classList.toggle('on',vi);
  AS.forEach(a=>a.style.display=ok&&pc()&&!EST?'':'none');if(!ok)return;
- if(!pc()){['left','top','right','bottom','width','height','max-height','max-width'].forEach(k=>pp.style.removeProperty(k));document.body.classList.toggle('ab177',false);if(vi){const c=cw.getBoundingClientRect(),t=pp.getBoundingClientRect().top;fija(vis,{left:0,top:c.top,width:innerWidth,height:Math.max(160,(t>c.top+100?t:c.bottom)-c.top)});ver();}return;}
+ if(!pc()){['left','top','right','bottom','width','height','max-height','max-width'].forEach(k=>pp.style.removeProperty(k));document.body.classList.toggle('ab177',false);if(vi&&window.MOVIL){fija(vis,{left:0,top:0,width:pp.getBoundingClientRect().left,height:innerHeight});ver();}else if(vi){const c=cw.getBoundingClientRect(),t=pp.getBoundingClientRect().top;fija(vis,{left:0,top:c.top,width:innerWidth,height:Math.max(160,(t>c.top+100?t:c.bottom)-c.top)});ver();}return;}
  let f=marco(),p=f;if(EST==='min'){const z=zona(),w=Math.min(360,z.r-z.x);f=p={x:lim(f.x+f.w-w,z.x,z.r-w),y:f.y,w,h:34};}
  else if(vi){const ab=f.w<560;document.body.classList.toggle('ab177',ab);let a;if(ab){const h=Math.round(f.h*.42);a={x:f.x,y:f.y,w:f.w,h};p={x:f.x,y:f.y+h,w:f.w,h:f.h-h};}else{const w=Math.round(lim(f.w*.4,290,460));a={x:f.x,y:f.y,w:f.w-w,h:f.h};p={x:f.x+f.w-w,y:f.y,w,h:f.h};}
   fija(vis,{left:a.x,top:a.y,width:a.w,height:a.h});}
