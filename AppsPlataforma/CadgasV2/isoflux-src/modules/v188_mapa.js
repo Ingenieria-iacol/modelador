@@ -1,4 +1,4 @@
-/* v188 · Ubicar el proyecto en el mapa (V45.5)
+/* v188 · Ubicar el proyecto en el mapa (V45.7)
    Leaflet + OpenStreetMap, sin claves ni costo. Llena el mismo PJ.geo que ya usaban el levantamiento de campo y el KML:
      lat, lon  coordenada del origen (0,0) del dibujo      giro  grados, en sentido horario, del norte del dibujo al norte real
      ref       pieza que se ubicó                          dir   dirección aproximada, solo si la persona la pidió
@@ -124,7 +124,7 @@ const PS=root.PS79;if(PS&&PS.regla){const QUE='(?:proyecto|obra|instalacion|dibu
   const n=G.ref&&N(G.ref),p=n?ll(G,n.x,n.z):[G.lat,G.lon];
   return{h:`<p>${n?'<b>'+E(n.tag||n.id)+'</b> está en':'El proyecto está en'} <b>${f6(p[0])}, ${f6(p[1])}</b>${G.giro?', con el dibujo girado '+G.giro+'°':''}.</p>${G.dir?'<p>Dirección aproximada: <b>'+E(G.dir)+'</b> (OpenStreetMap). Verifícala antes de usarla en un documento.</p>':'<p>Aún no se ha consultado la dirección; puedes pedirla en la ventana del mapa.</p>'}${PJ.ubic&&PJ.ubic!==G.dir?'<p>Ubicación escrita en el proyecto: '+E(PJ.ubic)+'.</p>':''}`,a:[bo,PS.btn('🌍 Descargar KML',()=>C55.kml())]};},2.2);}
 /* ---------- guía de uso ---------- */
-try{const n=Math.max(...MAN.map(s=>parseInt(s.t,10)||0))+1;MAN.push({t:n+'. Ubicar el proyecto en el mapa (V45.5)',b:[
+try{const n=Math.max(...MAN.map(s=>parseInt(s.t,10)||0))+1;MAN.push({t:n+'. Ubicar el proyecto en el mapa (V45.7)',b:[
  ['p','<b>Archivo ▸ 🗺️ Ubicar en el mapa</b> muestra la red, con sus medidas, sobre un mapa de OpenStreetMap.'],
  ['ul',['<b>Encuentra el sitio</b>: busca por barrio y ciudad, pega una coordenada o un enlace de Google Maps, o usa 📍 Mi ubicación.','<b>Marca el punto</b>: haz clic en el mapa o arrastra el marcador. En «Pieza que queda en ese punto» elige qué elemento de la red está ahí.','<b>Gira el dibujo</b> hasta que las tuberías queden como en la obra.','<b>Guardar ubicación</b> deja la coordenada en el proyecto. <b>🌍 KML</b> la guarda y descarga la red para Google Earth; también está en Entregables ▸ Datos.','<b>Dirección aproximada</b> (opcional): al pedirla, la coordenada se envía a OpenStreetMap. Es la del lugar registrado más cercano: verifícala.']],
  ['p','El mapa necesita internet y se ve desde el Hub de Ingeniería, no desde un archivo descargado. Pregúntale a Psinapsis «¿dónde queda el proyecto?».']]});$('hbd').innerHTML=manHTML();}catch(e){console.error('v188 guía',e);}
