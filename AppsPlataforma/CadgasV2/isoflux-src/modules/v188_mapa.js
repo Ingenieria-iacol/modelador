@@ -120,9 +120,9 @@ const tb=$('tb');if(tb){const caja=D.createElement('div');caja.hidden=true;const
 const PS=root.PS79;if(PS&&PS.regla){const QUE='(?:proyecto|obra|instalacion|dibujo|red)';
  PS.regla('mapa188',new RegExp(`\\b(coordenadas?|georreferenci\\w*|google earth|kml)\\b|\\b(direccion|ubicacion|mapa)\\b.*\\b${QUE}\\b|\\b${QUE}\\b.*\\bmapa\\b|\\bdonde (queda|esta|se ubica|es)( ubicad[oa])? (el|la|este|esta|mi) ${QUE}\\b|\\bdireccion aproximada\\b`),()=>{
   const G=PJ.geo,bo=PS.btn(G?'🗺️ Ver en el mapa':'🗺️ Ubicar en el mapa',abrir);
-  if(!G||!ok(G.lat,G.lon))return{h:`<p>${PJ.ubic?'Los datos del proyecto dicen: <b>'+E(PJ.ubic)+'</b>. ':''}Este proyecto todavía no tiene un punto en el mapa.</p>`,a:[bo]};
+  if(!G||!ok(G.lat,G.lon))return{s:'respuesta',h:`<p>${PJ.ubic?'Los datos del proyecto dicen: <b>'+E(PJ.ubic)+'</b>. ':''}Este proyecto todavía no tiene un punto en el mapa.</p>`,a:[bo]};
   const n=G.ref&&N(G.ref),p=n?ll(G,n.x,n.z):[G.lat,G.lon];
-  return{h:`<p>${n?'<b>'+E(n.tag||n.id)+'</b> está en':'El proyecto está en'} <b>${f6(p[0])}, ${f6(p[1])}</b>${G.giro?', con el dibujo girado '+G.giro+'°':''}.</p>${G.dir?'<p>Dirección aproximada: <b>'+E(G.dir)+'</b> (OpenStreetMap). Verifícala antes de usarla en un documento.</p>':'<p>Aún no se ha consultado la dirección; puedes pedirla en la ventana del mapa.</p>'}${PJ.ubic&&PJ.ubic!==G.dir?'<p>Ubicación escrita en el proyecto: '+E(PJ.ubic)+'.</p>':''}`,a:[bo,PS.btn('🌍 Descargar KML',()=>C55.kml())]};},2.2);}
+  return{s:'ubicacion',h:`<p>${n?'<b>'+E(n.tag||n.id)+'</b> está en':'El proyecto está en'} <b>${f6(p[0])}, ${f6(p[1])}</b>${G.giro?', con el dibujo girado '+G.giro+'°':''}.</p>${G.dir?'<p>Dirección aproximada: <b>'+E(G.dir)+'</b> (OpenStreetMap). Verifíquela antes de usarla en un documento.</p>':'<p>Aún no se ha consultado la dirección; puede solicitarla en la ventana del mapa.</p>'}${PJ.ubic&&PJ.ubic!==G.dir?'<p>Ubicación escrita en el proyecto: '+E(PJ.ubic)+'.</p>':''}`,a:[bo,PS.btn('🌍 Descargar KML',()=>C55.kml())]};},2.2);}
 /* ---------- guía de uso ---------- */
 try{const n=Math.max(...MAN.map(s=>parseInt(s.t,10)||0))+1;MAN.push({t:n+'. Ubicar el proyecto en el mapa (V45.7)',b:[
  ['p','<b>Archivo ▸ 🗺️ Ubicar en el mapa</b> muestra la red, con sus medidas, sobre un mapa de OpenStreetMap.'],

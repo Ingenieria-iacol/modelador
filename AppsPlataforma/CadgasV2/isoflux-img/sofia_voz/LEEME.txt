@@ -1,0 +1,7 @@
+Frases de SofI.A. con su voz oficial y los labios sincronizados por fonemas.
+Un video por clave; los textos y las claves están en isoflux-src/modules/v183_sofia_habla.js.
+
+Voz creada a partir de OpenSLR 72 (Crowdsourced high-quality Colombian Spanish speech data set,
+https://www.openslr.org/72/), © Google, licencia Creative Commons BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/deed.es). La grabación original fue modificada: es una voz
+sintética generada con Qwen3-TTS a partir de esa muestra.
