@@ -91,7 +91,7 @@ function poner(m){M=m==='visor'?'visor':'clasico';try{localStorage.setItem('iso_
 
 /* ---------- visor: la pieza del elemento seleccionado ---------- */
 const vis=document.createElement('section');vis.id='vis177';vis.setAttribute('aria-label','Pieza en 3D');document.body.appendChild(vis);
-vis.innerHTML=`<canvas tabindex="0" aria-label="Pieza en 3D. Flechas para girar, más y menos para acercar."></canvas><div class="t"><h3></h3><p></p></div><div class="me" hidden><div class="ca"><input type="search" placeholder="Buscar en el dibujo" aria-label="Buscar elemento"><button type="button" data-v="cierra">Cerrar</button></div><div class="li"></div></div>
+vis.innerHTML=`<canvas tabindex="0" aria-label="Pieza en 3D. Flechas para girar, más y menos para acercar."></canvas><div class="t"><h3></h3><p></p></div><div class="me" hidden><div class="ca"><input type="search" placeholder="Buscar en el dibujo" aria-label="Buscar elemento"><button type="button" data-v="cierra" title="Cerrar" aria-label="Cerrar">✕</button></div><div class="li"></div></div>
 <div class="b"><button type="button" data-v="menu" aria-expanded="false">Elementos ▴</button><select aria-label="Material de la tubería" title="Material de la tubería"></select><button type="button" data-v="iso">Vista isométrica</button><button type="button" data-v="ir" title="Centrar el dibujo en este elemento">Ver en el dibujo</button></div>`;
 const cv3=vis.querySelector('canvas'),c3=cv3.getContext('2d'),H3=vis.querySelector('h3'),PQ=vis.querySelector('.t p'),ME=vis.querySelector('.me'),LI=vis.querySelector('.li'),BU=vis.querySelector('input'),MA=vis.querySelector('.b select');
 let ya=Math.PI/4,pi=.6155,z3=1,pend=0,cual='';const R=root.ISO_RENDER,D3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];

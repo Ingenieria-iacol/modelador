@@ -29,8 +29,9 @@
  const shotKey=v=>'isoflux_vs_'+v;
  function savedShot(v){try{return localStorage.getItem(shotKey(v))||'';}catch(e){return '';}}
  /* V44.7 · captura real del cambio que describe cada versión (la 30.0 en adelante, y algunas anteriores, no traían imagen).
-    Toda versión nueva agrega aquí la suya: isoflux-img/ver_<versión>.jpg, 800×500. */
- const REAL={"44.9":"isoflux-img/ver_44.9.jpg",
+    Toda versión nueva agrega aquí la suya: isoflux-img/ver_<versión>.jpg, 800×500, y su ficha en v185. */
+ const REAL={"45.0":"isoflux-img/ver_45.0.jpg",
+ "44.9":"isoflux-img/ver_44.9.jpg",
  "44.8":"isoflux-img/ver_44.8.jpg",
  "44.7":"isoflux-img/ver_44.7.jpg",
  "44.6":"isoflux-img/ver_44.6.jpg",
@@ -176,6 +177,14 @@
   #ver_b .v2date{font-size:11.5px;opacity:.6}
   #ver_b .v2body ul{margin:2px 0 0;padding-left:18px}
   #ver_b .v2body li{font-size:12.5px;line-height:1.5;margin:2px 0;opacity:.92}
+  #ver_b .v2f{margin:0;display:grid;grid-template-columns:132px 1fr;gap:7px 14px;max-width:1100px}
+  #ver_b .v2f dt{font:600 12px/1.55 Inter,system-ui,Arial;color:#8fc9ff}
+  #ver_b .v2f dd{margin:0;font-size:13px;line-height:1.55;opacity:.94}
+  #ver_b .v2d{margin-top:9px}
+  #ver_b .v2d>summary{cursor:pointer;font-size:12.5px;color:#9fc4e8;width:max-content;max-width:100%}
+  #ver_b .v2d ul{margin-top:5px}
+  #ver_b .v2d li{font-family:Inter,system-ui,Arial}
+  @media(max-width:900px){#ver_b .v2f{grid-template-columns:1fr;gap:1px}#ver_b .v2f dd{margin-bottom:7px}}
   @media(max-width:620px){#ver_b .v2i{grid-template-columns:1fr}}
   `;document.head.appendChild(s);
  }
@@ -184,15 +193,21 @@
   const b=$('ver_b');if(!b||typeof ISO_VER==='undefined')return;css();
   b.innerHTML=ISO_VER.map(x=>{const cur=x.v===APP_VER;const propia=hasShot(x);
    return `<div class="v2i${cur?' cur':''}">`+
-    `<div class="v2thumb"><img src="${thumbOf(x)}" loading="lazy" decoding="async" alt="Miniatura v${E(x.v)}: ${E(x.t)}" onerror="__verErr(this,'${E(x.v)}')" onclick="__verZoom(this.src)">`+
+    `<div class="v2thumb"><img src="${thumbOf(x)}" loading="lazy" decoding="async" alt="Miniatura v${E(x.v)}: ${E(tit(x))}" onerror="__verErr(this,'${E(x.v)}')" onclick="__verZoom(this.src)">`+
     `<span class="v2badge">v${E(x.v)}</span>${cur?'<span class="v2cur">INSTALADA</span>':''}`+
     `<div class="v2tools"><button title="Usar una captura del plano actual como miniatura" onclick="__verCap('${E(x.v)}')">📷 Captura</button>${propia?`<button title="Quitar la captura y volver a la miniatura automática" onclick="__verClr('${E(x.v)}')">✕</button>`:''}</div>`+
     `</div>`+
-    `<div class="v2body"><div class="v2head"><b>${E(x.t)}</b><span class="v2date">${E(x.f)}</span></div>`+
-    `<ul>${(x.c||[]).map(c=>`<li>${E(c)}</li>`).join('')}</ul></div>`+
+    `<div class="v2body"><div class="v2head"><b>${E(tit(x))}</b><span class="v2date">${E(x.f)}</span></div>`+
+    `${cuerpo(x)}</div>`+
    `</div>`;
   }).join('');
  }
+
+ /* V45.0 · ficha técnica (v185): descripción, modo de uso y valor; el detalle original queda plegado. Sin ficha se muestra la lista de siempre */
+ function ficha(x){return(window.REG185||{})[x.v];}
+ function tit(x){const r=ficha(x);return r?r[0]:x.t;}
+ function cuerpo(x){const r=ficha(x),l=`<ul>${(x.c||[]).map(c=>`<li>${E(c)}</li>`).join('')}</ul>`;if(!r)return l;
+  return `<dl class="v2f"><dt>Descripción técnica</dt><dd>${E(r[1])}</dd><dt>Modo de uso</dt><dd>${E(r[2])}</dd><dt>Valor aportado</dt><dd>${E(r[3])}</dd></dl>`+((x.c||[]).length?`<details class="v2d"><summary>Detalle de los cambios (${x.c.length})</summary>${l}</details>`:'');}
 
  /* re-render cuando el modal se abre */
  function hook(){
