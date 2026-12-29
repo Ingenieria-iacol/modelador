@@ -127,7 +127,7 @@
                 progress: 0, 
                 imageColor: "bg-slate-800",
                 gradientColor: "from-slate-900 to-black",
-                imageUrl: "../ImagenesPlataformas/img_banner_evaluacion_diagnotica_ntc2505.png",
+                imageUrl: "../ImagenesPlataformas/web/img_banner_evaluacion_diagnotica_ntc2505.webp",
                 url: "https://script.google.com/macros/s/AKfycbyRaxLJ02raMevZRV9iceaaKFCDBpx4SAeCC5xCwmf1ygnNbQcMXXNHYc4qVN3EMgyo/exec",
                 chapters: [
                     { title: "NTC 2505 (4ta Actualización)", duration: "15m" },
@@ -156,7 +156,7 @@
                 progress: 0, 
                 imageColor: "bg-slate-800",
                 gradientColor: "from-slate-900 to-black",
-                imageUrl: "./ImgCursoResolucion4272_2021_V1Libre.png",
+                imageUrl: "../ImagenesPlataformas/web/ImgCursoResolucion4272_2021_V1Libre.webp",
                 url: "../CursosPlataforma/cursoResolucion4272_2021_V1Libre.html",
                 chapters: [
                     { title: "Marco Legal Res. 4272", duration: "45m" },
@@ -181,7 +181,7 @@
                 progress: 0, 
                 imageColor: "bg-orange-900",
                 gradientColor: "from-orange-900 to-black",
-                imageUrl: "./ImgCursoAnexoC_NTC3833_V1Libre.png",
+                imageUrl: "../ImagenesPlataformas/web/ImgCursoAnexoC_NTC3833_V1Libre.webp",
                 url: "../CursosPlataforma/curso_anexo_c_ntc_3833.html",
                 chapters: [
                     { title: "Introducción y Premisa", duration: "15m" },
@@ -259,7 +259,7 @@
                 level: "Basico", 
                 imageColor: "bg-sky-900",
                 gradientColor: "from-sky-900 to-black",
-                imageUrl: "ImagenesPlataformas/img_soldador_pe.png",
+                imageUrl: "../ImagenesPlataformas/web/img_soldador_pe.webp",
                 url: "../CursosPlataforma/cursos_concali/PO-044 Vdemo.html",
                 chapters: [
                     { title: "Ambito y alcance", duration: "15m" },

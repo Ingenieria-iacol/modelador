@@ -60,7 +60,7 @@
             padding: 60px 4%;
             /* Imagen inicial por defecto, luego rota con JS */
             background-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, var(--bg-body) 100%), 
-                              url('fotografias_catalogo_reguladores/banner_default.jpg');
+                              url('../ImagenesPlataformas/web/ImagenReguladores.webp');
             background-size: cover;
             background-position: center;
             min-height: 45vh;
@@ -1135,15 +1135,15 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
             items.forEach(item => {
                 // Construir ruta imagen
                 const imgPath = `fotografias_catalogo_reguladores/${item.img}`;
-                // Fallback online por si no está la carpeta local
-                const fallbackImg = `https://via.placeholder.com/400x300/141414/0071eb?text=${item.modelo}`;
+                // Imagen de respaldo (local) con el modelo, por si falta la foto
+                const fallbackImg = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#141414"/><text x="200" y="160" fill="#0071eb" font-family="Arial" font-size="36" text-anchor="middle">${item.modelo}</text></svg>`);
 
                 const card = document.createElement('div');
                 card.className = 'regulator-card';
                 card.innerHTML = `
                     <div class="card-img-box">
                         <div class="match-tag">APROBADO</div>
-                        <img src="${imgPath}" onerror="this.src='${fallbackImg}'" alt="${item.modelo}">
+                        <img src="${imgPath}" onerror="this.onerror=null;this.src='${fallbackImg}'" alt="${item.modelo}">
                     </div>
                     <div class="card-content">
                         <h3 class="card-title">${item.modelo}</h3>
