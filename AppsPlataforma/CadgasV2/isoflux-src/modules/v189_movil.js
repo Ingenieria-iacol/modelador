@@ -186,7 +186,7 @@ let ab=!B.classList.contains('nopp');new MutationObserver(()=>{const a=!B.classL
  const x=pp.getBoundingClientRect().left;if(q[0]>x-30){V.ox+=x*.6-q[0];draw();}},60);}).observe(B,{attributes:true,attributeFilter:['class']});
 
 /* las órdenes de dibujo a Psinapsis esperan a que se pase a edición */
-if(root.PS79&&root.DIBPS){const a0=PS79.antes;PS79.antes=t=>{const o=LE&&DIBPS.orden(t);return o&&o.length?{h:'<p>Estás en modo lectura y esa orden cambia el dibujo. Pasa a edición y repítela.</p>',a:[PS79.btn('✏️ Pasar a edición',()=>modo(false,true))]}:a0?a0(t):null;};}
+if(root.PS79&&root.DIBPS){const a0=PS79.antes;PS79.antes=t=>{const o=LE&&DIBPS.orden(t);return o&&o.length?{s:'lectura',h:'<p>El modo de lectura está activo y esa orden modifica el dibujo. Pase a edición y repítala.</p>',a:[PS79.btn('✏️ Pasar a edición',()=>modo(false,true))]}:a0?a0(t):null;};}
 
 root.MOVIL189={lectura:()=>LE,modo:v=>modo(v,true),izq,der,grupo:g=>{der(true);grupo(g);},coloca,completa};
 modo(LE,false);bloquea();junta();pinta();let k=0;const iv=setInterval(()=>{junta();if(++k>40)clearInterval(iv);},500);setTimeout(()=>{try{rs();}catch(e){}},60);
