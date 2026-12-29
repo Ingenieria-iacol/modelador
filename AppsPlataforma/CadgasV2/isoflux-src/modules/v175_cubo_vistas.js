@@ -96,6 +96,6 @@ const cv0=document.getElementById('cv');if(cv0)cv0.addEventListener('pointerdown
 const zb=document.getElementById('v14z');let dx=-1;function lugar(){if(!ON)return;const r=zb&&zb.offsetWidth?zb.getBoundingClientRect():null,d=r?Math.round(cw.getBoundingClientRect().right-r.left+10):10;if(d!==dx){dx=d;box.style.right=d+'px';}}
 setInterval(()=>{if(!document.hidden)lugar();},600);
 const API=root.CUBO175={error:null,on:()=>ON,set(v){ON=!!v;try{localStorage.setItem('iso_cubo',ON?'1':'0');}catch(e){}box.hidden=!ON;dibuja(true);try{HUDBAR131.refresh();}catch(e){}},ir,vista,zonas:()=>VIS.map(v=>({D:v.z.D,q:v.q.map(a=>[a[0]*c.clientWidth/U,a[1]*c.clientWidth/U])}))};
-box.hidden=!ON;const d0=draw;draw=function(){const r=d0.apply(this,arguments);if(ON&&!snapF)try{lugar();dibuja();}catch(e){API.error=e.message;}return r;};
+box.hidden=!ON;const d0=draw;draw=function(){const r=d0.apply(this,arguments);if(ON&&!snapF&&!(window.SOFIA180&&SOFIA180.dentro))try{lugar();dibuja();}catch(e){API.error=e.message;}return r;};
 addEventListener('resize',()=>dibuja(true));try{dibuja(true);HUDBAR131.refresh();}catch(e){API.error=e.message;}
 })(window);
