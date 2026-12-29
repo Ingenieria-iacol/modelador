@@ -30,7 +30,8 @@
  function savedShot(v){try{return localStorage.getItem(shotKey(v))||'';}catch(e){return '';}}
  /* V44.7 · captura real del cambio que describe cada versión (la 30.0 en adelante, y algunas anteriores, no traían imagen).
     Toda versión nueva agrega aquí la suya: isoflux-img/ver_<versión>.jpg, 800×500, y su ficha en v185. */
- const REAL={"45.6":"isoflux-img/ver_45.6.jpg",
+ const REAL={"45.7":"isoflux-img/ver_45.7.jpg",
+   "45.6":"isoflux-img/ver_45.6.jpg",
 "45.4":"isoflux-img/ver_45.4.jpg",
   "45.2":"isoflux-img/ver_45.2.jpg",
   "45.1":"isoflux-img/ver_45.1.jpg",

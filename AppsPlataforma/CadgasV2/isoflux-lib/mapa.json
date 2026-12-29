@@ -1,0 +1,6 @@
+{
+  "mapa": true,
+  "direcciones": true,
+  "teselas": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "geocodificador": "https://nominatim.openstreetmap.org"
+}
