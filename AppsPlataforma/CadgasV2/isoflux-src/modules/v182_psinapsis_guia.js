@@ -1,5 +1,5 @@
 /* v182 · El Explorador y la Ayuda viven en Psinapsis (V44.7)
-   Tres pestañas bajo el encabezado: Preguntar, Explorador y Ayuda. Los botones 🧭 y ❓ de la barra superior quedan ocultos, no se eliminan:
+   Cuatro pestañas bajo el encabezado: Preguntar, Explorador, Ayuda y Conversor de flujo (V44.8). Los botones 🧭 y ❓ de la barra superior quedan ocultos, no se eliminan:
    otros módulos se ubican a partir de ellos. La guía es la misma de siempre (MAN); aquí se busca y se lee por capítulos.
    Al escribir una pregunta se vuelve sola a la conversación. */
 (function(root){
@@ -8,7 +8,7 @@ const $=i=>document.getElementById(i),box=$('ps79');if(!box||!root.PS79||!root.E
 const X=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nor=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const win=box.querySelector('.win'),hd=box.querySelector('.hd'),msgs=$('ps79m'),PA=root.EXPLORADOR.pasos;
 const css=document.createElement('style');css.textContent=`#bexpl,#bhelp{display:none!important}
-#ps79 .n182{flex:none;display:flex;gap:4px;padding:6px 8px 0;border-bottom:1px solid var(--bd)}#ps79 .n182 button{flex:1;min-width:0;padding:7px 6px;font-size:12.5px;font-weight:600;background:none;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;white-space:nowrap}#ps79 .n182 button:hover{background:#ffffff0d}#ps79 .n182 [aria-selected=true]{color:#fff;border-bottom-color:#f59e0b;background:#ffffff0a}
+#ps79 .n182{flex:none;display:flex;gap:4px;padding:6px 8px 0;border-bottom:1px solid var(--bd)}#ps79 .n182 button{flex:1 1 auto;min-width:0;padding:7px 3px;font-size:12.5px;font-weight:600;background:none;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;white-space:nowrap}#ps79 .n182 button:hover{background:#ffffff0d}#ps79 .n182 [aria-selected=true]{color:#fff;border-bottom-color:#f59e0b;background:#ffffff0a}
 #gu182{display:none;flex:1;min-height:0;overflow:auto;padding:10px 12px;font-size:13px;line-height:1.55;overscroll-behavior:contain}#ps79 .win.g182>:not(.hd):not(.n182):not(#gu182):not(#vi180){display:none!important}body:not(.sa183) #ps79 .win.g182>#vi180{display:none!important}#ps79 .win.g182>#gu182{display:block}
 #gu182 .ac{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}#gu182 .ac button{font-size:12px;padding:5px 9px}#gu182 .ac .pr{background:#1d5fd8;border-color:#2f86e8;color:#fff;font-weight:600}
 #gu182 input{width:100%;box-sizing:border-box;margin:0 0 9px;padding:8px 10px;font-size:13px}
@@ -20,11 +20,11 @@ body.ex182 #ps79{z-index:100003!important}
 @media(min-width:1270px) and (max-width:1490px){body:not(.ps180):not(.sa183) #ps79 .bar{margin-left:auto;max-width:calc(100vw - 925px)}}`;document.head.appendChild(css);
 
 const nav=document.createElement('div');nav.className='n182';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Psinapsis');
-nav.innerHTML=[['chat','💬 Preguntar'],['explorador','🧭 Explorador'],['ayuda','❓ Ayuda']].map(([k,t])=>`<button type="button" role="tab" data-g182="${k}" aria-selected="${k==='chat'}">${t}</button>`).join('');hd.after(nav);
+nav.innerHTML=[['chat','💬 Preguntar'],['explorador','🧭 Explorador'],['ayuda','❓ Ayuda'],['conversor','⇄ Conversor']].map(([k,t])=>`<button type="button" role="tab" data-g182="${k}" aria-selected="${k==='chat'}">${t}</button>`).join('');hd.after(nav);
 const pg=document.createElement('div');pg.id='gu182';pg.setAttribute('role','tabpanel');win.appendChild(pg);
 let modo='chat',paso=-1,cap=-1,busca='';
-function pon(m){if(m!=='explorador')suelta();if(m!==modo){modo=m;cap=-1;}win.classList.toggle('g182',m!=='chat');nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.g182===m)));if(m==='explorador')explora();else if(m==='ayuda')ayuda();pg.scrollTop=0;}
-function abre(m){PS79.abrir(true);pon(m);if(m==='ayuda')setTimeout(()=>{const i=$('q182');if(i&&innerWidth>=900)i.focus();},60);}
+function pon(m){if(m!=='explorador')suelta();if(m!==modo){modo=m;cap=-1;}win.classList.toggle('g182',m!=='chat');nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.g182===m)));if(m==='explorador')explora();else if(m==='ayuda')ayuda();else if(m==='conversor'){pg.innerHTML='';CONVFLOW.montar(pg);}pg.scrollTop=0;}
+function abre(m){PS79.abrir(true);pon(m);if(m==='ayuda'||m==='conversor')setTimeout(()=>{const i=m==='ayuda'?$('q182'):pg.querySelector('.cvflow input');if(i&&innerWidth>=900)i.focus();},60);}
 
 /* ---------- Explorador ---------- */
 const suelta=()=>{paso=-1;document.body.classList.toggle('ex182',false);EXPLORADOR.quita();},ancho=()=>innerWidth>=900;
@@ -61,14 +61,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&paso>=0){e.preventD
 
 /* ---------- por escrito o por voz ---------- */
 const boton=(t,a)=>`<button type="button" data-i182="${a}">${t}</button>`;
-msgs.addEventListener('click',e=>{const b=e.target.closest('[data-i182]');if(!b)return;const[a,i]=b.dataset.i182.split(':');abre(a);if(i!==undefined)va(+i);});
+msgs.addEventListener('click',e=>{const b=e.target.closest('[data-i182]');if(!b)return;const[a,i,u]=b.dataset.i182.split(':');if(a==='conversor'){CONVFLOW.abrir(i,u);return;}abre(a);if(i!==undefined)va(+i);});
 const CL=[[1,/menu archivo|guardar el proyecto/],[2,/portal|registro de proyectos/],[4,/nivel|planta/],[7,/simulacion|iterar/],[8,/memoria de calculo/],[9,/resultados/],[11,/cronograma/],[12,/normas|auditor/],[13,/entregables|informe/]];
-function mia(t){const q=nor(t).replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
+/* conversión de caudal: «convierte 5 kg/h a m³/h» */
+const UN=[['m3h','(?:m3|m³|metros? cubicos?) ?(?:/|por) ?h(?:ora)?|m3h'],['kgd','(?:kg|kilos?|kilogramos?) ?(?:/|por|al) ?(?:dia|d)'],['kgh','(?:kg|kilos?|kilogramos?) ?(?:/|por) ?h(?:ora)?'],['tond','(?:ton|toneladas?|t) ?(?:/|por|al) ?(?:dia|d)'],['lbh','(?:lbs?|libras?) ?(?:/|por) ?h(?:ora)?'],['galh','(?:gal|galon(?:es)?) ?(?:/|por) ?h(?:ora)?'],['ft3h','(?:ft3|ft³|pies? ?(?:3|³|cubicos?)|pcs?) ?(?:/|por) ?h(?:ora)?|cfh'],['Lh','(?:l|lts?|litros?) ?(?:/|por) ?h(?:ora)?'],['kcal','(?:kcal|kilocalorias?) ?(?:/|por) ?h(?:ora)?'],['BTUh','btus?(?: ?(?:/|por) ?h(?:ora)?)?'],['MJh','(?:mj|megajulios?) ?(?:/|por) ?h(?:ora)?'],['kW','kw|kilovat?ios?|kilowatts?']];
+const uni=x=>{const u=UN.find(([,e])=>new RegExp('^(?:'+e+')$').test(x.trim()));return u&&u[0];},TU=UN.map(u=>u[1]).join('|');
+const nume=x=>{const c=x.includes(','),p=x.includes('.');return parseFloat(c&&p?(x.lastIndexOf(',')>x.lastIndexOf('.')?x.replace(/\./g,'').replace(',','.'):x.replace(/,/g,'')):c?x.replace(',','.'):/^[1-9]\d{0,2}(\.\d{3})+$/.test(x)?x.replace(/\./g,''):x);};
+const RC=new RegExp('(?:^|\\s)(\\d[\\d.,]*) ?('+TU+')(?=$|\\s)(?: (?:a|en|son en|equivalen? a) ('+TU+')(?=$|\\s))?');
+function caudal(t){const q=nor(t).replace(/[¿?¡!]/g,' ').replace(/[.,;](?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+ if(/^((abre|abrir|muestra|muestrame|ver|necesito|quiero)( ver)? )?(el |un )?(conversor|convertidor)( de (flujo|caudal|unidades))?$/.test(q))return{h:'<p>Abrí el <b>Conversor de flujo</b>: escribe un valor en cualquier unidad y ves las demás.</p>',m:'conversor'};
+ let m=RC.exec(q),a,v;if(!m)return null;const suelto=m[0].trim()===q;a=uni(m[2]);v=nume(m[1]);
+ if(!m[3]){const y=new RegExp('(?:cuant[oa]s? |en |a )('+TU+')(?= (?:son|es|hay en|equivalen))').exec(q);if(y)m[3]=y[1];}
+ if(!suelto&&!m[3]&&!/\b(convierte|convertir|convierteme|conversion|pasa|pasar|equivale|equivalen|equivalencias?)\b/.test(q))return null;
+ const d=m[3]&&uni(m[3]);if(!isFinite(v)||!a)return null;
+ if(!CONVFLOW.glp()&&[a,d].some(k=>k==='galh'||k==='Lh'))return{h:'<p>Los galones y litros por hora son de <b>GLP líquido</b>, y el fluido de este proyecto es otro. Cámbialo en Parametrización si necesitas esa conversión.</p>',a:[boton('⇄ Abrir el conversor','conversor')]};
+ const R=CONVFLOW.conv(v,a),N=k=>R.find(x=>x.k===k),A=N(a),D=d&&N(d);if(!R)return null;
+ return{h:(D?`<p><b>${CONVFLOW.num(v)} ${A.n}</b> equivalen a <b>${CONVFLOW.num(D.v)} ${D.n}</b>.</p>`:`<p><b>${CONVFLOW.num(v)} ${A.n}</b> equivalen a:</p><table class="cvt">${R.filter(x=>x.k!==a).map(x=>`<tr><td>${x.n}</td><td>${CONVFLOW.num(x.v)}</td></tr>`).join('')}</table>`)+`<p><small>${CONVFLOW.nota()}</small></p>`,a:[boton('⇄ Ver todas las unidades',`conversor:${v}:${a}`)]};}
+function mia(t){const cq=caudal(t);if(cq)return cq;const q=nor(t).replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
  if(/^((abre|abrir|muestra|muestrame|inicia|iniciar|ver|quiero)( ver)? )?(el |la |un )?(explorador|recorrido guiado|tour( guiado)?)$/.test(q))return{h:'<p>Abrí el <b>Explorador</b>: elige una función y te la señalo en la pantalla.</p>',m:'explorador'};
  if(/^((abre|abrir|muestra|muestrame|ver|necesito|quiero)( ver)? )?(la |el )?(ayuda|manual( de uso)?|guia( de uso)?)$/.test(q))return{h:'<p>Abrí la <b>Ayuda</b>: busca un tema o elígelo de la lista.</p>',m:'ayuda'};
  if(/^(en )?donde (esta|estan|queda|quedan|encuentro|veo)\b/.test(q)){const c=CL.find(x=>x[1].test(q));if(c){const s=PA[c[0]];return{h:`<p>${s.icon} <b>${X(s.title)}.</b> ${X(s.desc)}</p>`,a:[boton('🧭 Señálamelo en la pantalla','explorador:'+c[0])]};}}
  return null;}
 {const a0=PS79.antes;PS79.antes=t=>{const r=mia(t);if(r){if(r.m)setTimeout(()=>pon(r.m),900);return r;}return a0?a0(t):null;};}
-{const b=$('bps79');if(b)b.title='Psinapsis: pregúntale al dibujo, Explorador de funciones y Ayuda';}
+{const b=$('bps79');if(b)b.title='Psinapsis: pregúntale al dibujo, Explorador de funciones, Ayuda y Conversor de flujo';}
 root.GUIA182={abre,modo:()=>modo,paso:()=>paso};
 })(window);
