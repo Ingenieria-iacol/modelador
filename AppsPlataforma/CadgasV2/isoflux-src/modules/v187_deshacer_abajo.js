@@ -7,7 +7,7 @@
 const $=i=>document.getElementById(i),b=$('bu'),H=$('v14hud'),tb=$('tb');if(!b||!H||!tb)return;
 const css=document.createElement('style');css.textContent=`#v14hud #bu{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px!important;margin:0;font-size:12px!important;font-weight:600;white-space:nowrap;flex:none}#v14hud #bu svg{width:16px;height:16px;flex:none}
 #v14hud .sep187{width:1px;height:18px;background:var(--bd,#2b3a52);margin:0 3px;flex:none}body.ro #v14hud .sep187{display:none}/* la barra empieza en la esquina para no crecer hacia la caja de Psinapsis */@media(min-width:900px){#v14hud{left:12px!important}}@media(max-width:1340px){#v14hud #bu span{display:none}#v14hud #bu{padding:0 7px!important}}`;document.head.appendChild(css);
-const S=document.createElement('i');S.className='sep187';const puesto=document.createComment('bu'),antes=b.innerHTML,mq=matchMedia('(min-width:900px)');
+const S=document.createElement('i');S.className='sep187';const puesto=document.createComment('bu'),antes=b.innerHTML,mq=window.MOVIL?{matches:false,addEventListener(){}}:matchMedia('(min-width:900px)');
 const abajo='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span>';
 b.title='Deshacer el último cambio del dibujo (Ctrl+Z)';b.before(puesto);b.addEventListener('pointerdown',e=>{if(b.parentNode===H)e.stopPropagation();});
 /* arriba, el primer botón visible del grupo de la derecha es el que lleva la marca que lo alinea */
