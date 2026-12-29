@@ -2,7 +2,7 @@
    El dibujo realista respeta la posición de cada tubo, así que dos líneas trazadas por el mismo sitio se ven atravesadas.
    Este módulo las encuentra y dice cuánto falta separarlas. Solo avisa: no mueve ni guarda nada en el plano.
    Los avisos viven en Psinapsis (🧠), no sobre el lienzo: el botón lleva un contador, la lista está en «Avisos del dibujo» y se puede
-   preguntar por ellos. En el dibujo se marca solo el caso elegido, o todos si se enciende Vista › «Choques de tubos».
+   preguntar por ellos. En el dibujo se marca solo el caso elegido, o todos si se enciende Cálculo › «Choques de tubos».
    · Rojo: los tubos se atraviesan, están uno encima del otro, o la punta de uno llega al otro sin empalme.
    · Ámbar: no se tocan, pero queda menos espacio libre que el mínimo elegido (se recuerda en este navegador).
    Compara tubo contra tubo con su diámetro exterior. No revisa accesorios, equipos ni muros. */
@@ -133,7 +133,7 @@ const abrirLista=()=>{box.open=true;tablero();};
   const resp=()=>{ver();avisos();if(!CH.length)return{h:'<p class="ok">Revisé todos los tubos y ninguno se atraviesa ni queda a menos de '+n1(MIN)+' cm de otro.</p>'};
    return{h:`<p>Encontré <b>${frase()}</b>. ${CH.length>5?'Los más graves:':''}</p><ul>${CH.slice(0,5).map(li_).join('')}</ul><p class="u79">Lo mido entre tubos, por su diámetro exterior; no incluye accesorios, equipos ni muros.</p>`,a:[Q.btn('📍 Ir al primero',()=>CH[0]&&irA(CH[0])),Q.btn('📋 Ver la lista completa',abrirLista),Q.btn('Marcar todos en el dibujo',()=>alternar(true))]};};
   Q.regla('choques',/(choque|choca|atravies|se cruza|cruce|interferencia|superpuest|encima|colision|muy cerca)/,resp,1.28/* por debajo de «normas» (1,3) */);
-  Q.regla('piso',/(enterrad|bajo el piso|nivel del piso|cota del piso|bajo tierra|terreno)/,()=>({h:`<p>${E(piso().t)}.</p><p class="u79">Se ajusta en Parametrización ▸ Piso / terreno.</p>`}),1.1);
+  Q.regla('piso',/(enterrad|bajo el piso|nivel del piso|cota del piso|bajo tierra|terreno)/,()=>({h:`<p>${E(piso().t)}.</p><p class="u79">Se ajusta en Edición ▸ Piso / terreno.</p>`}),1.1);
   const respAb=()=>{fugas();avisos();if(!AB.length)return{h:'<p class="ok">No hay extremos abiertos: todas las puntas a las que llega el gas están tapadas o terminan en un equipo.</p>'};
    return{h:`<p>Hay <b>${nAb()}</b>: por ahí el gas saldría sin control${qAb()?' ('+qAb()+')':''}.</p><p>${AB.slice(0,12).map(x=>E(x.tag)).join(' · ')}${AB.length>12?` y ${AB.length-12} más`:''}</p><p class="u79">Pon un tapón, una brida ciega o el equipo que va en cada punta.</p>`,a:[Q.btn('📍 Ir al primero',()=>AB[0]&&irAb(AB[0].id)),Q.btn('📋 Ver todos',abrirLista)]};};
   Q.regla('abiertos',/(extremos? abiert|puntas? abiert|sin tapon|sin tapar|fuga|escap)/,respAb,1.28);
@@ -142,6 +142,6 @@ const abrirLista=()=>{box.open=true;tablero();};
   /* «¿qué debo mejorar?» también los menciona */
   const r=Q.reglas.find(x=>x.id==='revision');if(r){const f0=r.fn;r.fn=function(){const o=f0.apply(this,arguments);try{ver();fugas();if(o&&(CH.length||AB.length)&&S.nodes.length){o.h=o.h.replace('no encontré observaciones. La red cumple los límites configurados.','la red cumple los límites configurados.')+`<p><b>Avisos del dibujo</b>: ${propios()/* lo eléctrico ya viene en la revisión */}.</p>`;o.a=[...(o.a||[]),Q.btn('⚠ Ver los avisos',abrirLista)];}}catch(e){}return o;};}}}
 const API=root.CHOQUES={error:null,avisos,alternar,lista:()=>ver(),piso,irA:i=>CH[i]&&irA(CH[i]),consejo,ms:()=>ms_};
-try{const v=(root.ISO_VER||[]).find(x=>x.v==='44');if(v)v.c.push('Psinapsis (🧠) avisa qué tubos se atraviesan, están uno encima del otro o quedan muy cerca, y dice cuánto separarlos; también informa los extremos abiertos sin taponar, las conexiones eléctricas o de telemetría con error, el nivel del piso y los tramos enterrados. Vista › «Choques de tubos» los marca todos en el dibujo.');}catch(e){}
+try{const v=(root.ISO_VER||[]).find(x=>x.v==='44');if(v)v.c.push('Psinapsis (🧠) avisa qué tubos se atraviesan, están uno encima del otro o quedan muy cerca, y dice cuánto separarlos; también informa los extremos abiertos sin taponar, las conexiones eléctricas o de telemetría con error, el nivel del piso y los tramos enterrados. Cálculo › «Choques de tubos» los marca todos en el dibujo.');}catch(e){}
 try{draw();}catch(e){API.error=e.message;}
 })(window);
