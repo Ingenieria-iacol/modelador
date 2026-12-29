@@ -24,5 +24,5 @@ pivot=function(){let c;try{c=centro();const hay=(sel&&so())||(ms&&ms.length)||(t
   if(hay){const w=p0(),q=P(...w);if(w.every(isFinite)&&q[0]>=c.x0&&q[0]<=c.x1&&q[1]>=0&&q[1]<=c.H){mem=null;return w;}}
   if(mem&&mem.n===S.nodes&&mem.s===V.s){const q=P(...mem.w);if(Math.hypot(q[0]-c.x,q[1]-c.y)<.75)return mem.w;}
   const w=alCentro(cercano(c),c);if(!w.every(isFinite))return p0();mem={w,s:V.s,n:S.nodes};return w;}catch(e){API.error=e.message;return p0();}};
-const API=root.GIRO181={error:null,centro};
+const API=root.GIRO181={error:null,centro,/* punto del dibujo en el centro c de otra vista (visor de Psinapsis) */punto:c=>{const w=alCentro(cercano(c),c);return w.every(isFinite)?w:null;}};
 })(window);

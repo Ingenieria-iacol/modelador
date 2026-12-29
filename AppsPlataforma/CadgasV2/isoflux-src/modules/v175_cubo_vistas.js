@@ -69,9 +69,10 @@ function dibuja(fz){if(!ON||!box.clientWidth)return;const B=base(),dp=Math.min(3
  /* norte: encima del aro, solo si el cubo no lo tapa */
  const n=p([0,Y,-1.94]);if(plano>.12&&!VIS.some(v=>dentro(n,v.q))){x.font=`700 ${10.5*dp}px Inter,Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=3*dp;x.strokeStyle='rgba(5,10,18,.85)';x.strokeText('N',n[0],n[1]);x.fillStyle='#ffb36b';x.fillText('N',n[0],n[1]);}}
 const dentro=(a,q)=>{let s=0;for(let i=0;i<q.length;i++){const b=q[i],d=q[(i+1)%q.length],k=(d[0]-b[0])*(a[1]-b[1])-(d[1]-b[1])*(a[0]-b[0]);if(k){if(s&&Math.sign(k)!==s)return false;s=Math.sign(k);}}return true;};
-const zona=e=>{const r=c.getBoundingClientRect(),k=U/r.width,a=[(e.clientX-r.left)*k,(e.clientY-r.top)*k];
+const zona=e=>{const r=c.getBoundingClientRect(),k=U/r.width;return zonaEn([(e.clientX-r.left)*k,(e.clientY-r.top)*k],e.pointerType);};
+const zonaEn=(a,tp)=>{
  /* las aristas y esquinas son angostas: con dedo o cerca del borde se les da un poco de ventaja */
- let m=null,dm=(e.pointerType==='touch'?.24:.13)*S0;for(const v of VIS)if(v.z.n>1){if(dentro(a,v.q))return v.z;const o=v.q.reduce((s,b)=>[s[0]+b[0]/v.q.length,s[1]+b[1]/v.q.length],[0,0]),d=Math.hypot(a[0]-o[0],a[1]-o[1]);if(v.z.n===3&&d<dm){dm=d;m=v.z;}}
+ let m=null,dm=(tp==='touch'?.24:.13)*S0;for(const v of VIS)if(v.z.n>1){if(dentro(a,v.q))return v.z;const o=v.q.reduce((s,b)=>[s[0]+b[0]/v.q.length,s[1]+b[1]/v.q.length],[0,0]),d=Math.hypot(a[0]-o[0],a[1]-o[1]);if(v.z.n===3&&d<dm){dm=d;m=v.z;}}
  if(m)return m;const f=VIS.find(v=>dentro(a,v.q));return f?f.z:null;};
 
 /* ───── mover la vista ───── */
@@ -95,7 +96,9 @@ const cv0=document.getElementById('cv');if(cv0)cv0.addEventListener('pointerdown
 /* siempre a la izquierda de la barra de herramientas, que se corre cuando se abre el panel de propiedades */
 const zb=document.getElementById('v14z');let dx=-1;function lugar(){if(!ON)return;const r=zb&&zb.offsetWidth?zb.getBoundingClientRect():null,d=r?Math.round(cw.getBoundingClientRect().right-r.left+10):10;if(d!==dx){dx=d;box.style.right=d+'px';}}
 setInterval(()=>{if(!document.hidden)lugar();},600);
-const API=root.CUBO175={error:null,on:()=>ON,set(v){ON=!!v;try{localStorage.setItem('iso_cubo',ON?'1':'0');}catch(e){}box.hidden=!ON;dibuja(true);try{HUDBAR131.refresh();}catch(e){}},ir,vista,zonas:()=>VIS.map(v=>({D:v.z.D,q:v.q.map(a=>[a[0]*c.clientWidth/U,a[1]*c.clientWidth/U])}))};
+/* el mismo cubo para otra vista (visor de Psinapsis): se dibuja con ese giro, se copia y se repone. u,v de 0 a 1: zona tocada */
+function otra(y,p,f){const a=yaw,b=pit,s=sobre;try{yaw=y;pit=p;sobre=null;dibuja(true);return f();}finally{yaw=a;pit=b;sobre=s;dibuja(true);}}
+const API=root.CUBO175={error:null,copia:(q,y,p)=>{if(ON)otra(y,p,()=>{if(q.width!==U)q.width=q.height=U;const o=q.getContext('2d');o.clearRect(0,0,U,U);o.drawImage(c,0,0);});},toca:(u,v,y,p,tp)=>otra(y,p,()=>{const z=zonaEn([u*U,v*U],tp);return z&&vista(z.D);}),on:()=>ON,set(v){ON=!!v;try{localStorage.setItem('iso_cubo',ON?'1':'0');}catch(e){}box.hidden=!ON;dibuja(true);try{HUDBAR131.refresh();}catch(e){}},ir,vista,zonas:()=>VIS.map(v=>({D:v.z.D,q:v.q.map(a=>[a[0]*c.clientWidth/U,a[1]*c.clientWidth/U])}))};
 box.hidden=!ON;const d0=draw;draw=function(){const r=d0.apply(this,arguments);if(ON&&!snapF&&!(window.SOFIA180&&SOFIA180.dentro))try{lugar();dibuja();}catch(e){API.error=e.message;}return r;};
 addEventListener('resize',()=>dibuja(true));try{dibuja(true);HUDBAR131.refresh();}catch(e){API.error=e.message;}
 })(window);
