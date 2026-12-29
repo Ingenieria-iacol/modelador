@@ -139,12 +139,15 @@ window.EQDESP=(e,gas)=>{if(VIEJO)return null;const n=EQP.limpio(e.nombre),z=EQP.
 
 /* ---------- encabezado: la misma pieza 3D del dibujo ---------- */
 const IC=new Map();
-function pieza3d(o,k){
- if(!R3.on||!R3.iniciar())return'';let t,sp={},mat,dia=o.dia,op={est:o.est,eq:o.eq};
+/* qué pieza 3D le corresponde a un elemento del plano: la usan la imagen del encabezado y el visor del panel (v177) */
+function queEs(o,k){let t,sp={},mat,dia=o.dia,op={est:o.est,eq:o.eq};
  if(k==='p'){t='tubo';mat=o.mat;}
  else{const r=res(o);mat=r.p?r.p.mat:o.mat;if(r.p)dia=r.p.dia;t=o.type;sp=Object.assign({},o.sp);
   if(t==='te'){const L=ADJ(o.id);if(L.length<2)t='tubo';else if(L.length>2)t='te';else{const v=L.map(p=>{const q=N(p.a===o.id?p.b:p.a);return dirv(o,q);}),c=v[0][0]*v[1][0]+v[0][1]*v[1][1]+v[0][2]*v[1][2];t=c<-.97?'tubo':'codo';}}}
- op.dia=dia;const q=[t,mat,dia,R3.gas&&R3.gas(),o.est,o.type==='consumo'&&o.eq?JSON.stringify([o.eq.nombre,(R3.equipo(o.eq)||{}).k]):'',k==='p'?o.union:'',...['tipo','cuerpo','conx','con','rosca','cabeza','conf','ext','prot','act','opso','zona','tapa','dp','func','estado','ncil'].map(x=>sp[x])].join('|');
+ op.dia=dia;return{t,sp,mat,op};}
+window.QUEES170=queEs;
+function pieza3d(o,k){
+ if(!R3.on||!R3.iniciar())return'';const{t,sp,mat,op}=queEs(o,k),dia=op.dia,q=[t,mat,dia,R3.gas&&R3.gas(),o.est,o.type==='consumo'&&o.eq?JSON.stringify([o.eq.nombre,(R3.equipo(o.eq)||{}).k]):'',k==='p'?o.union:'',...['tipo','cuerpo','conx','con','rosca','cabeza','conf','ext','prot','act','opso','zona','tapa','dp','func','estado','ncil'].map(x=>sp[x])].join('|');
  if(!IC.has(q)){let u='';try{const c=R3.icono(t,sp,mat,150,104,op);u=c?c.toDataURL():'';}catch(e){}if(IC.size>300)IC.clear();IC.set(q,u);}
  const u=IC.get(q);return u?`<img class="p170" src="${u}" width="150" height="104" alt="">`:'';}
 if(window.ELEMICO){const f=ELEMICO.svgFor,g=ELEMICO.nombre;
