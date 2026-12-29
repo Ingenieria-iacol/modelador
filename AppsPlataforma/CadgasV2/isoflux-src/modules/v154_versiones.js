@@ -30,7 +30,7 @@
  function savedShot(v){try{return localStorage.getItem(shotKey(v))||'';}catch(e){return '';}}
  /* V44.7 · captura real del cambio que describe cada versión (la 30.0 en adelante, y algunas anteriores, no traían imagen).
     Toda versión nueva agrega aquí la suya: isoflux-img/ver_<versión>.jpg, 800×500, y su ficha en v185. */
- const REAL={"45.0":"isoflux-img/ver_45.0.jpg",
+ const REAL={"45.1":"isoflux-img/ver_45.1.jpg",
  "44.9":"isoflux-img/ver_44.9.jpg",
  "44.8":"isoflux-img/ver_44.8.jpg",
  "44.7":"isoflux-img/ver_44.7.jpg",
@@ -203,7 +203,7 @@
   }).join('');
  }
 
- /* V45.0 · ficha técnica (v185): descripción, modo de uso y valor; el detalle original queda plegado. Sin ficha se muestra la lista de siempre */
+ /* V45.1 · ficha técnica (v185): descripción, modo de uso y valor; el detalle original queda plegado. Sin ficha se muestra la lista de siempre */
  function ficha(x){return(window.REG185||{})[x.v];}
  function tit(x){const r=ficha(x);return r?r[0]:x.t;}
  function cuerpo(x){const r=ficha(x),l=`<ul>${(x.c||[]).map(c=>`<li>${E(c)}</li>`).join('')}</ul>`;if(!r)return l;

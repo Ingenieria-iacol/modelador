@@ -1,4 +1,4 @@
-/* v186 · Modo en vivo de Psinapsis (V45.0)
+/* v186 · Modo en vivo de Psinapsis (V45.1)
    Como en las transmisiones de las redes: la conversación pasa sobre el video de Sofía y su columna queda libre para el dibujo. Al iterar,
    ese puesto lo toma el panel de la simulación (el mismo #simp de siempre, con sus mismos botones) y el flujo se mueve en el visor.
    Solo cambia de lugar lo que ya existe: no toca el cálculo ni la iteración, y al salir todo vuelve a donde estaba.
