@@ -34,7 +34,7 @@ bpr.onclick=()=>{const v=!bpr.classList.contains('on'),o=ojo();if(o&&o.classList
 const V14=k=>Q(`.accs [data-v14="${k}"]`);
 const MAPA=[
 {id:'arc',ic:'📁',t:'Archivo',tip:'Datos del proyecto, abrir, guardar e importar',G:[
- ['📁 Datos del proyecto',[I('bpj')]],
+ ['📁 Datos del proyecto',[I('bpj'),I('bmap188')]],
  ['☁️ Proyecto del SGC',['bsg_sv','bsg_ab','bsg_as','bsg_vs','bsg_pd'].map(I)],
  ['💾 En este equipo',['bnw','bc','bs','bs2','brec_auto'].map(I)],
  ['📥 Importar',[I('bdx_in'),mini('⬇ Plantilla de datos','Plantilla de Excel para «Cargar datos»','Plantilla de datos de carga','xlsx'),I('bma85')]]]},
@@ -75,7 +75,7 @@ const MAPA=[
   doc('Visor de solo lectura','Para que el cliente consulte sin editar.',[['html','Compartir solo lectura']])],1],
  ['📊 Datos',[
   doc('Datos de carga','Consumos del proyecto.',[['csv','Datos de carga']]),
-  doc('Red dibujada','Tramos y nodos.',[['csv','Red dibujada']]),
+  doc('Red dibujada','Tramos y nodos.',[['csv','Red dibujada']]),I('bkml188'),
   doc('Capacidad de ERM','Presiones, capacidad, apertura y estado.',[['csv','Capacidad de ERM · iteraciones']]),
   doc('Precios históricos','Precios unitarios con mediana, mínimo, máximo y fuente.',[['xlsx','Base de precios histórica']])],1],
  ['🎬 Presentación y video',null,acc(/Presentación, recorrido y video/)]]}];
