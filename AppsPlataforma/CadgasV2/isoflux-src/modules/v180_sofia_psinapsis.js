@@ -39,7 +39,7 @@ const bl=document.createElement('button');bl.id='la180';bl.type='button';$('ps79
 try{G=JSON.parse(lee('iso_ps183g','null'));}catch(e){}
 
 /* ---------- columna ---------- */
-const cabe=()=>innerWidth>=900,/* mientras el Explorador señala algo en la pantalla, la ventana se hace a un lado para no taparlo */efe=()=>MODO==='sala'&&document.body.classList.contains('ex182')?'lado':MODO,puesta=()=>MODO!=='flota'&&cabe()&&box.classList.contains('open')&&!box.classList.contains('oculto')&&!document.body.classList.contains('fs50');
+const cabe=()=>innerWidth>=900&&!window.MOVIL,/* mientras el Explorador señala algo en la pantalla, la ventana se hace a un lado para no taparlo */efe=()=>MODO==='sala'&&document.body.classList.contains('ex182')?'lado':MODO,puesta=()=>MODO!=='flota'&&cabe()&&box.classList.contains('open')&&!box.classList.contains('oculto')&&!document.body.classList.contains('fs50');
 const ancho=()=>Math.round(Math.max(320,Math.min(AN||innerWidth*.3,innerWidth*.5,760)));
 let av='';
 function acomoda(){const p=puesta(),sa=p&&efe()==='sala',w=p&&!sa?ancho():0;if(sa)mide();const f=p+'|'+sa+'|'+w;bl.textContent=MODO==='sala'?'📌':'🗗';bl.title=MODO==='sala'?'Poner a un lado, sin tapar el dibujo':'Volver a la ventana grande';bl.setAttribute('aria-label',bl.title);if(f===av){if(sa)repinta();return;}av=f;
