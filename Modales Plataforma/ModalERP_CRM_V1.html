@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script src="/AppsPlataforma/_kit/entalpia-acceso.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entalpia | ERP & CRM Cloud</title>
@@ -306,7 +306,7 @@
                 users.push({ 
                     uid: 'admin_001', 
                     email: ADMIN_EMAIL, 
-                    password: '1204', // Contraseña para modo local
+                    password: null, // La define el administrador en su primer ingreso en este navegador
                     role: 'admin',
                     expiryDate: expiry
                 });
@@ -397,6 +397,8 @@
             if (isLocalMode) {
                 // Auth Local Simulada
                 const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                const nuevo = users.find(u => u.email === email && u.password === null);
+                if (nuevo && pass.length >= 8) { nuevo.password = pass; localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
                 const user = users.find(u => u.email === email && u.password === pass);
                 if (user) {
                     sessionStorage.setItem('entalpia_user', JSON.stringify(user));

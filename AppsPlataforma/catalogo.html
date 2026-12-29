@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script src="/AppsPlataforma/_kit/entalpia-acceso.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Entalpia | Hub de Ingeniería</title>
@@ -378,7 +378,7 @@ function instalarApp() {
 }
 function cerrarInstallModal() { installModal.style.display = 'none'; safeSetItem('app_install_dismissed', 'true'); }
 
-function limpiarSesion() { try { localStorage.removeItem('sofia_session'); } catch (e) {} }
+function limpiarSesion() { try { ['sofia_session', 'entalpiaSesion', 'entalpiaVerificada', 'isoflux_ses'].forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem('entalpiaSesion'); } catch (e) {} }
 function mostrarRecientesScroll() {
   const r = $('row-recientes');
   if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });

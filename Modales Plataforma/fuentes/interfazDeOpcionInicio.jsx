@@ -7,13 +7,22 @@
              mismas reglas: 1ª validación (correo + clave) y, si la cuenta la
              requiere, 2ª validación (clave de seguridad).
            - La clave nunca se guarda: solo viaja al servidor al pulsar "Iniciar".
-           - La sesión vive solo en esta pestaña (sessionStorage) y se cierra
-             a las 2 h de inactividad.
+           - La sesión se comparte entre las pestañas de este navegador y vence
+             a las 2 h de inactividad (ver _kit/entalpia-acceso.js).
            ===================================================================== */
         const API = 'https://script.google.com/macros/s/AKfycbzPsHZ7TjSHExWu3dEboPC1_WXl5KMfisX3DKo4SOtQM2PYa66HF7ba0Ary8eET5N08/exec';
         const PORTAL = 'ModalPortalProyectosClaude.html';
         const DESTINO = '../AppsPlataforma/catalogo.html';
-        const DESTINOS_ESPECIALES = { 'comservicios@gmail.com': '../comservicios/interfaz_colgas.html' };
+        // Página a la que se vuelve después de ingresar (?volver=/ruta): solo se aceptan rutas de este mismo sitio.
+const VOLVER = (() => {
+  try {
+    const v = new URLSearchParams(location.search).get('volver');
+    if (!v) return '';
+    const u = new URL(v, location.origin);
+    return u.origin === location.origin && !/interfazDeOpcionInicio/.test(u.pathname) ? u.pathname + u.search + u.hash : '';
+  } catch (e) { return ''; }
+})();
+const DESTINOS_ESPECIALES = { 'comservicios@gmail.com': '../comservicios/interfaz_colgas.html' };
         const CLAVE_SESION = 'entalpiaSesion';
         const CLAVE_CORREO = 'entalpiaCorreoRecordado';
         const MAX_INTENTOS = 5;          // intentos fallidos antes de la pausa
@@ -119,7 +128,7 @@
                     history.replaceState(null, null, ' ');
                 }
                 // Siempre se exige digitar la clave: se descarta cualquier sesión previa.
-                guardar(CLAVE_SESION, null);
+                guardar(CLAVE_SESION, null); guardar(CLAVE_SESION, null, localStorage);
                 try { localStorage.removeItem('mockSessionUser'); localStorage.removeItem('lastActivity'); } catch (e) {}
             }, []);
 
@@ -146,12 +155,12 @@
                     inicio: Date.now(),
                     ultimaActividad: Date.now()
                 };
-                guardar(CLAVE_SESION, u);
+                guardar(CLAVE_SESION, u); guardar(CLAVE_SESION, u, localStorage); // compartida entre pestañas
                 guardar(CLAVE_CORREO, recordar ? u.email : null, localStorage);
                 setPassword(''); setClave2('');
                 setUsuario(u);
                 setPaso(3);
-                setTimeout(() => { window.location.href = DESTINOS_ESPECIALES[u.email] || DESTINO; }, 1100);
+                setTimeout(() => { window.location.href = VOLVER || DESTINOS_ESPECIALES[u.email] || DESTINO; }, 1100);
             };
 
             const handleLogin = async (e) => {

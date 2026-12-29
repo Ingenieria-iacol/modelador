@@ -106,6 +106,15 @@ const { useState, useEffect, useRef } = React;
 const API = "https://script.google.com/macros/s/AKfycbzPsHZ7TjSHExWu3dEboPC1_WXl5KMfisX3DKo4SOtQM2PYa66HF7ba0Ary8eET5N08/exec";
 const PORTAL = "ModalPortalProyectosClaude.html";
 const DESTINO = "../AppsPlataforma/catalogo.html";
+// Página a la que se vuelve después de ingresar (?volver=/ruta): solo se aceptan rutas de este mismo sitio.
+const VOLVER = (() => {
+  try {
+    const v = new URLSearchParams(location.search).get('volver');
+    if (!v) return '';
+    const u = new URL(v, location.origin);
+    return u.origin === location.origin && !/interfazDeOpcionInicio/.test(u.pathname) ? u.pathname + u.search + u.hash : '';
+  } catch (e) { return ''; }
+})();
 const DESTINOS_ESPECIALES = { "comservicios@gmail.com": "../comservicios/interfaz_colgas.html" };
 const CLAVE_SESION = "entalpiaSesion";
 const CLAVE_CORREO = "entalpiaCorreoRecordado";
@@ -215,7 +224,7 @@ const LoginApp = () => {
       setSessionMessage("Tu sesi\xF3n ha expirado por inactividad (2h).");
       history.replaceState(null, null, " ");
     }
-    guardar(CLAVE_SESION, null);
+    guardar(CLAVE_SESION, null); guardar(CLAVE_SESION, null, localStorage);
     try {
       localStorage.removeItem("mockSessionUser");
       localStorage.removeItem("lastActivity");
@@ -245,14 +254,14 @@ const LoginApp = () => {
       inicio: Date.now(),
       ultimaActividad: Date.now()
     };
-    guardar(CLAVE_SESION, u);
+    guardar(CLAVE_SESION, u); guardar(CLAVE_SESION, u, localStorage); // compartida entre pestañas
     guardar(CLAVE_CORREO, recordar ? u.email : null, localStorage);
     setPassword("");
     setClave2("");
     setUsuario(u);
     setPaso(3);
     setTimeout(() => {
-      window.location.href = DESTINOS_ESPECIALES[u.email] || DESTINO;
+      window.location.href = VOLVER || DESTINOS_ESPECIALES[u.email] || DESTINO;
     }, 1100);
   };
   const handleLogin = async (e) => {
