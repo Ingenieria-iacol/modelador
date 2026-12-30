@@ -172,49 +172,6 @@
   "css": ""
  },
  {
-  "id": "renouard",
-  "archivo": "AppsPlataforma/Modelador Renoaurd-V_Pro.html",
-  "app": "Modelador Renouard",
-  "sub": "Redes de baja presión por tramos · ruta crítica",
-  "ver": "2.0",
-  "norma": "Renouard lineal",
-  "informe": "Diseño de red de gas — método de Renouard",
-  "oscuro": true,
-  "pdf": false,
-  "css": "@media screen{.card{background-color:var(--ek-pn)!important;border:1px solid var(--ek-bd)}table th{background-color:#141c28!important;color:var(--ek-mu)!important}table th,table td{border-bottom-color:#1d2734!important}.input-header{background-color:#13253f!important;color:#7cbcff!important}.calc-header{background-color:#12301f!important;color:#6ee7a8!important}.input-cell,.calc-cell{background-color:transparent!important}.image-container,#file-drop-area{background-color:#10151d!important;border-color:var(--ek-bd)!important}.input-field[readonly]{background-color:#111823!important}.btn-primary{background-color:var(--ek-ac)}.btn-primary:hover{background-color:#2672c7}}#toast-message{top:calc(var(--ek-hdr) + 10px)!important}.modal{top:var(--ek-hdr)!important;bottom:var(--ek-ftr)!important;height:auto!important}.modal>div{max-height:100%;overflow-y:auto}"
- },
- {
-  "id": "mueller",
-  "archivo": "AppsPlataforma/Modelador Mueller V_Pro (1211).html",
-  "app": "Modelador Mueller",
-  "sub": "Simulación de redes ramificadas",
-  "ver": "2.2",
-  "informe": "Simulación de red de gas — Modelador Mueller",
-  "oscuro": false,
-  "pdf": false,
-  "css": ""
- },
- {
-  "id": "cad-mueller-renouard",
-  "archivo": "AppsPlataforma/app_cad_muellerenouard_v1_pro.html",
-  "app": "Ingeniero CAD Pro",
-  "sub": "Isométricos de redes de gas · despiece",
-  "ver": "2.0",
-  "informe": "Plano isométrico de red de gas",
-  "oscuro": false,
-  "css": ""
- },
- {
-  "id": "cad-modela-mueller",
-  "archivo": "AppsPlataforma/app_cad_modela_mueller.html",
-  "app": "Ingeniero CAD",
-  "sub": "Isométricos de redes de gas · despiece",
-  "ver": "2.0",
-  "informe": "Plano isométrico de red de gas",
-  "oscuro": false,
-  "css": ""
- },
- {
   "id": "calibrador",
   "archivo": "AppsPlataforma/appcalibradorcombustion.html",
   "app": "ThermoTrainer",
@@ -223,26 +180,5 @@
   "oscuro": false,
   "pdf": false,
   "css": ".modal-backdrop{top:var(--ek-hdr)!important;bottom:var(--ek-ftr)!important}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:2px}"
- },
- {
-  "id": "planner",
-  "archivo": "AppsPlataforma/app_entalpiaplaner.html",
-  "app": "Entalpía Planner",
-  "sub": "Planificador de espacios y ubicación de artefactos",
-  "ver": "2.0",
-  "informe": "Plano de espacios",
-  "oscuro": false,
-  "css": ""
- },
- {
-  "id": "isocad",
-  "archivo": "AppsPlataforma/AppIsocad/index.html",
-  "app": "CAD Gas Isométrico",
-  "sub": "Dibujo isométrico con cálculo por tramo",
-  "ver": "8.1",
-  "informe": "Memoria técnica y de cálculo",
-  "oscuro": false,
-  "raiz": "../../",
-  "css": "body{height:100vh!important}"
  }
 ]

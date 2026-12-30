@@ -15,7 +15,6 @@ PSIN = "../Modales Plataforma/modal_network.html"
 COLECTOR = "../Modales Plataforma/ColectorCampo.html"
 TANQ = "../CursosPlataforma/CursoCapacitacionSeguridadTanquesGLP_V_Libre.html"
 CALIB = "../AppsPlataforma/appcalibradorcombustion.html"
-PLANNER = "../AppsPlataforma/app_entalpiaplaner.html"
 # Referencias externas (abren en una pestaña nueva)
 REGO = "https://www.regoproducts.com/content/dam/pes/field_topics/Field_Topic_2022-08_Determining_Propane_Vapor_Capacity.pdf"
 PAPER = "https://sciforum.net/paper/20994"
@@ -369,8 +368,8 @@ plan = {
                "Secuencia de arranque y parada; prueba funcional de la protección contra arrastre de líquido y del corte por falla de llama",
                "Mantenimiento: purga de residuos pesados, nivel y anticongelante del baño, limpieza del quemador, revisión de alivios",
                "Plan de mantenimiento y cronograma de actividades"],
-     "practica": "Redacta el procedimiento de arranque, parada y mantenimiento de la estación de tu proyecto y cárgalo como cronograma en el planificador ENTALPIA.",
-     "herramientas": [H("ENTALPIA Planner", PLANNER), H("Calibrador de combustión", CALIB)]},
+     "practica": "Redacta el procedimiento de arranque, parada y mantenimiento de la estación de tu proyecto y cárgalo como cronograma en Isoflux ▸ Operación.",
+     "herramientas": [H("Isoflux · Operación", ISO), H("Calibrador de combustión", CALIB)]},
     {"codigo": "VAP-162", "nombre": "Diagnóstico de fallas y monitoreo", "horas": 10,
      "temas": ["Fallas típicas: escarcha en el tanque, baja presión en pico, arrastre de líquido, recondensación, disparos de alivio",
                "Fricciones de campo: hidrocarburos pesados (filtro obligatorio con GLP de calidad variable), transitorios eléctricos en electrónica de estado sólido y viento que apaga el piloto y agota la batería del reencendido",

@@ -490,15 +490,11 @@ var PLAN = {
       "Longitud equivalente por accesorios: Leq = L·(1 + e/100)",
       "Conversión de unidades de presión, caudal, potencia y velocidad"
      ],
-     "practica": "Resuelve los mismos tramos con Renouard y Mueller en los modeladores especializados y compara con Isoflux; justifica la ecuación aplicable.",
+     "practica": "Resuelve los mismos tramos con Renouard y Mueller en Isoflux ▸ 📐 Ecuaciones de flujo y compara los resultados; justifica la ecuación aplicable.",
      "herramientas": [
       {
-       "nombre": "Modelador Mueller",
-       "url": "../AppsPlataforma/Modelador Mueller V_Pro (1211).html"
-      },
-      {
-       "nombre": "Modelador Renouard",
-       "url": "../AppsPlataforma/Modelador Renoaurd-V_Pro.html"
+       "nombre": "Isoflux · 📐 Ecuaciones de flujo",
+       "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
       },
       {
        "nombre": "Convertidor universal",
@@ -943,17 +939,13 @@ var PLAN = {
       "«Generar desde el dibujo»: horas-hombre por unidad; duración = h-h ÷ (8 h × cuadrillas)",
       "Plan SST: permisos, EPP, matriz de peligros GTC 45 y ATS",
       "Fichas de trabajo y cronograma de mantenimiento",
-      "ENTALPIA Planner y sincronización con el SGC"
+      "Sincronización con el SGC"
      ],
      "practica": "Genera el plan de obra y el Plan SST del proyecto del M4 con dos cuadrillas y exporta a PDF y Excel.",
      "herramientas": [
       {
        "nombre": "Isoflux · Operación",
        "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
-      },
-      {
-       "nombre": "ENTALPIA Planner",
-       "url": "../AppsPlataforma/app_entalpiaplaner.html"
       }
      ]
     },

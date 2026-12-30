@@ -215,7 +215,7 @@ var PLAN_C = {
       "Cómo usar el aula de Google Classroom, las cohortes y la bitácora técnica",
       "Qué es una memoria de cálculo y por qué vive en un proyecto del SGC"
      ],
-     "practica": "Recorre la plataforma y abre Isoflux, el Modelador Renouard y el Convertidor universal. Publica en el tablón qué tipo de red diseñas o diseñarás en tu trabajo.",
+     "practica": "Recorre la plataforma y abre Isoflux y el Convertidor universal. Publica en el tablón qué tipo de red diseñas o diseñarás en tu trabajo.",
      "herramientas": [
       {
        "nombre": "Portal ENTALPIA",
@@ -665,19 +665,11 @@ var PLAN_C = {
       "NFPA 54 / IFGC de baja presión: la ecuación de las tablas de capacidad (Cr = 0,6094 GN · 1,2462 GLP)",
       "Cuál es más conservadora y por qué: comparación en un mismo tramo"
      ],
-     "practica": "Resuelve una instalación interna de 6 tramos con las 4 ecuaciones lineales (Isoflux ▸ 📐 Ecuaciones de flujo) y con el Modelador Renouard; ordena los resultados de la más a la menos conservadora y explica la diferencia.",
+     "practica": "Resuelve una instalación interna de 6 tramos con las 4 ecuaciones lineales (Isoflux ▸ 📐 Ecuaciones de flujo); ordena los resultados de la más a la menos conservadora y explica la diferencia.",
      "herramientas": [
       {
        "nombre": "Isoflux · 📐 Ecuaciones de flujo",
        "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
-      },
-      {
-       "nombre": "Modelador Renouard",
-       "url": "../AppsPlataforma/Modelador Renoaurd-V_Pro.html"
-      },
-      {
-       "nombre": "Modelador Mueller",
-       "url": "../AppsPlataforma/Modelador Mueller V_Pro (1211).html"
       },
       {
        "nombre": "Atlas de ecuaciones del programa",
@@ -702,14 +694,6 @@ var PLAN_C = {
       {
        "nombre": "Isoflux · 📐 Ecuaciones de flujo",
        "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
-      },
-      {
-       "nombre": "Modelador Renouard",
-       "url": "../AppsPlataforma/Modelador Renoaurd-V_Pro.html"
-      },
-      {
-       "nombre": "Modelador Mueller",
-       "url": "../AppsPlataforma/Modelador Mueller V_Pro (1211).html"
       },
       {
        "nombre": "Atlas de ecuaciones del programa",
@@ -861,14 +845,6 @@ var PLAN_C = {
       {
        "nombre": "Isoflux",
        "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
-      },
-      {
-       "nombre": "Modelador Renouard",
-       "url": "../AppsPlataforma/Modelador Renoaurd-V_Pro.html"
-      },
-      {
-       "nombre": "Modelador Mueller",
-       "url": "../AppsPlataforma/Modelador Mueller V_Pro (1211).html"
       }
      ]
     },

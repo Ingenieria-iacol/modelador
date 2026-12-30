@@ -1232,11 +1232,11 @@ var PLAN_C = {
       "Mantenimiento: purga de residuos pesados, nivel y anticongelante del baño, limpieza del quemador, revisión de alivios",
       "Plan de mantenimiento y cronograma de actividades"
      ],
-     "practica": "Redacta el procedimiento de arranque, parada y mantenimiento de la estación de tu proyecto y cárgalo como cronograma en el planificador ENTALPIA.",
+     "practica": "Redacta el procedimiento de arranque, parada y mantenimiento de la estación de tu proyecto y cárgalo como cronograma en Isoflux ▸ Operación.",
      "herramientas": [
       {
-       "nombre": "ENTALPIA Planner",
-       "url": "../AppsPlataforma/app_entalpiaplaner.html"
+       "nombre": "Isoflux · Operación",
+       "url": "../AppsPlataforma/CadgasV2/Isoflux_V18_Entalpia_Lab (1).html"
       },
       {
        "nombre": "Calibrador de combustión",
