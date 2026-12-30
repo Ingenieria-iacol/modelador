@@ -10,28 +10,10 @@
         const Svg = ({ size = 20, children }) => (
             <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
         );
-        const IconScan = ({ size }) => <Svg size={size}><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></Svg>;
-        const IconVideo = ({ size }) => <Svg size={size}><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 5.5-3.5v10L16 13.5"/></Svg>;
-        const IconSpeaker = ({ size }) => <Svg size={size}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></Svg>;
-        const IconInvoice = ({ size }) => <Svg size={size}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></Svg>;
-        const IconChat = ({ size }) => <Svg size={size}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></Svg>;
-        const IconClipboard = ({ size }) => <Svg size={size}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><polyline points="9 14 11 16 15 12"/></Svg>;
-        const IconExternal = ({ size }) => <Svg size={size}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></Svg>;
         const IconClock = ({ size }) => <Svg size={size}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></Svg>;
         const IconCalc = ({ size }) => <Svg size={size}><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></Svg>;
         const IconGraph = ({ size }) => <Svg size={size}><path d="M3 3v18h18"/><path d="M7 15c2-8 4-8 6-2s4 4 6-5"/></Svg>;
         const IconNote = ({ size }) => <Svg size={size}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></Svg>;
-        const IconWind = ({ size }) => <Svg size={size}><path d="M9.6 4.6A2 2 0 1 1 11 8H2" /><path d="M12.6 19.4A2 2 0 1 0 14 16H2" /><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2" /></Svg>;
-        const IconSwap = ({ size }) => <Svg size={size}><path d="m17 3 4 4-4 4" /><path d="M3 7h18" /><path d="m7 21-4-4 4-4" /><path d="M21 17H3" /></Svg>;
-        const IconTank = ({ size }) => <Svg size={size}><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V4h6v3" /><line x1="5" y1="14" x2="19" y2="14" /></Svg>;
-        const IconBooks = ({ size }) => <Svg size={size}><path d="M4 4h4v16H4z" /><path d="M8 4h4v16H8z" /><path d="m13.5 5.2 3.9-1 4.1 15-3.9 1z" /></Svg>;
-        const IconMountain = ({ size }) => <Svg size={size}><path d="m3 20 6-11 4 7 2.5-4L21 20z" /><circle cx="17" cy="6" r="2" /></Svg>;
-        const IconDuct = ({ size }) => <Svg size={size}><path d="M9 21V9a4 4 0 0 1 4-4h7" /><path d="M15 21V12a1 1 0 0 1 1-1h4" /><line x1="6" y1="21" x2="18" y2="21" /><line x1="20" y1="3" x2="20" y2="13" /></Svg>;
-        const IconShield = ({ size }) => <Svg size={size}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></Svg>;
-        const IconPin = ({ size }) => <Svg size={size}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></Svg>;
-        const IconShaft = ({ size }) => <Svg size={size}><rect x="3" y="3" width="18" height="18" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="m3 3 6 6M21 3l-6 6M3 21l6-6M21 21l-6-6" /></Svg>;
-        const IconPlan = ({ size }) => <Svg size={size}><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M3 12h7M14 12h7M12 3v5M12 16v5" /></Svg>;
-        const IconRoom = ({ size }) => <Svg size={size}><path d="M3 21V9l9-6 9 6v12z" /><path d="M9 21v-7h6v7" /></Svg>;
         const IconCheck = ({ size = 16 }) => <Svg size={size}><polyline points="20 6 9 17 4 12"/></Svg>;
         const IconTrash = ({ size = 16 }) => <Svg size={size}><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></Svg>;
         const IconPlus = ({ size = 18 }) => <Svg size={size}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></Svg>;
@@ -614,6 +596,175 @@
         };
 
         // --- APP PRINCIPAL ---
+        // --- EQUIPOS DE LA GALERÍA (dibujos SVG, lienzo 320×230, piso en y=212) ---
+        const DEFS = (() => {
+            const g = (id, c, h) => `<linearGradient id="${id}" x1="0" y1="0" x2="${h ? 1 : 0}" y2="${h ? 0 : 1}">${c.map((k, i) => `<stop offset="${i / (c.length - 1)}" stop-color="${k}"/>`).join('')}</linearGradient>`;
+            return g('eGr', ['#4a5a70', '#2b3747', '#161f2c']) + g('eAc', ['#eef4fb', '#b4c4d6', '#7288a2']) + g('eAm', ['#ffd672', '#f2a51d', '#b06f06'])
+                + g('eAz', ['#8dbbf0', '#3f74b4', '#1d4375']) + g('eRo', ['#ff9a86', '#d8452f', '#8a2012']) + g('eVe', ['#86dcae', '#2f9a68', '#155238'])
+                + g('ePa', ['#0b2030', '#0f3346', '#08161f']) + g('eLc', ['#cfe0b8', '#b2c795', '#93a977']) + g('ePl', ['#ffffff', '#dfe7f0'])
+                + g('eTu', ['#5d7189', '#e4edf7', '#93a7be', '#46586f'], 1) + g('eCo', ['#0b1018', '#3a485b', '#0b1018'], 1) + g('eBr', ['rgba(255,255,255,.34)', 'rgba(255,255,255,0)'])
+                + '<radialGradient id="eSo"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+                + '<radialGradient id="eLe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd2ff"/><stop offset=".35" stop-color="#2b5c92"/><stop offset="1" stop-color="#050a12"/></radialGradient>'
+                + '<radialGradient id="ePe" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#8296ae"/><stop offset=".5" stop-color="#354356"/><stop offset="1" stop-color="#0e1520"/></radialGradient>';
+        })();
+        const eR = (x, y, w, h, r, f, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
+        const eC = (x, y, r, f, x2 = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${x2}/>`;
+        const eL = (d, c, w = 2, x2 = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x2}/>`;
+        const eT = (x, y, t, s = 11, c = '#7ff0c4', x2 = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-family="Consolas,Menlo,monospace" font-weight="700" ${x2}>${t}</text>`;
+        const MED = 'text-anchor="middle"';
+        const eSombra = (x, w) => `<ellipse cx="${x}" cy="213" rx="${w}" ry="9" fill="url(#eSo)"/>`;
+        // Carcasa con borde de luz y brillo superior
+        const eCaja = (x, y, w, h, r, f) => eR(x, y, w, h, r, f, 'stroke="#05080d" stroke-width="1.5"') + eR(x + 2, y + 2, w - 4, h - 4, Math.max(r - 2, 1), 'none', 'stroke="#fff" stroke-opacity=".28"') + eR(x + 5, y + 4, w - 10, Math.min(h * .22, 20), Math.max(r - 4, 2), 'url(#eBr)');
+        const eTor = (...p) => p.map(([x, y]) => eC(x, y, 3.4, 'url(#eAc)', 'stroke="#0a0f17" stroke-width=".8"') + eL(`M${x - 2} ${y - 1.4}L${x + 2} ${y + 1.4}`, '#26313f', 1)).join('');
+        const ePan = (x, y, w, h, d, f = 'url(#ePa)') => eR(x - 4, y - 4, w + 8, h + 8, 6, '#070b11', 'stroke="#fff" stroke-opacity=".16"') + eR(x, y, w, h, 3, f) + d + `<path d="M${x} ${y}h${w * .5}l${-w * .22} ${h}h${-w * .28}z" fill="#fff" opacity=".06"/>`;
+        const eTec = (x, y, w, h, t = '', f = 'url(#eGr)', c = '#e4eefa') => eR(x, y + 2, w, h, 4, '#04070b') + eR(x, y, w, h, 4, f, 'stroke="#0a0f17"') + eR(x + 1.5, y + 1.5, w - 3, h * .4, 3, 'url(#eBr)') + (t ? eT(x + w / 2, y + h / 2 + 3.6, t, 10, c, MED) : '');
+        const eLuz = (x, y, c) => eC(x, y, 7, c, 'opacity=".28"') + eC(x, y, 3.6, c) + eC(x - 1, y - 1.2, 1.1, '#fff');
+        const ePer = (x, y, r, a = 40) => eC(x, y + 2, r + 1, '#04070b') + eC(x, y, r, 'url(#ePe)', 'stroke="#05080d"') + `<g transform="rotate(${a} ${x} ${y})">` + eR(x - 2, y - r + 3, 4, r * .6, 2, '#ffd88a') + '</g>';
+        const eEsc = (cx, cy, r, n, a0, a1, c) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, k = i % 5 ? 5 : 9; return eL(`M${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}L${(cx + Math.cos(a) * (r - k)).toFixed(1)} ${(cy + Math.sin(a) * (r - k)).toFixed(1)}`, c, i % 5 ? 1 : 2); }).join('');
+        const eCar = (cx, cy, r, ang, t) => eC(cx, cy + 3, r + 3, '#04070b') + eC(cx, cy, r + 2, 'url(#eTu)', 'stroke="#05080d"') + eC(cx, cy, r - 6, 'url(#ePl)', 'stroke="#33404f"') + eEsc(cx, cy, r - 10, 20, 135, 405, '#1b2533') + eT(cx, cy + r * .5, t, Math.max(8, r * .17), '#33465e', MED)
+            + `<g transform="rotate(${ang} ${cx} ${cy})"><path d="M${cx - 2.6} ${cy + 8}L${cx} ${cy - r + 18}L${cx + 2.6} ${cy + 8}z" fill="#d8452f"/></g>` + eC(cx, cy, 5, 'url(#eGr)') + `<path d="M${cx - r * .62} ${cy - r * .3}A${r * .7} ${r * .7} 0 0 1 ${cx + r * .35} ${cy - r * .6}" stroke="#fff" stroke-width="5" opacity=".45" fill="none" stroke-linecap="round"/>`;
+
+        const EQUIPOS = {
+            ocr: () => eSombra(160, 130) // escáner de cama plana
+                + '<path d="M62 96L84 22H248L262 96z" fill="url(#eGr)" stroke="#05080d"/><path d="M76 90L94 30H238L249 90z" fill="#dfe8f2"/>'
+                + eCaja(38, 128, 244, 78, 10, 'url(#eGr)') + '<path d="M50 128L66 96H254L270 128z" fill="url(#eAc)" stroke="#05080d"/><path d="M70 124L82 100H238L250 124z" fill="#0b2030"/>'
+                + '<path d="M104 122L112 102H200L203 122z" fill="#fff"/>' + eL('M118 107H190M116 112H192M115 117H176', '#8094ab', 1.6) + eR(76, 110, 168, 4, 2, '#7ff0c4') + eR(70, 106, 180, 12, 6, '#7ff0c4', 'opacity=".25"')
+                + ePan(56, 150, 104, 34, eT(63, 164, 'IMG > TXT', 11) + eT(63, 178, 'Aa Bb 123', 10, '#a9c8ec')) + eTec(180, 152, 40, 24, 'SCAN', 'url(#eAz)', '#fff') + eTec(228, 152, 20, 24, '+') + eLuz(262, 164, '#5fcf9b') + eTor([48, 198], [272, 198]),
+            video: () => eSombra(156, 104) // videocámara
+                + eL('M160 176L120 210M160 176L200 210M160 176V210', '#5d7189', 6) + eR(140, 168, 40, 12, 4, 'url(#eAc)')
+                + '<path d="M96 60Q100 34 130 34H188Q206 34 206 56" stroke="url(#eGr)" stroke-width="12" fill="none"/>' + eCaja(70, 58, 158, 112, 14, 'url(#eGr)')
+                + '<path d="M228 78L274 62V166L228 150z" fill="url(#eCo)" stroke="#05080d"/>' + `<ellipse cx="274" cy="114" rx="14" ry="52" fill="#0b1018" stroke="#a9bdd3" stroke-width="2"/><ellipse cx="275" cy="114" rx="9" ry="38" fill="url(#eLe)"/>`
+                + ePan(86, 78, 104, 62, eR(94, 88, 60, 40, 3, '#143c55', 'stroke="#5d8cc4"') + '<path d="M116 98L134 108L116 118z" fill="#a9c8ec"/>' + eT(160, 97, 'REC', 10, '#ff7a66') + eT(160, 122, '02:14', 9, '#d3e0ef')) + eLuz(206, 84, '#ff4b36') + ePer(207, 118, 13, 30) + eTec(88, 150, 26, 12) + eTec(120, 150, 26, 12) + eTec(152, 150, 26, 12),
+            voz: () => eSombra(160, 126) // radio parlante
+                + eL('M232 58L272 14', '#a9bdd3', 3) + eC(272, 14, 4, 'url(#eAc)') + '<path d="M96 56V40Q96 32 104 32H196Q204 32 204 40V56" stroke="url(#eAc)" stroke-width="7" fill="none"/>'
+                + eCaja(40, 54, 240, 154, 18, 'url(#eRo)') + eC(108, 134, 58, '#0b1018') + eC(108, 134, 54, 'url(#eGr)') + Array.from({ length: 6 }, (_, i) => eC(108, 134, 50 - i * 8, 'none', 'stroke="#0a0f17" stroke-width="2.6"')).join('') + eC(108, 134, 13, 'url(#ePe)')
+                + ePan(184, 78, 80, 42, eL('M190 99h5l3-9 5 20 5-30 5 34 5-24 5 14 4-5h13', '#7ff0c4', 2)) + eT(224, 138, 'TEXTO  VOZ', 9, '#ffe3dc', MED) + ePer(202, 164, 14, -40) + ePer(246, 164, 14, 60) + eTec(188, 188, 32, 12) + eTec(228, 188, 32, 12) + eTor([52, 66], [268, 66], [268, 196]),
+            cobro: () => eSombra(160, 104) // impresora de recibos
+                + '<path d="M104 104V14l8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6V104z" fill="url(#ePl)"/>' + eT(160, 40, 'CUENTA DE COBRO', 9, '#173a6b', MED) + eL('M116 50H204M116 60H170M116 70H178M116 80H164', '#93a7be', 2) + eL('M188 60H204M188 70H204M188 80H204', '#33465e', 2) + eT(204, 96, '$ 1.250', 11, '#17663f', 'text-anchor="end"')
+                + eCaja(62, 98, 196, 108, 14, 'url(#eGr)') + eR(92, 102, 136, 9, 4, '#04070b') + ePan(80, 128, 92, 32, eT(88, 143, 'TOTAL', 9, '#a9c8ec') + eT(88, 156, '$ 1.250', 12)) + eTec(188, 126, 52, 22, 'EMITIR', 'url(#eVe)', '#fff') + eTec(188, 156, 23, 14) + eTec(217, 156, 23, 14) + Array.from({ length: 6 }, (_, i) => eR(80 + i * 16, 176, 10, 14, 3, '#0b1018')).join('') + eLuz(234, 186, '#5fcf9b'),
+            chat: () => eSombra(158, 92) // par de radios
+                + [[84, '#eGr', '-6'], [172, '#eAm', '5']].map(([x, f, a], i) => `<g transform="rotate(${a} ${x + 32} 210)">` + eR(x + 8, 10, 11, 62, 5, '#0f1620', 'stroke="#3a485b"') + eR(x + 42, 54, 14, 14, 3, 'url(#eGr)') + eCaja(x, 64, 64, 144, 12, `url(${f})`) + ePan(x + 10, 78, 44, 30, eT(x + 14, 91, i ? 'INSE' : 'CH 01', 10) + eL(`M${x + 14} 100h6M${x + 24} 100h12`, '#a9c8ec', 2)) + eTec(x + 9, 118, 20, 12) + eTec(x + 35, 118, 20, 12) + Array.from({ length: 5 }, (_, k) => eR(x + 13, 142 + k * 9, 38, 4, 2, '#0b1018')).join('') + eLuz(x + 32, 195, i ? '#5fcf9b' : '#ff7a66') + '</g>').join('')
+                + eL('M146 34q14-10 28 0M152 44q8-6 16 0', '#7ff0c4', 3),
+            ats: () => eSombra(150, 112) // tabla con casco
+                + eCaja(62, 26, 138, 182, 10, 'url(#eAz)') + eR(74, 44, 114, 152, 3, 'url(#ePl)') + eR(102, 16, 58, 26, 6, 'url(#eTu)', 'stroke="#05080d"') + eC(131, 24, 5, '#0f1620') + eT(131, 62, 'ATS', 14, '#173a6b', MED)
+                + [78, 98, 118, 138].map((y, i) => eR(84, y, 12, 12, 2, i < 3 ? 'url(#eVe)' : '#fff', 'stroke="#33465e"') + (i < 3 ? eL(`M87 ${y + 6}l3 3 5-6`, '#fff', 2) : '') + eL(`M104 ${y + 4}H176M104 ${y + 10}H${150 + i * 6}`, '#a9b9cb', 2)).join('') + eL('M86 178q8-14 14-2t14-4 14 2', '#173a6b', 1.8)
+                + '<path d="M168 196Q168 138 218 138T268 196z" fill="url(#eAm)" stroke="#05080d"/><path d="M206 140Q206 130 218 130T230 140V176H206z" fill="url(#eAm)" stroke="#8a5604"/><path d="M180 178Q184 154 200 148" stroke="#fff" stroke-width="5" opacity=".5" fill="none" stroke-linecap="round"/>' + eR(156, 192, 126, 14, 7, 'url(#eAm)', 'stroke="#05080d"'),
+            docs: () => eSombra(160, 88) // archivador
+                + eCaja(86, 14, 148, 194, 6, 'url(#eGr)') + eR(94, 22, 132, 50, 4, 'url(#eAz)', 'stroke="#05080d"') + eR(94, 152, 132, 50, 4, 'url(#eAz)', 'stroke="#05080d"')
+                + [['#f4e2b8', 104], ['#e9eef5', 120], ['#f4e2b8', 138], ['#cfe0f4', 156], ['#f4e2b8', 174], ['#e9eef5', 192]].map(([c, x], i) => `<path d="M${x} 100V${66 + i % 3 * 5}h10l3 5h14V100z" fill="${c}" stroke="#4d5b6e" stroke-width=".8"/>`).join('')
+                + '<path d="M72 98H248L242 146H78z" fill="url(#eAz)" stroke="#05080d"/><path d="M76 100H244l-1 8H77z" fill="url(#eBr)"/>'
+                + [[34, 'NTC'], [110, 'CENTRALDOCS'], [164, 'GUÍAS']].map(([y, t]) => eR(118, y, 84, 15, 2, 'url(#ePl)', 'stroke="#33465e"') + eT(160, y + 11, t, 9.5, '#173a6b', MED) + eR(138, y + 21, 44, 7, 3, 'url(#eTu)', 'stroke="#0a0f17"')).join(''),
+            anemo: () => eSombra(166, 104) // anemómetro de aspas
+                + eL('M96 128V150Q96 186 130 186H190', '#0b1018', 9) + eL('M96 128V150Q96 186 130 186H190', '#3a485b', 4) + eR(88, 118, 16, 34, 5, 'url(#eGr)')
+                + eC(96, 70, 54, 'url(#eTu)', 'stroke="#05080d"') + eC(96, 70, 45, '#070c13') + Array.from({ length: 8 }, (_, i) => `<path transform="rotate(${i * 45} 96 70)" d="M96 66Q112 58 108 30Q92 32 92 64z" fill="url(#eAz)" stroke="#0a1626"/>`).join('') + eC(96, 70, 10, 'url(#eAc)', 'stroke="#05080d"')
+                + eCaja(176, 24, 96, 184, 14, 'url(#eAm)') + ePan(188, 42, 72, 52, eT(194, 64, '2,4', 20, '#1b2b12') + eT(256, 64, 'm/s', 9, '#1b2b12', 'text-anchor="end"') + eT(194, 84, '18,6 kW', 11, '#1b2b12'), 'url(#eLc)') + [0, 1, 2, 3, 4, 5].map(i => eTec(188 + i % 3 * 25, 112 + (i / 3 | 0) * 24, 21, 16, ['L', 'A', 'H', '×', '÷', '='][i])).join('') + ePer(224, 182, 14, 20),
+            multi: () => eSombra(160, 92) // multímetro
+                + eCaja(92, 10, 136, 198, 16, 'url(#eAm)') + eCaja(100, 18, 120, 182, 12, 'url(#eGr)') + ePan(112, 32, 96, 44, eT(204, 60, '101,325', 20, '#1b2b12', 'text-anchor="end"') + eT(204, 72, 'kPa = 1 atm', 9, '#1b2b12', 'text-anchor="end"'), 'url(#eLc)')
+                + ['m', 'kg', 's', 'Pa', 'J', 'W', 'K', 'N'].map((u, i) => { const a = (i * 45 - 90) * Math.PI / 180; return eT((160 + Math.cos(a) * 41).toFixed(1), (130 + Math.sin(a) * 38 + 4).toFixed(1), u, 11, i === 3 ? '#ffb020' : '#d3e0ef', MED); }).join('') + ePer(160, 130, 26, 135)
+                + [[122, '#d8452f'], [160, '#0b1018'], [198, '#3f74b4']].map(([x, c]) => eC(x, 186, 8, c, 'stroke="#a9bdd3" stroke-width="2"') + eC(x, 186, 3.4, '#04070b')).join('') + eL('M122 186Q70 210 58 150T46 60', '#c23a26', 5) + eR(41, 26, 10, 38, 4, 'url(#eRo)') + eL('M46 26V10', '#d3e0ef', 3) + eL('M198 186Q254 208 262 150T276 60', '#111821', 5) + eR(271, 26, 10, 38, 4, 'url(#eGr)', 'stroke="#4a5a70"') + eL('M276 26V10', '#d3e0ef', 3),
+            glp: () => eSombra(160, 116) // cilindro sobre báscula
+                + eR(96, 38, 88, 138, 26, 'url(#eTu)', 'stroke="#05080d"') + eR(96, 88, 88, 32, 0, '#d8452f') + eT(140, 111, 'GLP', 20, '#fff', MED) + '<path d="M112 42V20Q112 14 118 14H162Q168 14 168 20V42" fill="none" stroke="url(#eAc)" stroke-width="7"/>' + eR(131, 24, 18, 16, 3, 'url(#eAm)', 'stroke="#05080d"') + eR(122, 18, 36, 7, 3, 'url(#eRo)') + eR(106, 58, 9, 98, 5, '#fff', 'opacity=".4"') + eR(102, 168, 76, 12, 3, 'url(#eGr)')
+                + '<path d="M66 180H214L230 192H50z" fill="url(#eAc)" stroke="#05080d"/>' + eCaja(48, 190, 184, 18, 5, 'url(#eGr)') + eR(238, 104, 8, 100, 3, 'url(#eTu)') + eCaja(196, 44, 92, 74, 10, 'url(#eGr)') + ePan(206, 56, 72, 50, eT(211, 71, '33,0 kg', 12) + eT(211, 86, '16,1 gal', 11, '#a9c8ec') + eT(211, 100, '1,5 MBTU', 10, '#ffd88a')),
+            alti: () => eSombra(160, 100) // altímetro
+                + eCaja(64, 180, 192, 28, 8, 'url(#eGr)') + eR(112, 186, 96, 16, 3, 'url(#eAm)') + eT(160, 198, 'NTC 3631 · D', 11, '#2a1a02', MED) + eCar(160, 91, 83, 38, 'm s. n. m.')
+                + '<path d="M112 120L138 84L153 105L168 77L206 120z" fill="#3f74b4" opacity=".28"/>' + eT(160, 57, '260', 19, '#173a6b', MED) + eL('M106 134A69 69 0 0 1 103 53', '#2f9a68', 5, 'opacity=".9"'),
+            ducto: () => eSombra(160, 124) // ducto con manómetro de tiro
+                + eR(66, 74, 60, 134, 2, 'url(#eTu)', 'stroke="#05080d"') + [98, 152].map(y => eR(62, y, 68, 10, 3, 'url(#eTu)', 'stroke="#05080d"')).join('') + eR(76, 44, 40, 32, 0, 'url(#eCo)') + '<path d="M48 48L96 16L144 48z" fill="url(#eAc)" stroke="#05080d"/>' + eR(56, 70, 80, 9, 4, 'url(#eTu)', 'stroke="#05080d"')
+                + eL('M140 36q10-10 20 0t20 0M146 22q8-8 16 0t16 0', '#7f9bbb', 3, 'opacity=".7"') + eL('M126 128H150Q166 128 166 150V164', '#c23a26', 5) + eR(118, 122, 14, 12, 3, 'url(#eAm)') + eCaja(168, 62, 112, 146, 12, 'url(#eAz)') + eCar(224, 114, 38, -30, 'Pa') + ePan(184, 166, 80, 26, eT(224, 183, 'TIRO -12', 12, '#7ff0c4', MED)) + eTor([178, 72], [270, 72], [178, 198], [270, 198]),
+            gases: () => eSombra(160, 116) // analizador con sonda
+                + eL('M150 196Q90 214 72 170T64 104', '#0b1018', 8) + eL('M150 196Q90 214 72 170T64 104', '#3a485b', 3.5) + '<g transform="rotate(-10 64 90)">' + eR(56, 66, 17, 52, 6, 'url(#eRo)', 'stroke="#05080d"') + eR(61, 6, 7, 62, 3, 'url(#eTu)') + '</g>'
+                + eCaja(122, 12, 132, 196, 18, 'url(#eAz)') + eCaja(130, 20, 116, 180, 12, 'url(#eGr)') + ePan(142, 34, 92, 78, [['CO', '42 ppm', '#7ff0c4'], ['O₂', '6,1 %', '#a9c8ec'], ['TIRO', '-9 Pa', '#ffd88a'], ['REVOCO', 'NO', '#7ff0c4']].map(([a, b, c], i) => eT(147, 50 + i * 18, a, 10, '#d3e0ef') + eT(230, 50 + i * 18, b, 11, c, 'text-anchor="end"')).join(''))
+                + eTec(144, 128, 26, 16, 'F1') + eTec(175, 128, 26, 16, 'F2') + eTec(206, 128, 26, 16, 'F3') + eC(188, 172, 21, '#04070b') + eC(188, 170, 20, 'url(#ePe)') + eL('M182 170l4 5 9-10', '#7ff0c4', 3) + eLuz(150, 184, '#5fcf9b') + eLuz(226, 184, '#ffb020'),
+            laser: () => eSombra(196, 82) // distanciómetro láser
+                + eR(14, 20, 12, 188, 2, 'url(#eAc)', 'stroke="#05080d"') + eR(26, 62, 26, 34, 3, 'url(#eTu)', 'stroke="#05080d"') + eC(58, 79, 12, 'none', 'stroke="#ff4b36" stroke-width="2"') + eL('M58 79H150', '#ff4b36', 7, 'opacity=".25"') + eL('M58 79H150', '#ff6b57', 2.4) + eC(58, 79, 4, '#ff4b36')
+                + eL('M58 122V112M58 117H150M150 122V112', '#a9bdd3', 1.6) + eT(104, 134, 'd = 0,64', 11, '#d3e0ef', MED) + eCaja(150, 16, 104, 192, 16, 'url(#eAm)') + eCaja(158, 24, 88, 176, 11, 'url(#eGr)') + eR(145, 68, 10, 22, 3, '#0b1018') + eC(148, 79, 4, '#ff6b57')
+                + ePan(168, 38, 68, 58, eT(232, 56, '0,30', 11, '#a9c8ec', 'text-anchor="end"') + eT(232, 72, '1,20', 11, '#a9c8ec', 'text-anchor="end"') + eT(232, 91, '0,64 m', 15, '#7ff0c4', 'text-anchor="end"')) + eTec(180, 112, 44, 26, 'MEDIR', 'url(#eRo)', '#fff') + [0, 1, 2, 3].map(i => eTec(170 + i % 2 * 36, 150 + (i / 2 | 0) * 22, 28, 15, ['+', '-', '△', '□'][i])).join(''),
+            boro: () => eSombra(168, 110) // cámara de inspección con cable
+                + eL('M206 176Q230 214 160 206T36 178Q14 140 44 108T84 52', '#05080d', 11) + eL('M206 176Q230 214 160 206T36 178Q14 140 44 108T84 52', '#4a5a70', 5) + '<g transform="rotate(24 90 36)">' + eR(80, 18, 20, 38, 6, 'url(#eTu)', 'stroke="#05080d"') + eC(90, 20, 9, 'url(#eLe)', 'stroke="#d3e0ef" stroke-width="2"') + '</g>' + '<path d="M98 14L126 0H64z" fill="#ffe7a8" opacity=".25"/>'
+                + eCaja(178, 128, 56, 80, 16, 'url(#eAm)') + eCaja(116, 20, 172, 120, 16, 'url(#eAm)') + ePan(130, 34, 122, 92, eR(130, 34, 122, 92, 3, '#0a1520') + '<path d="M130 34L172 64V96L130 126z" fill="#31465c"/><path d="M252 34L210 64V96L252 126z" fill="#24374a"/><path d="M130 34H252L210 64H172z" fill="#46607a"/><path d="M130 126H252L210 96H172z" fill="#1a2a3a"/>' + eR(172, 64, 38, 32, 0, '#a9d4ff') + eL('M136 60L172 74M136 92L172 88M246 60L210 74M246 92L210 88', '#0a1520', 1.4) + eT(136, 46, 'VACÍO', 9, '#7ff0c4') + eT(246, 121, '3,2 m²', 10, '#ffd88a', 'text-anchor="end"')) + eTec(262, 48, 16, 16) + eTec(262, 74, 16, 16) + eLuz(270, 112, '#ff4b36') + eTec(192, 152, 28, 16, 'OK'),
+            detector: () => eSombra(160, 84) // detector de CO de pared
+                + '<g transform="translate(0 16)">' + eCaja(88, 24, 144, 168, 28, 'url(#ePl)')
+                + Array.from({ length: 5 }, (_, i) => eR(118, 42 + i * 8, 84, 3.6, 2, '#51647b')).join('') + ePan(112, 92, 96, 40, eT(204, 117, '9', 24, '#ff7a66', 'text-anchor="end"') + eT(118, 108, 'CO', 11, '#d3e0ef') + eT(118, 124, 'ppm', 10, '#a9c8ec')) + eLuz(118, 160, '#5fcf9b') + eLuz(136, 160, '#ffb020') + eTec(154, 150, 52, 20, 'PRUEBA', 'url(#eAz)', '#fff') + eT(160, 183, 'TIPO A', 9, '#51647b', MED) + '</g>',
+            rejilla: () => eSombra(160, 116) // rejilla de ventilación con medidor
+                + eCaja(34, 18, 160, 190, 6, 'url(#eAc)') + eR(48, 32, 132, 162, 3, '#070c13') + Array.from({ length: 9 }, (_, i) => `<path d="M50 ${36 + i * 17.5}H178L172 ${49 + i * 17.5}H56z" fill="url(#eTu)" stroke="#1b2533" stroke-width=".8"/>`).join('') + eTor([41, 25], [187, 25], [41, 201], [187, 201])
+                + eL('M196 62h34q14 0 14-12t-12-12M196 78h54q14 0 14 12', '#a9c8ec', 4, 'opacity=".8"') + eCaja(178, 104, 110, 104, 12, 'url(#eVe)') + ePan(190, 118, 86, 44, eT(195, 133, 'ÁREA LIBRE', 9.5, '#d3e0ef') + eT(272, 153, '645 cm²', 14, '#7ff0c4', 'text-anchor="end"')) + [0, 1, 2].map(i => eTec(190 + i * 30, 178, 26, 16, '✓')).join(''),
+            maqueta: () => eSombra(160, 124) // maqueta de apartaestudio
+                + eCaja(34, 184, 252, 24, 6, 'url(#eGr)') + eR(118, 189, 84, 14, 2, 'url(#eAm)') + eT(160, 200, 'ANEXO B', 10, '#2a1a02', MED) + '<path d="M160 100L276 148L160 190L44 148z" fill="#b58a56" stroke="#05080d"/>' + eL('M83 162L199 114M121 176L237 131M83 134L199 176M121 117L237 162', '#8d683b', 1.2)
+                + '<path d="M44 148V62L160 18V100z" fill="#dfe8f2" stroke="#05080d"/><path d="M160 18L276 62V148L160 100z" fill="#b4c4d6" stroke="#05080d"/>' + '<path d="M70 114V78L106 64V98z" fill="#8dbbf0" stroke="#4d5b6e" stroke-width="3"/>' + eL('M88 71V106M70 96L106 81', '#4d5b6e', 2)
+                + '<path d="M186 66L214 77V105L186 93z" fill="#fff" stroke="#33465e"/>' + eC(200, 86, 5, '#d8452f') + eL('M200 71V48', '#7288a2', 8) + '<path d="M196 142L228 130L252 140L220 153z" fill="#4a5a70" stroke="#05080d"/><path d="M196 142V158L220 169V153z" fill="#2b3747" stroke="#05080d"/><path d="M220 153V169L252 156V140z" fill="#1c2636" stroke="#05080d"/><ellipse cx="216" cy="142" rx="7" ry="3" fill="#ffb020"/><ellipse cx="232" cy="141" rx="7" ry="3" fill="#ffb020"/>'
+                + '<path d="M88 146L122 133L152 146L118 160z" fill="url(#eAz)" stroke="#05080d"/><path d="M88 146V154L118 168V160z" fill="#1d4375"/><path d="M118 160V168L152 154V146z" fill="#17365f"/><path d="M96 145L112 139L122 143L106 150z" fill="#fff"/>'
+        };
+        const Equipo = ({ id }) => <svg viewBox="0 0 320 226" aria-hidden="true" dangerouslySetInnerHTML={{ __html: EQUIPOS[id]() }} />;
+
+        // --- GALERÍA: un solo estante que se recorre, por categoría o buscando ---
+        const EXTENSIONES = [
+            { eq: 'ocr', cat: 'oficina', name: 'OCR', desc: 'Convierte imágenes en texto editable.', url: '../extensiones/app_ocr_v1.html' },
+            { eq: 'video', cat: 'oficina', name: 'Grabar pantalla', desc: 'Graba tu pantalla para tutoriales y evidencias.', url: '../extensiones/app_grabar_pantalla_v1.html' },
+            { eq: 'voz', cat: 'oficina', name: 'Texto a voz', desc: 'Convierte texto escrito en audio.', url: '../extensiones/aap_texto_a_voz.html' },
+            { eq: 'cobro', cat: 'oficina', name: 'Generador ctas de cobro', desc: 'Genera cuentas de cobro listas para enviar.', url: '../extensiones/generador_ctas_de_cobro.html' },
+            { eq: 'chat', cat: 'oficina', name: 'Chat INSE', desc: 'Mensajería interna de INSE.', url: '../inse/Mensajeria _INSE.html' },
+            { eq: 'ats', cat: 'oficina', name: 'ATS', desc: 'Abre la herramienta ATS.', url: '../extensiones/atsV1.html' },
+            { eq: 'docs', cat: 'oficina', name: 'CentralDocs', desc: 'Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.', url: '../AppsPlataforma/app_gestor_normativo.html' },
+            { eq: 'anemo', cat: 'calculo', name: 'Calculadora de ventilación', desc: 'Ventilación de un recinto según sus dimensiones y la potencia instalada.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html' },
+            { eq: 'multi', cat: 'calculo', name: 'Convertidor SIM', desc: 'Convierte unidades de magnitudes físicas del sistema internacional.', url: '../AppsPlataforma/Convertidor de unidades Todas las unidades.html' },
+            { eq: 'glp', cat: 'calculo', name: 'Convertidor universal GLP', desc: 'Convierte kg, galones, m³, BTU y kWh de gas LP.', url: '../AppsPlataforma/app_convertidor_universal_glp.html' },
+            { eq: 'alti', cat: 'validacion', name: 'Ventilación recintos 260 msnm', desc: 'NTC 3631: método alternativo para recintos hasta 260 metros sobre el nivel del mar.', url: '../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html' },
+            { eq: 'ducto', cat: 'validacion', name: 'Sistemas de evacuación', desc: 'NTC 3833: dimensionamiento y construcción de la evacuación de productos de la combustión.', url: '../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html' },
+            { eq: 'gases', cat: 'validacion', name: 'Verificaciones artefacto instalado', desc: 'NTC 3833: condiciones de instalación de artefactos que operan con gas.', url: '../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html' },
+            { eq: 'laser', cat: 'validacion', name: 'Localización extremos terminales', desc: 'NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.', url: '../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html' },
+            { eq: 'boro', cat: 'validacion', name: 'Inspector de vacíos internos', desc: 'Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.', url: '../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html' },
+            { eq: 'detector', cat: 'validacion', name: 'Ubicación de artefactos Tipo A', desc: 'NTC 3833: relación entre potencia y volumen, y CO ambiente.', url: '../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html' },
+            { eq: 'rejilla', cat: 'validacion', name: 'Inspector de ventilación', desc: 'NTC 3631: volumen, aberturas y lista de verificación del recinto.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html' },
+            { eq: 'maqueta', cat: 'validacion', name: 'Evalúa monoespacio', desc: 'NTC 3631 Anexo B: potencia máxima, ubicación y ventilación.', url: '../AppsPlataforma/app_anexo_b_ntc_3631.html' }
+        ];
+        const CATEGORIAS = [['todas', 'Todas'], ['oficina', 'Oficina y gestión'], ['calculo', 'Calculadoras y convertidores'], ['validacion', 'Validaciones técnicas']];
+        const plano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        const Galeria = () => {
+            const [cat, setCat] = useState('todas');
+            const [busca, setBusca] = useState('');
+            const [borde, setBorde] = useState([true, true]); // [en el inicio, en el final]
+            const ref = useRef(null);
+            const q = plano(busca.trim());
+            const lista = EXTENSIONES.filter(x => q
+                ? q.split(/\s+/).every(p => plano(x.name + ' ' + x.desc + ' ' + CATEGORIAS.find(c => c[0] === x.cat)[1]).includes(p))
+                : cat === 'todas' || x.cat === cat);
+            const medir = () => { const e = ref.current; if (e) setBorde([e.scrollLeft < 4, e.scrollLeft + e.clientWidth > e.scrollWidth - 4]); };
+            useEffect(() => { if (ref.current) ref.current.scrollLeft = 0; medir(); }, [cat, q]);
+            useEffect(() => { window.addEventListener('resize', medir); return () => window.removeEventListener('resize', medir); }, []);
+            const mover = (d) => { playSound('click'); ref.current.scrollBy({ left: d * ref.current.clientWidth * 0.85, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+            return (
+                <section aria-labelledby="h-gal">
+                    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><defs dangerouslySetInnerHTML={{ __html: DEFS }} /></svg>
+                    <div className="gal-cab">
+                        <div>
+                            <h2 id="h-gal" className="text-2xl md:text-3xl font-bold text-white">Galería de extensiones</h2>
+                            <p className="text-steel-400 mt-1 max-w-[60ch]">Toma un equipo del estante: se abre en una pestaña nueva.</p>
+                        </div>
+                        <input type="search" className="field gal-busca" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: ventilación, GLP, 3833..." aria-label="Buscar una extensión" />
+                    </div>
+                    <div className="gal-cats" role="group" aria-label="Categorías">
+                        {CATEGORIAS.map(([id, t]) => (
+                            <button key={id} aria-pressed={!q && cat === id} onClick={() => { playSound('click'); setBusca(''); setCat(id); }} className="key eng-focus">{t} <span>{id === 'todas' ? EXTENSIONES.length : EXTENSIONES.filter(x => x.cat === id).length}</span></button>
+                        ))}
+                    </div>
+                    <div className="gal-marco">
+                        <button className="key eng-focus gal-fl" style={{ left: 8 }} aria-label="Ver anteriores" hidden={borde[0]} onClick={() => mover(-1)}>‹</button>
+                        <div className="gal-est" ref={ref} onScroll={medir}>
+                            {lista.map(x => (
+                                <a key={x.eq} href={x.url} target="_blank" rel="noopener noreferrer" className="gal-eq eng-focus">
+                                    <Equipo id={x.eq} />
+                                    <span className="gal-placa"><h3>{x.name}</h3><p>{x.desc}</p></span>
+                                </a>
+                            ))}
+                            {!lista.length && <p className="gal-nada">No hay una extensión con ese nombre. Prueba con otra palabra.</p>}
+                        </div>
+                        <button className="key eng-focus gal-fl" style={{ right: 8 }} aria-label="Ver siguientes" hidden={borde[1]} onClick={() => mover(1)}>›</button>
+                    </div>
+                </section>
+            );
+        };
+
         const App = () => {
             const [sound, setSound] = useState(soundOn);
             const toggleSound = () => {
@@ -621,36 +772,6 @@
                 store.set('ENTALPIA_sound', soundOn ? '1' : '0');
                 setSound(soundOn);
             };
-
-            const shortcuts = [
-                { name: "OCR", desc: "Convierte imágenes en texto editable.", icon: <IconScan size={22} />, url: "../extensiones/app_ocr_v1.html" },
-                { name: "Grabar pantalla", desc: "Graba tu pantalla para tutoriales y evidencias.", icon: <IconVideo size={22} />, url: "../extensiones/app_grabar_pantalla_v1.html" },
-                { name: "Texto a voz", desc: "Convierte texto escrito en audio.", icon: <IconSpeaker size={22} />, url: "../extensiones/aap_texto_a_voz.html" },
-                { name: "Generador ctas de cobro", desc: "Genera cuentas de cobro listas para enviar.", icon: <IconInvoice size={22} />, url: "../extensiones/generador_ctas_de_cobro.html" },
-                { name: "Chat INSE", desc: "Mensajería interna de INSE.", icon: <IconChat size={22} />, url: "../inse/Mensajeria _INSE.html" },
-                { name: "ATS", desc: "Abre la herramienta ATS.", icon: <IconClipboard size={22} />, url: "../extensiones/atsV1.html" },
-                { name: "CentralDocs", desc: "Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.", icon: <IconBooks size={22} />, url: "../AppsPlataforma/app_gestor_normativo.html" },
-            ];
-            const calculadoras = [
-                { name: "Calculadora de ventilación", desc: "Capacidad de ventilación de un recinto según sus dimensiones y la potencia instalada.", icon: <IconWind size={22} />, url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html" },
-                { name: "Convertidor SIM", desc: "Convierte unidades de magnitudes físicas del sistema internacional.", icon: <IconSwap size={22} />, url: "../AppsPlataforma/Convertidor de unidades Todas las unidades.html" },
-                { name: "Convertidor universal GLP", desc: "Convierte kg, galones, m³, BTU y kWh de gas LP.", icon: <IconTank size={22} />, url: "../AppsPlataforma/app_convertidor_universal_glp.html" },
-            ];
-            const validaciones = [
-                { name: "Ventilación recintos 260 msnm", desc: "NTC 3631: método alternativo para recintos ubicados hasta 260 metros sobre el nivel del mar.", icon: <IconMountain size={22} />, url: "../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html" },
-                { name: "Sistemas de evacuación", desc: "NTC 3833: dimensionamiento y construcción de sistemas de evacuación de los productos de la combustión.", icon: <IconDuct size={22} />, url: "../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html" },
-                { name: "Verificaciones artefacto instalado", desc: "NTC 3833: condiciones de instalación de artefactos que operan con gas.", icon: <IconShield size={22} />, url: "../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html" },
-                { name: "Localización extremos terminales", desc: "NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.", icon: <IconPin size={22} />, url: "../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html" },
-                { name: "Inspector de vacíos internos", desc: "Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.", icon: <IconShaft size={22} />, url: "../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html" },
-                { name: "Ubicación de artefactos Tipo A", desc: "NTC 3833: relación entre potencia y volumen, y CO ambiente, para artefactos tipo A.", icon: <IconPlan size={22} />, url: "../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html" },
-                { name: "Inspector de ventilación", desc: "NTC 3631: volumen, aberturas y lista de verificación del recinto.", icon: <IconWind size={22} />, url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html" },
-                { name: "Evalúa monoespacio", desc: "NTC 3631 Anexo B: potencia máxima, ubicación y ventilación de monoespacios.", icon: <IconRoom size={22} />, url: "../AppsPlataforma/app_anexo_b_ntc_3631.html" },
-            ];
-            const grupos = [
-                { id: "h-apps", titulo: "Aplicaciones", texto: "Se abren en una pestaña nueva para que sigas trabajando aquí.", apps: shortcuts },
-                { id: "h-calc", titulo: "Calculadoras y convertidores", texto: "Cálculos rápidos y conversión de unidades.", apps: calculadoras },
-                { id: "h-valid", titulo: "Validaciones técnicas", texto: "Revisa ventilación, evacuación e instalación de artefactos frente a la norma.", apps: validaciones },
-            ];
 
             return (
                 <div className="min-h-screen font-sans">
@@ -677,27 +798,7 @@
                     </header>
 
                     <main className="max-w-6xl mx-auto px-4 md:px-6 py-10 space-y-14">
-                        {/* Aplicaciones */}
-                        {grupos.map((g) => (
-                        <section key={g.id} aria-labelledby={g.id}>
-                            <h2 id={g.id} className="text-2xl md:text-3xl font-bold text-white">{g.titulo}</h2>
-                            <p className="text-steel-400 mt-1 max-w-[60ch]">{g.texto}</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-                                {g.apps.map((link) => (
-                                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="app-card eng-focus group flex items-start gap-4 p-5 rounded-xl">
-                                        <div className="tile w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">{link.icon}</div>
-                                        <div className="min-w-0 flex-1">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <h3 className="font-bold text-white">{link.name}</h3>
-                                                <span className="text-steel-400 group-hover:text-white transition-colors"><IconExternal size={16} /></span>
-                                            </div>
-                                            <p className="text-sm text-steel-300 mt-1 leading-relaxed">{link.desc}</p>
-                                        </div>
-                                    </a>
-                                ))}
-                            </div>
-                        </section>
-                        ))}
+                        <Galeria />
 
                         {/* Herramientas */}
                         <section aria-labelledby="h-tools">
