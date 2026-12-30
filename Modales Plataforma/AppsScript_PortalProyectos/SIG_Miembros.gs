@@ -123,6 +123,8 @@ function sigApi(b, u) {
   try {
     // ---- planos de Isoflux dentro de los proyectos (Isoflux_Planos.gs) ----
     if (String(b.a).indexOf('sgcPlano') === 0) return isoApi_(u, b);
+    // ---- clientes y trabajos, CRM (CRM_Clientes.gs) ----
+    if (String(b.a).indexOf('sgcCrm') === 0) return crmApi_(u, b);
     switch (b.a) {
       case 'sgcPerfil':          return sigPerfil(u);
       case 'sgcCompromiso':      return sigCompromiso(u, b);

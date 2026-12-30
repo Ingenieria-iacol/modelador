@@ -14,7 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Ojo: GitHub Pages no publica carpetas que empiezan por "_"; por eso el control no vive en _kit.
 LINEA = '<script src="/AppsPlataforma/acceso/entalpia-acceso.js"></script>'
 CARPETAS = ['AppsPlataforma', 'CursosPlataforma', 'extensiones', 'concali', 'hl_gas']
-SUELTAS = ['Modales Plataforma/ModalERP_CRM_V1.html', 'Modales Plataforma/CentroDeObras.html', 'inse/Mensajeria _INSE.html',
+SUELTAS = ['Modales Plataforma/ModalERP_CRM_V1.html', 'Modales Plataforma/CentroDeObras.html', 'Modales Plataforma/CRM.html', 'inse/Mensajeria _INSE.html',
            'comservicios/interfaz_colgas.html', 'comservicios/interfaz_colgas_v3.html']
 EXCEPTO = ('AppsPlataforma/_kit/',                                  # piezas, no páginas
            'AppsPlataforma/CadgasV2/isoflux-demo-modal.html',       # demostración pública
