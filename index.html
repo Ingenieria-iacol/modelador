@@ -415,11 +415,14 @@
         .mural-mandos { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 18px; }
         .mural-mandos button { height: 44px; min-width: 44px; border: 0; border-radius: 22px; background: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
         .mural-mandos > button:hover { background: var(--brand-blue); }
-        .mural-puntos { display: flex; }
-        .mural-puntos button { min-width: 26px; width: 26px; }
+        .mural-puntos { display: flex; min-width: 0; }
+        .mural-puntos button { flex: 0 1 26px; min-width: 10px; width: 26px; padding: 0; }
         .mural-puntos button::before { content: ''; width: 10px; height: 10px; border-radius: 5px; background: #666; transition: background .3s, width .3s; }
         .mural-puntos button:hover::before { background: #aaa; }
-        .mural-puntos button[aria-current="true"] { width: 40px; }
+        .mural-puntos button[aria-current="true"] { flex: 0 0 40px; }
+        .mural-canal { display: table; margin: 14px auto 0; padding: 10px 14px; color: #9fc4e8; font-size: .95rem; }
+        .mural-canal[hidden] { display: none; }
+        .mural-canal:hover { color: #fff; }
         .mural-puntos button[aria-current="true"]::before { width: 28px; background: var(--brand-blue); }
         .mural-pausa svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -916,6 +919,7 @@
             <button type="button" id="mural-sig" aria-label="Siguiente">&#10095;</button>
             <button type="button" class="mural-pausa" id="mural-pausa"></button>
         </div>
+        <a class="mural-canal" id="mural-canal" target="_blank" rel="noopener" hidden>Ver todos los videos en YouTube</a>
     </section>
     
     <footer>
@@ -1303,6 +1307,7 @@
                 $('pi-alcance').style.display = h.alcance ? '' : 'none';
             }
 
+            window.abrirFichaCatalogo = id => abrir({ dataset: { tool: String(id) }, querySelector: () => null, focus() {} });
             let ultimoFoco = null;
             function abrir(tarjeta) {
                 const id = tarjeta.dataset.tool;
@@ -1442,7 +1447,11 @@
                 a.removeAttribute('target');
                 if (esExterno(destino)) { a.target = '_blank'; a.rel = 'noopener'; }
             }
-            function abrirInterno(destino) { const t = tarjetaInterna(destino); if (t) t.click(); }
+            function abrirInterno(destino) {
+                const t = tarjetaInterna(destino);
+                if (t) t.click();
+                else if (/^ficha:/.test(destino) && window.abrirFichaCatalogo) window.abrirFichaCatalogo(destino.slice(6)); // herramienta sin tarjeta en la portada
+            }
 
             // --- Tarjetas ---
             const tarjetas = lista.map((c, i) => {
@@ -1480,6 +1489,8 @@
                 return b;
             });
             if (lista.length < 2) $('mural-mandos').style.display = 'none';
+
+            if (window.MURAL_CANAL) { $('mural-canal').href = window.MURAL_CANAL; $('mural-canal').hidden = false; }
 
             // --- Movimiento ---
             let actual = 0, reloj = null, arrastro = false;
