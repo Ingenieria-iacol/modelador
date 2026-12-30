@@ -12,6 +12,7 @@ b{font-size:20px;line-height:1.2}nav span{color:#d6d6d6;font-size:14px;margin-to
 nav i{position:absolute;top:12px;right:12px;font:600 12px/1 inherit;font-style:normal;font-size:12px;background:#000b;border:1px solid #555;border-radius:6px;padding:6px 8px}
 #b1{background-image:url(../ImagenesPlataformas/web/img_modelador_interfazDeInicio.webp)}#b2{background-image:url(../ImagenesPlataformas/web/img_logoextenssiones_interfazdeopciondeinicio.webp);background-position:center 45%}#b3{background-image:url(../ImagenesPlataformas/web/img_perfilprofecionale_interfazopcioninicio.webp);background-position:center 18%}
 @media(orientation:landscape){#ini{gap:10px}nav{grid-template:minmax(170px,1fr)/repeat(3,1fr)}b{font-size:17px}nav span{font-size:13px}}
+#ing{text-align:center;color:#b3b3b3;font-size:15px}#ing a{display:inline-block;padding:10px 8px;margin:-6px 0;color:#6cb4ff;font-weight:600}
 dialog{margin:auto auto 0;width:100%;max-width:520px;border:0;border-top:1px solid #3a3a3a;border-radius:14px 14px 0 0;background:#1f1f1f;color:#fff;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}dialog::backdrop{background:#000a}
 dialog h2{font-size:19px;margin-bottom:6px}dialog p{color:#ccc;font-size:15px}dialog div{display:flex;gap:10px;margin-top:16px}dialog div>*{flex:1;min-height:46px;display:grid;place-items:center;border-radius:6px;border:1px solid #555;background:none;color:#fff;font:600 15px/1.2 inherit;font-family:inherit;font-size:15px;text-decoration:none;text-align:center;cursor:pointer}dialog .p{background:#0071eb;border-color:#0071eb}
 </style></head><body>
@@ -19,7 +20,8 @@ dialog h2{font-size:19px;margin-bottom:6px}dialog p{color:#ccc;font-size:15px}di
 <nav aria-label="Inicio">
 <button id="b1"><i>Administradores</i><b>Pantalla de inicio</b><span>El Hub completo, con todas sus secciones</span></button>
 <button id="b2"><b>Extensiones del sistema</b><span>OCR, grabar pantalla, texto a voz, cuentas de cobro y ATS</span></button>
-<button id="b3"><b>¿Nuevo aquí?</b><span>Conozca el Hub con el video de presentación</span></button></nav></main>
+<button id="b3"><b>¿Nuevo aquí?</b><span>Conozca el Hub con el video de presentación</span></button></nav>
+<p id="ing">¿Ya tiene cuenta? <a href="interfazDeOpcionInicio.html">Ingresar</a></p></main>
 <dialog id="dg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div id="da"></div></dialog>
 <script>
 /* INICIO EN EL TELÉFONO: index.html envía aquí a los teléfonos (ver el script al principio de su <head>).
@@ -43,6 +45,8 @@ function entrar(){const s=sesion();
 $('b1').onclick=entrar;
 $('b2').onclick=()=>{location.href=EXTENSIONES;};
 $('b3').onclick=()=>LISTO?window.open(VIDEO,'_blank','noopener'):hoja('Video de presentación','El video se está produciendo. Mientras tanto puede ver nuestro canal de YouTube.',VIDEO,'Ver el canal',true);
+// «Ingresar» lleva a Labs; con una sesión vigente entra sin volver a pedir la clave (la página de ingreso la borra).
+if(sesion())document.querySelector('#ing a').href='../AppsPlataforma/catalogo.html';
 if(/[?&]entrar=1/.test(location.search)){history.replaceState(null,'',location.pathname);entrar();}
 })();
 </script></body></html>
