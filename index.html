@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <script>
+        /* Teléfono: empieza en la pantalla de tres botones. La portada completa se abre desde allí, con sesión de administrador.
+           Computador, tableta y buscadores siguen directo en esta página. */
+        (function () {
+            if (!(matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 600) || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+            function lee(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+            var a = lee('entalpiaSesion'), p = lee('isoflux_ses'), hoy = Date.now(), paso = false;
+            try { paso = sessionStorage.getItem('portadaMovil') === '1'; } catch (e) {}
+            var admin = (a && a.t && a.rol === 'admin' && hoy - (+a.ultimaActividad || 0) < 72e5) || (p && p.t && p.rol === 'admin' && +p.exp > hoy);
+            if (!(paso && admin)) location.replace('Modales%20Plataforma/inicio_movil.html');
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Herramientas de Ingeniería | El Futuro del Diseño y el aprendizaje</title>

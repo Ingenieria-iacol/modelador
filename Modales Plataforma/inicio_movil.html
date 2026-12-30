@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Entalpía · Hub de Ingeniería</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#141414;color:#fff;font:16px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#ini{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px}header img{width:44px;height:44px}h1{font-size:22px;line-height:1.15}header p{color:#b3b3b3;font-size:14px}
+nav{flex:1;display:grid;grid-template-rows:repeat(3,minmax(128px,1fr));gap:12px}
+nav button{position:relative;overflow:hidden;border:1px solid #333;border-radius:10px;background:#181818 center/cover;color:#fff;font:inherit;text-align:left;padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+nav button::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.95) 15%,rgba(10,10,10,.62) 55%,rgba(10,10,10,.15))}
+nav button>*{position:relative}nav button:active{border-color:#0071eb}:focus-visible{outline:3px solid #58a6ff;outline-offset:2px}
+b{font-size:20px;line-height:1.2}nav span{color:#d6d6d6;font-size:14px;margin-top:3px}
+nav i{position:absolute;top:12px;right:12px;font:600 12px/1 inherit;font-style:normal;font-size:12px;background:#000b;border:1px solid #555;border-radius:6px;padding:6px 8px}
+#b1{background-image:url(../ImagenesPlataformas/web/img_modelador_interfazDeInicio.webp)}#b2{background-image:url(../ImagenesPlataformas/web/img_logoextenssiones_interfazdeopciondeinicio.webp);background-position:center 45%}#b3{background-image:url(../ImagenesPlataformas/web/img_perfilprofecionale_interfazopcioninicio.webp);background-position:center 18%}
+@media(orientation:landscape){#ini{gap:10px}nav{grid-template:minmax(170px,1fr)/repeat(3,1fr)}b{font-size:17px}nav span{font-size:13px}}
+dialog{margin:auto auto 0;width:100%;max-width:520px;border:0;border-top:1px solid #3a3a3a;border-radius:14px 14px 0 0;background:#1f1f1f;color:#fff;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}dialog::backdrop{background:#000a}
+dialog h2{font-size:19px;margin-bottom:6px}dialog p{color:#ccc;font-size:15px}dialog div{display:flex;gap:10px;margin-top:16px}dialog div>*{flex:1;min-height:46px;display:grid;place-items:center;border-radius:6px;border:1px solid #555;background:none;color:#fff;font:600 15px/1.2 inherit;font-family:inherit;font-size:15px;text-decoration:none;text-align:center;cursor:pointer}dialog .p{background:#0071eb;border-color:#0071eb}
+</style></head><body>
+<main id="ini"><header><img src="../ImagenesPlataformas/entalpia_E_icono.png" alt=""><div><h1>Entalpía</h1><p>Hub de Ingeniería</p></div></header>
+<nav aria-label="Inicio">
+<button id="b1"><i>Administradores</i><b>Pantalla de inicio</b><span>El Hub completo, con todas sus secciones</span></button>
+<button id="b2"><b>Extensiones del sistema</b><span>OCR, grabar pantalla, texto a voz, cuentas de cobro y ATS</span></button>
+<button id="b3"><b>¿Nuevo aquí?</b><span>Conozca el Hub con el video de presentación</span></button></nav></main>
+<dialog id="dg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div id="da"></div></dialog>
+<script>
+/* INICIO EN EL TELÉFONO: index.html envía aquí a los teléfonos (ver el script al principio de su <head>).
+   La portada completa se abre solo con sesión de administrador. Es un control en el navegador: ordena la entrada,
+   no protege contenido; los enlaces directos a cada página siguen con su propio control de acceso. */
+(function(){
+'use strict';
+const PORTADA='../index.html',INGRESO='interfazDeOpcionInicio.html',EXTENSIONES='modal_extensiones_interfazdeopciondeiniciov1.html';
+// Cuando esté listo el video de presentación, poner aquí su enlace y cambiar LISTO a true.
+const VIDEO='https://www.youtube.com/channel/UCi2vuDM7xsn4WlyTQhDH7hA',LISTO=false;
+const $=i=>document.getElementById(i),lee=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+if(!(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600)){location.replace(PORTADA);return;}
+function sesion(){const a=lee('entalpiaSesion'),p=lee('isoflux_ses'),h=Date.now(),v=[];
+ if(a&&a.t&&h-(+a.ultimaActividad||0)<72e5)v.push(a);if(p&&p.t&&+p.exp>h)v.push(p);return v.find(x=>x.rol==='admin')||v[0]||null;}
+function hoja(t,p,url,txt,fuera){$('dt').textContent=t;$('dp').textContent=p;const c=document.createElement('button');c.textContent=url?'Volver':'Entendido';c.onclick=()=>$('dg').close();$('da').replaceChildren(c);
+ if(url){const a=document.createElement('a');a.className='p';a.href=url;a.textContent=txt;if(fuera){a.target='_blank';a.rel='noopener';}$('da').append(a);}if(!$('dg').open)$('dg').showModal();}
+function entrar(){const s=sesion();
+ if(s&&s.rol==='admin'){try{sessionStorage.setItem('portadaMovil','1')}catch(e){}location.href=PORTADA;}
+ else if(s)hoja('Acceso para administradores','Su cuenta no tiene permiso para esta sección. Puede usar las extensiones del sistema o ver el video de presentación.');
+ else hoja('Ingrese con su cuenta','Esta sección es para administradores. Después de ingresar volverá aquí.',INGRESO+'?volver='+encodeURIComponent(location.pathname+'?entrar=1'),'Ingresar');}
+$('b1').onclick=entrar;
+$('b2').onclick=()=>{location.href=EXTENSIONES;};
+$('b3').onclick=()=>LISTO?window.open(VIDEO,'_blank','noopener'):hoja('Video de presentación','El video se está produciendo. Mientras tanto puede ver nuestro canal de YouTube.',VIDEO,'Ver el canal',true);
+if(/[?&]entrar=1/.test(location.search)){history.replaceState(null,'',location.pathname);entrar();}
+})();
+</script></body></html>
