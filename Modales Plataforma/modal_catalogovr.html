@@ -1544,7 +1544,8 @@ function piezaRD(n, ps, rOf, centro){
   const rm = T.length ? Math.max(...T.map(t => t.r)) : rOf({ dia: '3/4' }), t0 = T.find(t => t.r === rm), corte = new Map();
   const mt = p => { const c = _c.set(pipeColor(p)), m = esMetal(p.mat); return [[c.r, c.g, c.b], m ? 0.83 : 0.07, m ? 0.32 : 0.48, 0]; };   // el arranque de tubo iguala al tramo
   const base = { up: [0, 1, 0], corte };
-  const hor = (sg) => { if (t0){ const h = Math.hypot(t0.d[0], t0.d[2]); if (h > 1e-3) return [sg * t0.d[0] / h, 0, sg * t0.d[2] / h]; } return [1, 0, 0]; };
+  const hor = (sg) => { if (t0){ const h = Math.hypot(t0.d[0], t0.d[2]); if (h > 1e-3) return [sg * t0.d[0] / h, 0, sg * t0.d[2] / h]; } if (n.gir != null) return [Math.cos(+n.gir), 0, Math.sin(+n.gir)]; return [1, 0, 0]; };
+  const ap = n._ap || null, losa = (b, x, z, y, pl, s) => { if (pl > 0.01) RD.placaBase(b, x / s, z / s, y - pl / s, y); };   // apoyo ya resuelto por Isoflux: piso, base de concreto
   if (n.type === 'te' || (n.type === 'tee_red' && T.length > 2)){
     if (T.length < 2) return null;
     const p0 = t0.p; let emp = false;
@@ -1570,19 +1571,27 @@ function piezaRD(n, ps, rOf, centro){
     const r = sp.rec || {}, g = RD.gas(), tt = sp.tipo || '';
     if (/cilindros|criog/i.test(tt)){
       const cr = /criog/i.test(tt), o2 = g !== 'N2' && g !== 'AIRE', nn = Math.max(2, Math.min(8, Math.round((+sp.ncil || 8) / 2))), u = hor(1);
-      return { ...base, k: 'TX' + cr + o2 + nn, f: b => cr ? RD.criogenico(b, o2) : RD.manifold(b, o2, nn), u, w: cruz(u, [0, 1, 0]), s: 1, piso: true };
+      return { ...base, k: 'TX' + cr + o2 + nn + '|' + (ap ? ap.pl : 0), f: b => { cr ? RD.criogenico(b, o2) : RD.manifold(b, o2, nn); if (ap) losa(b, cr ? 2.2 : 2 * (0.32 + (nn - 1) * 0.27) + 0.6, cr ? 2.2 : 0.9, cr ? -1.21 : -1.69, ap.pl, 1); }, u, w: cruz(u, [0, 1, 0]), s: 1, piso: true };
     }
-    const [D, L] = RD.medTanque(r, sp.vapor || {}), l = +(L / (D / 2)).toFixed(1), h = +(+r.hbase > 0 ? Math.min(2, r.hbase / (D / 2)) : 0.55).toFixed(2);
-    if (/Vertical/i.test(r.ori || '')) return { ...base, k: 'TV' + l, f: b => RD.tanqueV(b, l), u: [1, 0, 0], w: [0, 0, 1], s: D / 2, piso: true };
+    const [D, L] = RD.medTanque(r, sp.vapor || {}), l = +(L / (D / 2)).toFixed(1), h = +(+r.hbase > 0 ? Math.min(8, r.hbase / (D / 2)) : 0.55).toFixed(2), R = D / 2, pl = ap ? ap.pl : 0;
+    if (/Vertical/i.test(r.ori || '')) return { ...base, k: 'TV' + l + '|' + pl, f: b => { RD.tanqueV(b, l); losa(b, 2.7 * R, 2.7 * R, -l / 2 - 1, pl, R); }, u: [1, 0, 0], w: [0, 0, 1], s: D / 2, piso: true };
     let fx = 0, fz = 0; T.forEach(t => { const q = Math.hypot(t.d[0], t.d[2]); if (q > 1e-3){ fx += t.d[0] / q; fz += t.d[2] / q; } });
-    const az = (Math.hypot(fx, fz) > 1e-3 ? Math.atan2(fx, -fz) : 0) + (+r.az || 0) * Math.PI / 180, u = [Math.cos(az), 0, Math.sin(az)];
-    return { ...base, k: 'T' + l + '|' + h + g, f: b => RD.tanque(b, l, h, g), u, w: cruz(u, [0, 1, 0]), s: D / 2, piso: true };
+    const az = (Math.hypot(fx, fz) > 1e-3 ? Math.atan2(fx, -fz) : +n.gir || 0) + (+r.az || 0) * Math.PI / 180, u = [Math.cos(az), 0, Math.sin(az)];
+    return { ...base, k: 'T' + l + '|' + h + g + '|' + pl, f: b => { RD.tanque(b, l, h, g); losa(b, (l * 0.62 + 1.5) * R, 2.2 * R, -1.045 - h, pl, R); }, u, w: cruz(u, [0, 1, 0]), s: D / 2, piso: true };
+  }
+  const VP = window.ISO_EQUIPOS && window.ISO_EQUIPOS.vap;
+  if (n.type === 'vaporizador' && VP){   // a escala real, sobre el piso: la tubería entra por un costado y sale por el otro
+    const m = VP.medidas(sp), h0 = n.y - PLAN.floorY, yn = +(ap ? ap.yn : h0 >= 0 && h0 <= m.H ? h0 : m.hp).toFixed(2), pl = ap && !ap.aire ? ap.pl : 0, fr = sp.vuelta ? -1 : 1, bo = VP.boca(m, rm), lados = [];
+    let u = RD.eje(n); if (Math.hypot(u[0], u[2]) < 0.3) u = hor(1); u = unit([u[0], 0, u[2]]); const w = cruz(u, [0, 1, 0]);
+    T.forEach(t => { const a = punto(t.d, u), c = Math.abs(punto(t.d, w)); if (Math.abs(a) > 0.9) lados.push(Math.sign(a) * fr);
+      corte.set(t.p.id, Math.min(Math.abs(a) > 0.02 ? bo / Math.abs(a) : 1e9, c > 0.02 ? m.D / 2 / c : 1e9, t.d[1] > 0.05 ? Math.max(0.05, m.H - yn) / t.d[1] : 1e9, t.L * 0.98)); });
+    return { ...base, k: 'TW' + [m.t, m.W, m.D, m.H, yn, pl, rm.toFixed(3), lados].join('|'), f: b => { VP.construir(b, m, yn, rm, T.length ? lados : []); losa(b, m.W + 0.3, m.D + 0.3, -yn, pl, 1); }, u: u.map(x => x * fr), w: w.map(x => x * fr), s: 1 };
   }
   if (n.type === 'consumo'){
-    const e = RD.equipo(n.eq);
+    const e = RD.equipo(n.eq, ap ? +ap.yn.toFixed(2) : null), pl = ap && !ap.aire ? ap.pl : 0;
     if (e){
-      let u = hor(-1); const a = (+n.eq.rot || 0) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a); if (a) u = [u[0] * c - u[2] * q, 0, u[0] * q + u[2] * c];
-      return { ...base, k: e.k + '|' + rm.toFixed(4), f: b => { e.f(b); RD.racor(b, rm); }, u, w: cruz(u, [0, 1, 0]), s: 1, piso: true, pared: e.t === 'paso', eq: e };
+      let u = T.length && Math.hypot(t0.d[0], t0.d[2]) > 1e-3 ? hor(-1) : hor(1); const a = (+n.eq.rot || 0) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a); if (a) u = [u[0] * c - u[2] * q, 0, u[0] * q + u[2] * c];
+      return { ...base, k: e.k + '|' + rm.toFixed(4) + '|' + pl, f: b => { e.f(b); RD.racor(b, rm); if (pl > 0.01) b.en([0.03 + e.D / 2, 0, 0], 'x', () => losa(b, e.D + 0.2, e.W + 0.2, -e.h, pl, 1)); }, u, w: cruz(u, [0, 1, 0]), s: 1, piso: true, pared: e.t === 'paso', eq: e };
     }
   }
   const m = RD.modelo(n); if (!m) return null;
@@ -1799,7 +1808,8 @@ function buildPlan(){
   const tallos = [];   // bajantes entre la tubería y la toma del tanque o equipo apoyado en el piso
   for (const [n, q] of reales){
     let dy = 0;
-    if (q.piso){ const b = n.y + q.g.boundingBox.min.y * q.s - FL; if (b < -0.01 || (b > 0.01 && b < 0.6 && !q.pared)) dy = -b; if (Math.abs(dy) > 0.02) tallos.push({ n, dy }); }
+    if (n._ap && q.piso){ dy = n.type === 'tanque' ? n._ap.dy : 0; if (Math.abs(dy) > 0.02) tallos.push({ n, dy }); }
+    else if (q.piso){ const b = n.y + q.g.boundingBox.min.y * q.s - FL; if (b < -0.01 || (b > 0.01 && b < 0.6 && !q.pared)) dy = -b; if (Math.abs(dy) > 0.02) tallos.push({ n, dy }); }
     _bm.makeBasis(_bx.fromArray(q.u), _by.fromArray(q.up), _bz.fromArray(q.w)); _q.setFromRotationMatrix(_bm);
     _m.compose(_p.set(n.x, n.y + dy, n.z), _q, _s.setScalar(q.s)); push('rd:' + q.k, _m, n); q.dy = dy;
   }
@@ -1851,7 +1861,7 @@ function buildPlan(){
 
   /* 4) cotas: líneas punteadas al piso, como en Isoflux */
   const pts = [];
-  for (const n of nodes) if (n.y - FL > 0.05 && n.type !== 'consumo' && n.type !== 'tanque'){ pts.push(n.x, n.y, n.z, n.x, FL, n.z); }
+  for (const n of nodes) if (n.y - FL > 0.05 && n.type !== 'consumo' && n.type !== 'tanque' && n.type !== 'vaporizador'){ pts.push(n.x, n.y, n.z, n.x, FL, n.z); }
   if (pts.length){
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     const l = new THREE.LineSegments(g, new THREE.LineDashedMaterial({ color: 0x4a86d8, dashSize: real ? 0.08 : 0.006 / k, gapSize: real ? 0.06 : 0.0045 / k, transparent: true, opacity: 0.55, toneMapped: false }));
