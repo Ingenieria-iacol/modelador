@@ -21,6 +21,17 @@
         const IconCalc = ({ size }) => <Svg size={size}><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></Svg>;
         const IconGraph = ({ size }) => <Svg size={size}><path d="M3 3v18h18"/><path d="M7 15c2-8 4-8 6-2s4 4 6-5"/></Svg>;
         const IconNote = ({ size }) => <Svg size={size}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></Svg>;
+        const IconWind = ({ size }) => <Svg size={size}><path d="M9.6 4.6A2 2 0 1 1 11 8H2" /><path d="M12.6 19.4A2 2 0 1 0 14 16H2" /><path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2" /></Svg>;
+        const IconSwap = ({ size }) => <Svg size={size}><path d="m17 3 4 4-4 4" /><path d="M3 7h18" /><path d="m7 21-4-4 4-4" /><path d="M21 17H3" /></Svg>;
+        const IconTank = ({ size }) => <Svg size={size}><rect x="5" y="7" width="14" height="14" rx="4" /><path d="M9 7V4h6v3" /><line x1="5" y1="14" x2="19" y2="14" /></Svg>;
+        const IconBooks = ({ size }) => <Svg size={size}><path d="M4 4h4v16H4z" /><path d="M8 4h4v16H8z" /><path d="m13.5 5.2 3.9-1 4.1 15-3.9 1z" /></Svg>;
+        const IconMountain = ({ size }) => <Svg size={size}><path d="m3 20 6-11 4 7 2.5-4L21 20z" /><circle cx="17" cy="6" r="2" /></Svg>;
+        const IconDuct = ({ size }) => <Svg size={size}><path d="M9 21V9a4 4 0 0 1 4-4h7" /><path d="M15 21V12a1 1 0 0 1 1-1h4" /><line x1="6" y1="21" x2="18" y2="21" /><line x1="20" y1="3" x2="20" y2="13" /></Svg>;
+        const IconShield = ({ size }) => <Svg size={size}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></Svg>;
+        const IconPin = ({ size }) => <Svg size={size}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></Svg>;
+        const IconShaft = ({ size }) => <Svg size={size}><rect x="3" y="3" width="18" height="18" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="m3 3 6 6M21 3l-6 6M3 21l6-6M21 21l-6-6" /></Svg>;
+        const IconPlan = ({ size }) => <Svg size={size}><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M3 12h7M14 12h7M12 3v5M12 16v5" /></Svg>;
+        const IconRoom = ({ size }) => <Svg size={size}><path d="M3 21V9l9-6 9 6v12z" /><path d="M9 21v-7h6v7" /></Svg>;
         const IconCheck = ({ size = 16 }) => <Svg size={size}><polyline points="20 6 9 17 4 12"/></Svg>;
         const IconTrash = ({ size = 16 }) => <Svg size={size}><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></Svg>;
         const IconPlus = ({ size = 18 }) => <Svg size={size}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></Svg>;
@@ -618,6 +629,27 @@
                 { name: "Generador ctas de cobro", desc: "Genera cuentas de cobro listas para enviar.", icon: <IconInvoice size={22} />, url: "../extensiones/generador_ctas_de_cobro.html" },
                 { name: "Chat INSE", desc: "Mensajería interna de INSE.", icon: <IconChat size={22} />, url: "../inse/Mensajeria _INSE.html" },
                 { name: "ATS", desc: "Abre la herramienta ATS.", icon: <IconClipboard size={22} />, url: "../extensiones/atsV1.html" },
+                { name: "CentralDocs", desc: "Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.", icon: <IconBooks size={22} />, url: "../AppsPlataforma/app_gestor_normativo.html" },
+            ];
+            const calculadoras = [
+                { name: "Calculadora de ventilación", desc: "Capacidad de ventilación de un recinto según sus dimensiones y la potencia instalada.", icon: <IconWind size={22} />, url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html" },
+                { name: "Convertidor SIM", desc: "Convierte unidades de magnitudes físicas del sistema internacional.", icon: <IconSwap size={22} />, url: "../AppsPlataforma/Convertidor de unidades Todas las unidades.html" },
+                { name: "Convertidor universal GLP", desc: "Convierte kg, galones, m³, BTU y kWh de gas LP.", icon: <IconTank size={22} />, url: "../AppsPlataforma/app_convertidor_universal_glp.html" },
+            ];
+            const validaciones = [
+                { name: "Ventilación recintos 260 msnm", desc: "NTC 3631: método alternativo para recintos ubicados hasta 260 metros sobre el nivel del mar.", icon: <IconMountain size={22} />, url: "../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html" },
+                { name: "Sistemas de evacuación", desc: "NTC 3833: dimensionamiento y construcción de sistemas de evacuación de los productos de la combustión.", icon: <IconDuct size={22} />, url: "../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html" },
+                { name: "Verificaciones artefacto instalado", desc: "NTC 3833: condiciones de instalación de artefactos que operan con gas.", icon: <IconShield size={22} />, url: "../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html" },
+                { name: "Localización extremos terminales", desc: "NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.", icon: <IconPin size={22} />, url: "../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html" },
+                { name: "Inspector de vacíos internos", desc: "Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.", icon: <IconShaft size={22} />, url: "../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html" },
+                { name: "Ubicación de artefactos Tipo A", desc: "NTC 3833: relación entre potencia y volumen, y CO ambiente, para artefactos tipo A.", icon: <IconPlan size={22} />, url: "../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html" },
+                { name: "Inspector de ventilación", desc: "NTC 3631: volumen, aberturas y lista de verificación del recinto.", icon: <IconWind size={22} />, url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html" },
+                { name: "Evalúa monoespacio", desc: "NTC 3631 Anexo B: potencia máxima, ubicación y ventilación de monoespacios.", icon: <IconRoom size={22} />, url: "../AppsPlataforma/app_anexo_b_ntc_3631.html" },
+            ];
+            const grupos = [
+                { id: "h-apps", titulo: "Aplicaciones", texto: "Se abren en una pestaña nueva para que sigas trabajando aquí.", apps: shortcuts },
+                { id: "h-calc", titulo: "Calculadoras y convertidores", texto: "Cálculos rápidos y conversión de unidades.", apps: calculadoras },
+                { id: "h-valid", titulo: "Validaciones técnicas", texto: "Revisa ventilación, evacuación e instalación de artefactos frente a la norma.", apps: validaciones },
             ];
 
             return (
@@ -646,11 +678,12 @@
 
                     <main className="max-w-6xl mx-auto px-4 md:px-6 py-10 space-y-14">
                         {/* Aplicaciones */}
-                        <section aria-labelledby="h-apps">
-                            <h2 id="h-apps" className="text-2xl md:text-3xl font-bold text-white">Aplicaciones</h2>
-                            <p className="text-steel-400 mt-1 max-w-[60ch]">Se abren en una pestaña nueva para que sigas trabajando aquí.</p>
+                        {grupos.map((g) => (
+                        <section key={g.id} aria-labelledby={g.id}>
+                            <h2 id={g.id} className="text-2xl md:text-3xl font-bold text-white">{g.titulo}</h2>
+                            <p className="text-steel-400 mt-1 max-w-[60ch]">{g.texto}</p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-                                {shortcuts.map((link) => (
+                                {g.apps.map((link) => (
                                     <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="app-card eng-focus group flex items-start gap-4 p-5 rounded-xl">
                                         <div className="tile w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">{link.icon}</div>
                                         <div className="min-w-0 flex-1">
@@ -664,6 +697,7 @@
                                 ))}
                             </div>
                         </section>
+                        ))}
 
                         {/* Herramientas */}
                         <section aria-labelledby="h-tools">

@@ -208,7 +208,7 @@ html.ek .h-\[100dvh\]{height:calc(100dvh - var(--ek-hdr) - var(--ek-ftr))!import
 <body class="bg-slate-950 text-slate-200">
 <!-- EK:INICIO script -->
 <script id="ek-kit-js">
-window.EK_CFG={"app": "ThermoTrainer", "sub": "Simulador de calibración de combustión", "ver": "2.0", "oscuro": false, "pdf": false, "ayuda": "<h3>¿Para qué sirve?<\/h3>\n<p>Simulador de entrenamiento (ThermoTrainer) de un calentador de paso: muestra el efecto de la presión de agua y gas, el regulador y la entrada de aire sobre la llama, el CO, la relación aire/combustible (λ), la eficiencia y la temperatura de salida.<\/p>\n<h3>Cómo usarlo<\/h3>\n<ol><li>Pulse <b>Encender<\/b> y abra la llave de agua.<\/li>\n<li>Ajuste presión de red, presión de gas, regulador, válvula de gas y obturador de aire.<\/li>\n<li>Observe la llama, el CO (alarma sobre 200 ppm), λ y la eficiencia.<\/li><\/ol>\n<h3>Modelo<\/h3>\n<div class=\"ek-f\">ΔT = P térmica / (ṁ agua · cp) ,  cp = 4,186 kJ/kg·K\nP térmica = P gas · η(λ)<\/div>\n<div class=\"ek-note wa\">Modelo didáctico simplificado: no reemplaza las mediciones con analizador de combustión ni las instrucciones del fabricante.<\/div>\n"};
+window.EK_CFG={"app": "ThermoTrainer", "sub": "Simulador de calibración de combustión", "ver": "2.1", "oscuro": false, "pdf": false, "ayuda": "<h3>¿Para qué sirve?<\/h3>\n<p>Simulador de entrenamiento (ThermoTrainer) de un calentador de paso: muestra el efecto de la presión de agua y gas, el regulador y la entrada de aire sobre la llama, el CO, la relación aire/combustible (λ), la eficiencia y la temperatura de salida.<\/p>\n<h3>Cómo usarlo<\/h3>\n<ol><li>Pulse <b>Encender<\/b> y abra la llave de agua.<\/li>\n<li>Ajuste presión de red, presión de gas, regulador, válvula de gas y obturador de aire.<\/li>\n<li>Observe la llama, el CO (alarma sobre 200 ppm), λ y la eficiencia.<\/li>\n<li>Elija la marca del equipo: si una condición de falla se sostiene 3 segundos, la pantalla del calentador muestra el código de esa marca.<\/li>\n<li>Pulse <b>Ver causa y solución<\/b>, o <b>Códigos de error<\/b> para consultar cualquier código y generar el informe.<\/li><\/ol>\n<h3>Fallas que reproduce<\/h3>\n<ul><li>Hay agua y no llega gas: falla de encendido, o pérdida de llama si ya estaba encendido.<\/li>\n<li>λ menor de 0,85: aire de combustión insuficiente.<\/li>\n<li>Agua de salida por encima de 80 °C: sobrecalentamiento.<\/li><\/ul>\n<h3>Modelo<\/h3>\n<div class=\"ek-f\">ΔT = P térmica / (ṁ agua · cp) ,  cp = 4,186 kJ/kg·K\nP térmica = P gas · η(λ)<\/div>\n<div class=\"ek-note wa\">Modelo didáctico simplificado: no reemplaza las mediciones con analizador de combustión ni las instrucciones del fabricante.<\/div>\n"};
 window.EK_LOGO_ENT="data:image/jpeg;base64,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";
 window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACCAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD44FSLUa1ItdJiSr0qUVEDUi0ATL0qRRg5qNTxUopoCRR7VKtRA1KvSgkmSpFzUS4qUHigCQdqlXmolqQUCZMtPBqIVIDTQiZTUqsKripFYUwLANOzUQbing8VRJIDS5pgNLmgDzEVKKiFSLWRsSrUijmolNSg5oAmWpUB9Kri8S0dZZIBOqkExFiu8emRyPrXoOhW3hbXrOO6sdNba52lDcvujb+62Twf/wBddWFwssRLkg9TnxGIVCPNJaHFqD6VKqk9jXoZtPhvZ30lnqurQ2VxE5jkhec7o2HUEdjW5YW3wSJHn+JrZvY3ZX+ldiyx/wA8fvX+ZwyzSMfsS/8AAX/keShSOxp656dK+iNJ8OfATV2W0XWbcSvwHi1bDfgGBH6VznxV+EOi+DtBTXtF8UW9xayMFS1uyFnfPeMrlZAOp+6QOcVnVy+UIuSaaCjm1KpNU2mm+6a/M4Pw74M1XxBZm+tjZw2auY2uLm6jjVWHUYJ3E8joprrbTwDoSabqjXWvNLcWdnJdKbS1ZomK4AUyOVPLMo4U9ad4A+Hl14U0S98d+LL19Mhmg4tZW2AR9Q8g7sf4V6gH1OA7UPFeg33wsvNR0S4Zm1C6jsyjrsdFjJlcMO3KxfnXbh8NRp4f2lXSb2Wm3c5auLq1cR7OjrBOza6Pe1zzWZQlyyg5AOKAahaTdITT1NeG3roe4ttSUGng1GDTgaAJQalVuOtQA0oagCyGGOtKTxUAY0b8U7isedA1ItRr0zUgNZmpIpp4NRinqaAHsiyIVNXPDY17TdSvdS0S0e7gtYPtF/bofvQg4LY9VznI6DOeM1U3YGa9Y+DIt9M0jUfEF58gcvIHP8MUKMx/Mhq7MBRlVrJRla13ftZHJjqypUW3HmvZW73Yah4bsPiP4Wh8R+GYbe81uFQIxKoIvFX/AJYSg/8ALQdFJ6j5SfukReHvEHwLTSoX8U+E0sNUXKXNp9kkkCODg9/bp1FZ/gjWJ9A8GS23h60+1+KPEly0lvaQqCLePlQ7DovRiBxwMnCjm9418Maf4Q8I29hqUw1LxXrEhvNQvXYv5UKnhFJ6l5Mkt1by+wPPfOqmvrEIJu3vXV1fpbze7R5qpPm+rVJtK/u2dpW638lsmdQ/iT9mG+0a6hHhK2eWOMsiQ2kttNKfRHDcH68Dqa3fhj8NbLS9CXx/4+nns9FsQ8+mabqE5kNtGTuDPuxz0wuBkgEgcAfN1xEsVu3lDbkYyK+gP7ZfXf2CnbxHO8t3bqFtZZGyzsk6iMknrxuH0rLD1lVlKcoL3U3ZKy+ZGNw88PThSp1JWnJJtu7SfYqeMfFE3xM8XeHbzWdO1Cz+H0+qfYbeRB5ZuZBjLMfxXjsCec9M34xeALXwP8S7220e2WDT7tI72CCLO2NXGCo9gyuB7YrsfHOrQ/8ADEnhFrhI4LwXFjNEqIFO5VkDEY6ZGDXqvja70O/+Fl1Pq+mWF5PHpbtBNcIvmRP5RYFG+8MNzjOPauqWF9spuTu7J39UcdPHLDSpRpxtBuUbeaaV/wDM+MxlTzUitTZ3U3DFemaYrV4LVnY+pWquWQ4p4bFVg1PDUCsWd1ODcVAr04NTuBLmjdioy9JuoA4JeakWoQe1SLUGrJgaepqIGnA5oELcSMsB8tdzHhV9T2Fejido/DK+C9NjebU7yBLOCCLj5MgyyOTwqttbk9izHAGT5wkssV/bzwxrI8ciuqMMhmByBjvzjjvXZWV8ukynTTM02vao26+ud3zoh+ZlLfwIAMnu20AAKBXdgpcqktk9G/LsvNnHi483L1tql5935I7/AML/APCK/DuP7PJfR3GqTAC4uoVLsw/uRjqIx74LYyeMAS+JrHwn4p8R3Wsz+IdcxMQsaf2SmI41AVFBM/YD8yTXF32rJp/gqS00qJYbrVJxawyrxKFDBpJC/wB7PKLnP8TelVJIfDssSb38VPnjzH1oBXxwSAY+Ppk4r2a1SnZYeELxj521fn1Z5FGhNTeIlP3peV9F5dEdVB4O8DGQNLqes36Dk27W8dqjf7zh3IH0APuOtXPEF7F48isPAXhrZDo9k6yX91bjEEIHCxIejN16d/UAmuNttJ8G7vOvLHUZ4xyRf6yBF+O1VJ/MVt/8LCsLV7LRdCWxjtvOSESWqBLa23MAWAb77Y5JYnOOSRxWK9nGLjJKEXvZ3k/JdkaThOUlOLcpLa6tFefmza+LWvWf9qeGfB8cNxLp2lqlxcQ20ZldUwNq7R32LuPoGBrmviR4osvF/jKHVdLlneyis4Yo1cMg3AEsdp7gttz/ALNa2n6QZ7nUHtdQ1/TNVu71lW6sX/tW4uxCwd5Y/LWM+WWKktnB2qACOK6HV9F8Fy6JqmoSaVPYs9uuqWerRTA2t8Z/L2QRxkDaQTOTjBXZyMYrnr+0rOV7JSaf3bL7vIeG9lQ5IpNuKav62bfbV9mzx5WJPJp4OKjl2idgnTPFAavIase4icNTg1QB6cGpAThu1PDe9QBqUHigVifdSFqizxRuoCxxQNPBqMU4GpNSYU7dxUSnIp3BGDQSaFpdHTwbmNQbxlxExGRbg/x47ue3oOepFX9AtJXhnnjUzXN6/wBlhLHLEZBkYn1Ztq59mrn5pPKt2KdccVv6X4p0zSLu1udPvLqF7VQIibMtggcnk4JJJP4124SUPaJ1HZI5sSpcj5Fds1Ft/t+rzXNm4mtbPGmWJzxI/WSQf99Mc/8ATRfSs1b7R5fHEUd3ocGtWe0WVvFOzKq4P+s+VlJyd7Yz/FVqXxXbXsEzxzymdYmjgVLMQIhY4ZuMDOM9sk49K5e4t/OwQSu0ggrwQR0xV4irGKUYu+t35k0acpNuStpZHe6x4A0fUNUj1Lw1caRp9jcojPaSysJbF9oDqEbLSKWBZCpOQwBwQa3PibrWk/8ACPeHdCXwvYrBCkc41C2hjikkiDOksOFA7jcc98Y9a8vtLzV4LW6tReM0Nxu3mTLP8wAbDE8ZxUwLSKvnyySlVCBpGLHAGAMnsKmWIpKDjTjZvvZ28loJYebnGVSV+Xbf73qdRpnid7eK4vre/wBRubq2uAY7iyAtZbeKXCBPmyvlgoo5B25TBGK2NT1y2t4tV0C9vmuY4beK3s7FYMrazIU/fCfcQ2U3qxySwYA42jHnqRyxXYnt55YHAK7onKEg9Rkdj6VYjUIoVQAPQVLxcnHlf9f1p933P6pHm5v6/rf7/vsF8nNODVBmng8VynVYmDcU7fxUIIpQ1AibfineZUAal3CgCbfS76h3UFqAK/hzwje+J/DWtXuk295eX2ny2qpZ20XmGRJTIGY45G3YPzrYuvh+2mWajVnvrO+HhubXJLWaEI0ciXBiERB52lcNnrzWR4b0/wAT6r4U1rRtD0G51CC7mtpZpreN3aExGQqOBj5t56+ldB5fjrw5Yabear4IuTpthpUujXS3kEyxXVvLI8jB3AHltlxhgeCqn2reFO8U3F/0zCdSSk0pLfb5f5lTwl4KsvEf/CN7728jbVtTvbGRYY1ZkEFukoKZ6sxbbg8dKf4o8Ew6H4NtPEMdv4h07zrw2f2LXrRIJZP3e8yRFD8yjhWyBgsvXnFjTNb12KbSNa8N+BJE0LQXuZjAkk0yO8seyZ5bjGc7dvQAKFHHU1kDVZdT8Ny+E/DXhZrSG4uYrudI7ua9ld41ZUxuACD52zgZPGTgYocY8tra/Py/W4c03K99Pl3f6WLi6N4GsfBugar4h1HxFHPq0U8pNhbQSxWyxztFkq7Kzfd3YBHtW9Z/CVIrfWzf2/iDV5tN1OKwSPw3bRzeZHJb+ek58zBCspXA/wBrmq91b6pofgnRbPxh8KpbiHTlmjtbu9uLm3ilEkrSlXVAFbljwGBIqK11vxD4g8P65d614JuPEOn3GpDVLi7tpZrWO2kSHy9uYlICLGRwegAq/ZpWuvz7a/iZuc3dxf5d9LfIx/D3h/T9b+KEHhhJNQtLWeeaJWnRPtEYSN3w6j5d2UwQOOtax8Ah/hz4a8WWep/af7QSOTUrFVHm2Ecl01vHMP70RKEbv4WwDwwrF8O3t/a/EeDWfC3hySeS2aSWLTY3kn2I0bRkFwNxA35yR6VqaBq/jmw1TQpfD/h+5e68LWr6dcRC3kmWeJppJXjuY8cBt7KV/wBkEcisoqNtV/Wn/BNZud/dfb9f+AaGpeDvDPhhtRvPEup6w9mmsXmlafb6bBEbi4Fs4WSaRpGCRqCygAZJJPQDNW/DvgPSNds/EV/Yw+MNWttNu7SC3ttO06JLuRJ0kfzJI3YhQvlgcEg7gRwaxLfxXeeIr3UNJ1LwfH4jh1DUbjVLazhuJop7SWb5pRFJGCWRgFyrA/dDDBzWuda8R6xrXiPStX+G9xqL3stlcTadbzXNvLZi2hMMIyAzkbHGS3U4NWlFvQzk6iVm9fl3X6E2n/DiDXPD3iS80a61C31TTNSWytND1OJEursCBppU+Q489QjEIPvBSB83FUrrwXaQeGtQ1WK/uGNp4UsfESoyLh3uJkjMWf7qhyQepxzUv9h+P00SfTtA+Hmv6TE2rQaxaywpcSzWs0UTRqFcqCeWLbuoOB0rcmvPiV8TI9bv7TwJNcDVtHg0G5m0y0l8pDBMkhkVVXaGZk+ZOg3HFNU76W1F7SSd76f8N/wSP4gfDrSfBUF2kem+OZfJaCOPVbmzgTT5mkCHhwd2PmIHqRUXijwJ4Y0678b6boeo+Ift3hKKWe4k1S0hW1ukjlSJgjxtlHJcFQw+bBHBqz8RtO1WR7vWfEnwrvdD1a+KH7fLfXSpvVVGRE6BTkJ0zxnNReM/EvxO8T+BNe1rxLpl9P4S8Q3YltDPcu8OnXAZihgJOdu0yJtYbWHI5UGnOly30JhVb5dfy8v+CQt8PtBsPiz4g0DXfEk9h4c0JFe81kwqzp5nlpENmcEtJKoxn7que1cVrWlXvh/xHfaJqUYjvLGd7aZQcjcpwSD3B6g9wQa9Gtda+K3imDV9S8G+Dru3TV79L2+u7K0+1rMI4Vijh/eoV2Jh34GS0h9BXGeONU17VvEUVx4p01rPXIbWO1vpJI2ikunjG1ZXQgbXKBFOBg7Qe9Zzp2V0jWlUk5WbOe3CjcKh3UbjWJ02Jt4xSbqi3e9G6gLFn4fn7Vfy2U7gQS3cCHccAEhh+HBrV0G+8c+HPEKXF/EbGXKiJV2r5rE4KMgYh0IyCCMEHB61y/hLUdKs7kw6pPHHE97C8iyAkNEFYNwBz16VnLq2rCNh9qSEMCG8iJIyR6ZAzj6V6NPFRp0qd29L6L16nFPDSqVJ6LW2r/Q9J0zVLaKy8XR6eqx2YfUfsixnKrH5Zyqn0xx9MVOmq3fhb4PRXWipGt3PNGsk+0EK8iM+T64VMAH/ABrh/D2tadZ+H57K4uFSRoL6PyyDkmWHamOO5q94a8aWkGhTaFrkUE9rLGkMsFyzIkoQ5jkWReY5VyQD0IJByGIrWni1ZJO0uWyfZ3v8tDGphW221dc12u+h2vwt+K2tvrV5oPikRarp1zATLFJGAkiZAZHUcEEHg9VOCCCK1vA2tW/g678VQrdP9m0/VJmgc8ny0XkkdD8mMg8HnPBrzNNc0HSTKdIhjy5DMizGd5MfdVpMAKmeSAMn34wzw94jtUs79NRugbm7+2tIGBJdpYNqnp3Y/hWtHHOm4c8uaS5td91on3MauXxqKfJHli+XTbZ6vyPSI9L0vTPijD4p8OIkOhXUEoktUbIs5SAfLHcxN95D2AKnlclngnW5dO+KXjO4klcOLzKlDg7w7tke/FeWaL4hubKzbS724aNUXEMjZwV/uH6dR+XYV0+n+JNJsfiNqmqSXKi1udWW5VirfPFhskDHv0qqWMpRdOUNLOTt2vG33Cq4Kc4zjPW6Sv3s7ndvp+mTfEjQ/iH4W8mLT5pDJqFrFwIndGxKg7RuTyB9x+OjLi14a1tYP2ofEl3O5aKSyj5z2KxY/SvF/DPiC90gHT55XWzYZjc5xGe6n2P8/rXSReKdPi+I19rMN5Hh7WzVHbcFdo40Djp6rTo4uj+7lHT3rtdtLaeRFfA1Gpxlr7vKn31v956Q198WbSa4vofihojrB5k8UHkEsyoC4X/V4zhccnrWh8IfF/iyD9nrX4fCc7x6+95Pc2ZUKWL7kLAK3ByN3FeQef8ADSbWXuLmC9QzTGR9mqEbdzZbH7n3NWtC8V6Po3hnV9LsNQImX7Y1l5ilm3GT9yx4wSV9eKiFePtL1Jacr+1za+W1gqYLmpcsIq/NF/DyrR9d7n0J4U8e+PL/AMA+K9J+NdurWZt2CfaY0jYqY2OdqkjKnaVPUGvC7n4qo/wX8LeC557q8itrtJtUWWLaPKRwyxL/AHgMk59RVnSvHGgeJPA1xoHjG+Sxu5FKpcJG2EmT5o5cKOY2+669s7gOFrzNpLSO8hN4sn2fzF80RgM23POB3rHFYhKMVRldNat77317W29DTB4Fc0nVjZqV0lstLaeu/TU+t9aPiXxgmn6l8J/ihpOmWMUAUaU0QEZIJwd6q2OMAqwGCDzzXiPxbTx8PGyyfEEIdR+zRJG8TB4XiAIVo2BIKk7jx3yOOlG/4QpcR65ol5c6NdBhI0NhqTrHkHOPKdPMA/2dxFVPiP8AEFvG02nIqOLewheKJ5Bhn3PvJx2HTH4+tbYucZ0pSlLXspXXyXT5mOAw8qFaMYR9227jyy+b6nE7qN5qLdRu46V4Z9AS7j60b+OtRbqTNAEfh+88KWxuf+EjsL+4Y7fINo+3HXdu5+n61qvqnw7J+TStWA/2pG/+KrI0FNBluGTW54oFWeB90hcBogzeao2A/MQUx9DzU94fC0kNr9mjMIjntlnaJ5GkliaIGdsNwGVwwGMde/Wtoyagtv1MpRTm9/0NOHV/hpGD5ug6tIf9md1/9mpkmsfDctmPwrqZH+1eSf0NXWn8AyWccNz9kMsEDqq2kkwjOZZW+V2G4ybTFjdleSMdhXkh8CkTul1aorWR8uJWnZ45tj4IcnaxLiPI2gYboME03FvrEhTXaRCNb+H2Nv8Awi2oqP8AZu5D/Nqda3Xg2TxPp0tvYX1rpoZftkU0m9z853FT1xtxx65p/n+B/tMqRWdsmbicQvNNcGPasSeTvIOQruZCxHIwB8oyavyX3ghrU2VvLD5KtmITrIBuD3DKHcDf5e54gT97Zt7g4dN8sk9NAqe9Fq0tSfx7N4Jl8UxSeEYBFZCEeZwwQvk8qG5AxjPvmu58e3PwTk+CPh0eEbaWPxOqp9vZlcN9w+Z5hb5T8+Nu3tXm+jXPg2Lxq81zLa/ZYp7SSL7U8/kbQwNxsKgu2CDsDjlc5yabe3PhFBos2n3Enmfa4ZLuXe2UTIMu5CMAhs7Sv8I6HrWGOo/W60a/Ny8rvaLsn01XVdSsJL6vT9jZy03er779zs/C118Mf+FUatHrtsx107/srhWJ+6Nmwj5RzndntUvwUuPhVb+M7x/iTbrNYG2YQb0d4xJuH3gnzfdzj3rjY77wTKWhlihR1RWSeSa4CXErRSlhNj7sYkEP3ADyecEkX7+bwDc6rcX8d/abI08v7NHJPEJiEtghjOw4UYuAWYZyMkEkZ2w69lJzvc5Z0OZTjeXva+np2Ca9+Glt8R9Tl1LStYuvDzNL9iispRHOvz/JuJ/2evvVk+IPgWGzb+EfFpHq98P6VQv7vwIlrKkcOl3ZhN1IixG5jeVmtkMEe7cdyLKHBII59A1WHl+Ht1LNdXN1b3MrXUbIhkmgYp8qsrtgrtxlshR0xnqaqcuaTehtGyirpjZ/EPwix/ofhHxCp9XvSf61Wg1n4USS/wCneH/Eqp/073C5/wDHjWdcDQETXNPtNSsAJLu3azuXhkVPLVZi+3O5gMlBgk545xyLXiy58J6naxSeG7hLd7KNrTyp7XyHuUQqIpRtLB3O5yzMVJ2jism3boaq17anW6T4m/Z0spQbrwN4+vSOo/tKCMfotc/4+1bwJquqW1x4C0DVNHshDtmg1K5FxIZNx+YMAABt28etJJfeHJ7qIHUNE/skQA2NhLA8LwTiJRi6kjjEm0tvyQ7bm2HgZxmeLLvw/Pc2UXhty1nBFLHl1Ib/AI+JWXcSAW+RlwTzjbnnIq3Uai430M4wXMnZ3MPfRuqImjNYXOkl3Um6o80ZoAyj1oooqDQdS9xRRQAvelHWiigBx607+GiimSHanDpRRTAcO9A60UUAPpT92iigTGr1qUdKKKAYdqKKKYhO9J2oopAf/9k=";
 /* ==== ENTALPÍA LAB · Kit estándar de aplicativos (Tecnologías Básicas) ====
@@ -557,6 +557,7 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
 
     <div id="root"></div>
 
+    <script src="codigos_error_cpd.js"></script>
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
@@ -759,6 +760,123 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
             );
         }
 
+        // --- CÓDIGOS DE ERROR (base compartida: codigos_error_cpd.js) ---
+        const MARCAS = {
+            'Challenger': ['Challenger'], 'Haceb': ['Haceb'], 'Calorex': ['Calorex'], 'Midea': ['Midea', 'Midea (Tiro Forzado)'], 'OEM Chino': ['OEM Chino'],
+            'Rinnai': ['Rinnai'], 'Rheem': ['Rheem'], 'Navien': ['Navien'], 'Noritz': ['Noritz'], 'Bosch': ['Bosch'], 'Junkers': ['Junkers'],
+            'De depósito (Rheem, Calorex)': ['Rheem Depósito', 'Calorex Depósito'], 'Industrial (Honeywell)': ['Honeywell S8610U', 'Industrial']
+        };
+        const MARCAS_SIM = Object.keys(MARCAS).slice(0, 11); // de paso: las que el simulador puede representar
+        const codigosDe = (marca) => window.CODIGOS_CPD.filter(k => k.platforms.some(p => MARCAS[marca].includes(p)));
+        const buscarCodigo = (marca, codigo) => {
+            const c = codigo.trim().toUpperCase();
+            return c ? codigosDe(marca).find(k => k.codes.some(x => x.toUpperCase() === c)) || null : null;
+        };
+        // Condición de la simulación → código que muestra cada marca, solo donde la base lo documenta
+        const E1 = { 'Challenger': 'E1', 'Haceb': 'E1', 'Calorex': 'E1', 'Midea': 'E1', 'OEM Chino': 'E1' };
+        const EA = { 'Bosch': 'EA', 'Junkers': 'EA' };
+        const FALLAS_SIM = {
+            encendido: { texto: 'Hay demanda de agua pero no llega gas: el equipo no enciende.', codigo: { ...E1, ...EA, 'Rinnai': '11', 'Rheem': '11', 'Noritz': '11', 'Navien': 'E003' } },
+            llama: { texto: 'La llama se apagó con el agua corriendo.', codigo: { ...E1, ...EA, 'Rinnai': '12', 'Rheem': '12', 'Navien': 'E012' } },
+            aire: { texto: 'Aire de combustión insuficiente: mezcla rica y CO alto.', codigo: { 'Rinnai': '10', 'Noritz': '90', 'Navien': 'E110' } },
+            temperatura: { texto: 'El agua sale a más de 80 °C: sobrecalentamiento.', codigo: { 'Challenger': 'E4', 'Calorex': 'E4' } }
+        };
+
+        function CodigosModal({ inicial, onClose }) {
+            const [marca, setMarca] = useState(inicial.marca);
+            const [codigo, setCodigo] = useState(inicial.codigo);
+            const [datos, setDatos] = useState({ techName: '', clientName: '', model: '', serial: '', date: new Date().toISOString().split('T')[0] });
+            const [cond, setCond] = useState({ gas: false, ducto: false, tierra: false });
+            const [foto, setFoto] = useState(null);
+            const res = buscarCodigo(marca, codigo);
+            const campo = 'w-full p-2 rounded bg-slate-950 border border-slate-700 text-sm text-white';
+            const cargarFoto = (e) => {
+                const f = e.target.files[0];
+                if (!f) return;
+                const lector = new FileReader();
+                lector.onloadend = () => setFoto(lector.result);
+                lector.readAsDataURL(f);
+            };
+            const informe = () => {
+                const ok = v => v ? { v: 'VERIFICADA', cls: 'ok' } : { v: 'NO VERIFICADA', cls: 'wa' };
+                EK.informe({
+                    titulo: 'Reporte de diagnóstico técnico — calentadores', archivo: 'Diagnostico_' + (datos.clientName || 'cliente').replace(/[^\w]+/g, '_'),
+                    datos: [['Cliente / ubicación', datos.clientName], ['Técnico', datos.techName], ['Fecha', datos.date],
+                            ['Modelo / serie', (datos.model || '—') + ' / ' + (datos.serial || '—')], ['Marca', marca], ['Código o síntoma', codigo]],
+                    secciones: [
+                        { titulo: 'Diagnóstico', cabeza: ['Concepto', 'Detalle'], filas: [['Síntoma', res.symptom], ['Causa raíz probable', res.rootCause]] },
+                        { titulo: 'Protocolo de solución sugerido', cabeza: ['#', 'Acción'], filas: res.solution.map((s, i) => [String(i + 1), s]) },
+                        { titulo: 'Condiciones de instalación', cabeza: ['Condición', 'Estado'], filas: [
+                            ['Presión dinámica de gas', ok(cond.gas)], ['Ventilación / recirculación', ok(cond.ducto)], ['Puesta a tierra', ok(cond.tierra)]] },
+                        foto ? { titulo: 'Evidencia fotográfica', html: '<img class="fig" src="' + foto + '" alt="Evidencia">' } : null
+                    ],
+                    notas: ['Referencia técnica: ' + res.reference, 'Este reporte es una guía de asistencia y no reemplaza el manual del fabricante.'],
+                    firmas: ['Técnico', 'Cliente']
+                });
+            };
+            return (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-label="Códigos de error">
+                    <div className="bg-slate-800 rounded-lg border border-slate-600 shadow-2xl w-full max-w-2xl max-h-full overflow-y-auto">
+                        <div className="p-4 border-b border-slate-700 flex justify-between items-center sticky top-0 bg-slate-800 z-10">
+                            <h2 className="text-xl font-bold text-white flex items-center gap-2"><AlertOctagon className="text-red-400" /> Códigos de error</h2>
+                            <button onClick={onClose} aria-label="Cerrar" className="text-slate-400 hover:text-white transition-colors"><X className="w-6 h-6" /></button>
+                        </div>
+                        <div className="p-4 space-y-4 text-slate-300">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <label className="block text-sm">Marca
+                                    <select className={campo + ' mt-1'} value={marca} onChange={(e) => { setMarca(e.target.value); setCodigo(''); }}>
+                                        {Object.keys(MARCAS).map(m => <option key={m} value={m}>{m}</option>)}
+                                    </select>
+                                </label>
+                                <label className="block text-sm">Código o síntoma
+                                    <input className={campo + ' mt-1 font-mono'} value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Como aparece en la pantalla" />
+                                </label>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {[...new Set(codigosDe(marca).flatMap(k => k.codes))].map(c => (
+                                    <button key={c} onClick={() => setCodigo(c)} className={`px-3 py-1 rounded border font-mono text-sm ${c.toUpperCase() === codigo.trim().toUpperCase() ? 'bg-cyan-600 border-cyan-400 text-white' : 'bg-slate-900 border-slate-600 hover:border-cyan-400'}`}>{c}</button>
+                                ))}
+                            </div>
+                            {!res && <p className="text-sm text-slate-400">{codigo.trim() ? 'Ese código no está en la base para esta marca. Consulte el manual del fabricante.' : 'Elija un código de la lista o escríbalo.'}</p>}
+                            {res && (
+                                <div className="space-y-4">
+                                    <div className="border-l-4 border-red-500 pl-3">
+                                        <p className="text-xs uppercase font-bold text-slate-400">Síntoma</p>
+                                        <p className="text-white">{res.symptom}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-xs uppercase font-bold text-slate-400">Causa probable</p>
+                                        <p>{res.rootCause}</p>
+                                    </div>
+                                    <div className="bg-slate-900 border border-slate-700 rounded p-4">
+                                        <p className="font-bold text-cyan-400 mb-2">Solución sugerida</p>
+                                        <ol className="list-decimal pl-5 space-y-1 text-sm">{res.solution.map((s, i) => <li key={i}>{s}</li>)}</ol>
+                                    </div>
+                                    <details className="bg-slate-900 border border-slate-700 rounded p-4">
+                                        <summary className="cursor-pointer font-bold text-white">Datos para el informe</summary>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                                            {[['techName', 'Técnico responsable'], ['clientName', 'Cliente / ubicación'], ['model', 'Modelo del equipo'], ['serial', 'Serie / ID']].map(([k, e]) => (
+                                                <label key={k} className="block text-sm">{e}<input className={campo + ' mt-1'} value={datos[k]} onChange={(ev) => setDatos({ ...datos, [k]: ev.target.value })} /></label>
+                                            ))}
+                                        </div>
+                                        <div className="mt-3 space-y-2 text-sm">
+                                            {[['gas', 'Presión dinámica de gas verificada'], ['ducto', 'Ducto de ventilación sin obstrucción ni fugas'], ['tierra', 'Puesta a tierra física < 2 ohms']].map(([k, e]) => (
+                                                <label key={k} className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={cond[k]} onChange={(ev) => setCond({ ...cond, [k]: ev.target.checked })} />{e}</label>
+                                            ))}
+                                        </div>
+                                        <label className="block text-sm mt-3">Foto (opcional)<input type="file" accept="image/*" onChange={cargarFoto} className="block mt-1 w-full text-sm" /></label>
+                                        {foto && <img src={foto} alt="Evidencia" className="mt-3 h-32 object-cover rounded border border-slate-700" />}
+                                    </details>
+                                    <button onClick={informe} className="w-full px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold">Informe PDF</button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+
         // --- COMPONENTE DE TUBERÍAS INFERIORES ---
         const BottomPipes = ({ flowSpeed, temperature }) => {
             let outletColor = "#3b82f6";
@@ -814,6 +932,10 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
         function App() {
             const [isRunning, setIsRunning] = useState(false);
             const [showMethod, setShowMethod] = useState(false);
+            const [marca, setMarca] = useState('Challenger');
+            const [falla, setFalla] = useState(null); // condición de falla presente en la simulación
+            const [consulta, setConsulta] = useState(null); // panel de códigos abierto: { marca, codigo }
+            const fallaRef = useRef({ tipo: null, desde: 0, huboLlama: false });
             const [inletPressure, setInletPressure] = useState(45);
             const [faucetOpen, setFaucetOpen] = useState(0); 
             const [inletTemp, setInletTemp] = useState(18);
@@ -849,6 +971,7 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
                 if (!isRunning) {
                     setWaterFlow(0); setOutletTemp(inletTemp); setIsIgnited(false);
                     setCoPpm(0); setLambda(0); setEfficiency(0);
+                    setFalla(null); fallaRef.current = { tipo: null, desde: 0, huboLlama: false };
                     audioManager.setBurnerIntensity(0, false); audioManager.setWaterIntensity(0); audioManager.setAlarm(false);
                     return;
                 }
@@ -906,6 +1029,17 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
                     }
                     if (finalTemp > 98) finalTemp = 98;
 
+                    // Código de error: la condición debe sostenerse 3 s, como en un equipo real
+                    const fr = fallaRef.current;
+                    if (currentFlow <= minFlowToIgnite) fr.huboLlama = false;
+                    else if (ignition) fr.huboLlama = true;
+                    let tipo = null;
+                    if (currentFlow > minFlowToIgnite && !hasFuel) tipo = fr.huboLlama ? 'llama' : 'encendido';
+                    else if (ignition && currentLambda < 0.85) tipo = 'aire';
+                    else if (ignition && finalTemp > 80) tipo = 'temperatura';
+                    if (tipo !== fr.tipo) { fr.tipo = tipo; fr.desde = Date.now(); }
+                    setFalla(tipo && Date.now() - fr.desde >= 3000 ? tipo : null);
+
                     setLambda(currentLambda);
                     setCoPpm(prev => prev + (currentCo - prev) * 0.1);
                     setEfficiency(currentEff);
@@ -932,6 +1066,7 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
                 return { coreColor, mainColor, outerColor, scale, opacity, label, unstable };
             };
             const flameStyle = getFlameStyles();
+            const codigoFalla = falla ? FALLAS_SIM[falla].codigo[marca] : null;
             const getCoColor = (ppm) => ppm < 50 ? "text-green-500" : ppm < 200 ? "text-yellow-500" : "text-red-600 animate-pulse";
             const pressureRatio = Math.sqrt(gasSupplyPressure / NOMINAL_PRESSURE);
             const regulatorFactor = regulatorLimit/100;
@@ -954,14 +1089,18 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
             return (
                 <div className="min-h-screen bg-slate-950 text-slate-200 font-sans p-2 md:p-6 flex flex-col items-center">
                     <MethodModal isOpen={showMethod} onClose={() => setShowMethod(false)} />
+                    {consulta && <CodigosModal inicial={consulta} onClose={() => setConsulta(null)} />}
 
-                    <div className="w-full max-w-6xl mb-6 flex justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800 backdrop-blur">
+                    <div className="w-full max-w-6xl mb-6 flex flex-wrap gap-3 justify-between items-center bg-slate-900/50 p-4 rounded-xl border border-slate-800 backdrop-blur">
                         <div>
                             <h1 className="text-2xl font-bold text-white tracking-wider flex items-center gap-2">
                                 <FlameIcon className="text-orange-500" /> ThermoTrainer <span className="text-cyan-400">PRO</span>
                             </h1>
                         </div>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap justify-end gap-3">
+                            <button onClick={() => setConsulta({ marca, codigo: codigoFalla || '' })} className="px-3 py-2 rounded text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-sm border border-slate-700">
+                                <AlertOctagon className="w-4 h-4" /> Códigos de error
+                            </button>
                             <button onClick={() => setShowMethod(true)} className="px-3 py-2 rounded text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-sm border border-slate-700">
                                 <BookOpen className="w-4 h-4" /> Método
                             </button>
@@ -1059,8 +1198,13 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
 
                                 <div className="mt-4 text-slate-500 font-bold tracking-widest text-sm border border-slate-400 px-2 py-1 rounded">THERMOTRAINER</div>
 
+                                {/* PANTALLA DEL EQUIPO: temperatura o código de error */}
+                                <div data-pantalla className={`mt-3 w-28 h-10 bg-slate-950 rounded border-2 border-slate-400 flex items-center justify-center font-mono text-xl font-bold ${falla ? 'text-red-500 animate-pulse' : 'text-cyan-300'}`}>
+                                    {!isRunning ? '' : falla ? (codigoFalla || 'FALLA') : `${Math.round(outletTemp)}°C`}
+                                </div>
+
                                 {/* VENTANA DE FUEGO */}
-                                <div className="mt-8 w-3/4 bg-slate-800 rounded-lg border-4 border-slate-300 h-64 relative overflow-hidden shadow-inner group">
+                                <div className="mt-4 w-3/4 bg-slate-800 rounded-lg border-4 border-slate-300 h-64 relative overflow-hidden shadow-inner group">
                                     <div className="absolute inset-0 opacity-10 pointer-events-none pipe-pattern"></div>
                                     <div className="absolute top-4 left-4 right-4 h-16 border-4 border-slate-600 rounded bg-slate-700 z-10 grid grid-cols-6 gap-1 px-1 content-center opacity-80">
                                         {[...Array(6)].map((_, i) => <div key={i} className="h-full bg-slate-800 rounded-sm"></div>)}
@@ -1122,6 +1266,24 @@ window.EK_LOGO_PIO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDA
                         </div>
 
                         <div className="lg:col-span-3 space-y-4">
+                            <div className={`bg-slate-900 rounded-lg border p-4 shadow-lg ${falla ? 'border-red-500' : 'border-slate-800'}`}>
+                                <h3 className="text-xs font-bold text-slate-400 uppercase mb-2">Diagnóstico</h3>
+                                <label className="block text-xs text-slate-400 mb-1" htmlFor="marcaSim">Marca del equipo simulado</label>
+                                <select id="marcaSim" value={marca} onChange={(e) => setMarca(e.target.value)} className="w-full p-2 rounded bg-slate-950 border border-slate-700 text-sm">
+                                    {MARCAS_SIM.map(m => <option key={m} value={m}>{m}</option>)}
+                                </select>
+                                <div className="mt-3 text-sm" aria-live="polite">
+                                    {falla ? (
+                                        <div>
+                                            <div className="text-red-400 font-bold">{codigoFalla ? `Código ${codigoFalla}` : 'Falla sin código'}</div>
+                                            <p className="text-slate-300 mt-1">{FALLAS_SIM[falla].texto}</p>
+                                            {codigoFalla
+                                                ? <button onClick={() => setConsulta({ marca, codigo: codigoFalla })} className="mt-3 w-full px-3 py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded font-bold">Ver causa y solución</button>
+                                                : <p className="text-xs text-slate-400 mt-2">La base no tiene un código de {marca} para esta condición.</p>}
+                                        </div>
+                                    ) : <span className="text-slate-400">{isRunning ? 'Sin fallas' : 'Equipo apagado'}</span>}
+                                </div>
+                            </div>
                             <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 shadow-lg relative overflow-hidden">
                                 <div className="flex justify-between items-start mb-2">
                                     <h3 className="text-xs font-bold text-slate-400 uppercase">CO Ambiente</h3>
