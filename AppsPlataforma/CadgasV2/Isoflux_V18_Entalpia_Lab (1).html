@@ -12292,7 +12292,7 @@ function ui(){const host=g('par89')&&g('par89').querySelector('.accs');if(!host)
  <button type="button" id="pis24t" style="width:100%;margin-top:4px">⬇ Enterrar todos los tramos marcados «Enterrada»</button>
  <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="pis24s" style="width:auto"> Mostrar en el dibujo la superficie sobre los tramos enterrados</label></div>`;host.appendChild(d);
  const pinta=()=>{const c=cfg(),y=PISO(),bajo=S.pipes.filter(p=>{const a=N(p.a),b=N(p.b);return a&&b&&Math.max(a.y,b.y)<y-.02;}).length,ent=S.pipes.filter(p=>p.inst==='Enterrada').length;
-  g('pis24m').value=c.modo;g('pis24y').value=+y.toFixed(3);g('pis24y').disabled=c.modo!='manual';g('pis24v').textContent=nf(y,2)+' m';
+  g('pis24m').value=c.modo;g('pis24y').value=+y.toFixed(3);g('pis24y').disabled=c.modo!='manual';{const v=g('pis24v');if(v)v.textContent=nf(y,2)+' m';}
   g('pis24h').innerHTML=`${c.modo=='auto'?(ent?`Automático: a la profundidad de los ${ent} tramo(s) marcados «Enterrada».`:'Automático: en el punto más bajo del dibujo (nada queda enterrado). Marca tramos como «Enterrada» o usa el modo manual.'):'Manual: lo que quede por debajo de esta cota se trata como enterrado.'}<br><b>${bajo}</b> tramo(s) por debajo del piso · se ven en el recorrido VR con «Suelo transparente».`;};
  d.addEventListener('toggle',()=>{if(d.open)pinta();});g('pis24s').checked=PISO24.sup();g('pis24s').onchange=e=>PISO24.sup(e.target.checked);
  g('pis24m').onchange=e=>{const c=cfg();c.modo=e.target.value;if(c.modo=='manual')c.y=+(+g('pis24y').value||0);pinta();draw();};
