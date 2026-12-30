@@ -339,7 +339,7 @@
             }
         }
 
-        /* --- Header Perfiles (Intro) --- */
+        /* --- Encabezado del mural --- */
         .feature-split-intro {
             display: flex;
             align-items: center;
@@ -366,155 +366,99 @@
             color: var(--text-gray);
         }
 
-        /* --- CAROUSEL STYLES (Nueva Sección) --- */
-        .carousel-container {
-            position: relative;
-            width: 100%;
-            height: 500px; /* Altura suficiente para tarjeta + texto */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            perspective: 1000px; /* Clave para el efecto 3D */
-            overflow: hidden;
-            margin-bottom: 40px;
-            padding: 20px 0;
+        /* --- MURAL (contenidos en mural/contenidos.js) --- */
+        .mural {
+            --m-ancho: min(1080px, 84vw);
+            position: relative; overflow: hidden;
+            padding: 10px 0 30px; margin-bottom: 40px;
             background: linear-gradient(to bottom, var(--netflix-black), #0a0a0a);
         }
-
-        .carousel-track {
-            position: relative;
-            width: 300px; /* Ancho base de la tarjeta central */
-            height: 450px;
-            transform-style: preserve-3d;
-        }
-
-        .carousel-item {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: var(--netflix-dark-gray);
-            border: 1px solid #333;
-            border-radius: 12px;
-            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s, filter 0.8s;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            /* Centrado inicial */
-            top: 0;
-            left: 0;
-            /* Permite hacer clic para traer al frente */
-            cursor: pointer; 
-        }
-
-        /* Imagen en el carrusel */
-        .carousel-item img {
-            width: 100%;
-            height: 55%; /* La imagen ocupa la parte superior */
-            object-fit: cover;
-            border-bottom: 2px solid var(--brand-blue);
-        }
-
-        /* Texto en el carrusel */
-        .carousel-content {
-            padding: 20px;
-            text-align: left;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
+        .mural-pista { display: grid; justify-content: center; perspective: 1600px; touch-action: pan-y; }
+        .mural-item {
+            grid-area: 1 / 1; width: var(--m-ancho);
+            display: grid; grid-template-columns: 64fr 36fr;
             background: linear-gradient(to bottom, #1f1f1f, #141414);
+            border: 1px solid #333; border-radius: 12px; overflow: hidden;
+            color: inherit; text-decoration: none; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,.5);
+            opacity: 0; visibility: hidden; transform: scale(.7);
+            transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s, visibility .7s, filter .7s;
+        }
+        .mural-item.activa {
+            opacity: 1; visibility: visible; transform: none; z-index: 3;
+            border-color: var(--brand-blue); box-shadow: 0 0 25px rgba(0,113,235,.3);
+        }
+        .mural-item.sig, .mural-item.ant { opacity: .6; visibility: visible; z-index: 2; filter: grayscale(60%) brightness(.65); }
+        .mural-item.sig { transform: translateX(94%) scale(.84) rotateY(-12deg); }
+        .mural-item.ant { transform: translateX(-94%) scale(.84) rotateY(12deg); }
+        .mural-item:focus-visible, .mural button:focus-visible, .mv-modal button:focus-visible, .mv-modal a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+        .mural-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1322; }
+        .mural-media img, .mural-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .mural-media video { opacity: 0; transition: opacity .5s; }
+        .mural-media video.lista { opacity: 1; }
+        .mural-play {
+            position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
+            border-radius: 50%; background: rgba(0,0,0,.62); border: 2px solid #fff;
+            display: flex; align-items: center; justify-content: center; transition: background .3s, transform .3s;
+        }
+        .mural-play::after { content: ''; margin-left: 5px; border: solid transparent; border-width: 12px 0 12px 20px; border-left-color: #fff; }
+        .mural-item:hover .mural-play { background: var(--brand-blue); transform: scale(1.08); }
+        .mural-texto { padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; text-align: left; }
+        .mural-tipo { font-size: .78rem; font-weight: 700; padding: 5px 11px; border-radius: 12px; background: rgba(0,113,235,.4); color: #fff; }
+        .mural-tipo.oro { background: rgba(255,215,0,.12); color: #ffd700; box-shadow: inset 0 0 0 1px rgba(255,215,0,.3); }
+        .mural-tipo.verde { background: rgba(46,204,113,.16); color: #7ee2a8; box-shadow: inset 0 0 0 1px rgba(46,204,113,.35); }
+        .mural-texto h3 { font-size: 1.6rem; line-height: 1.18; text-wrap: balance; }
+        .mural-texto p { font-size: 1rem; line-height: 1.5; color: #d1d1d1; }
+        .mural-fecha { font-size: .82rem; color: #9a9a9a; }
+        .mural-boton { margin-top: 4px; padding: 11px 18px; border-radius: 6px; background: var(--brand-blue); font-weight: 700; font-size: .95rem; }
+        .mural-item:hover .mural-boton { background: var(--brand-blue-hover); }
+        .mural-mandos { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 18px; }
+        .mural-mandos button { height: 44px; min-width: 44px; border: 0; border-radius: 22px; background: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+        .mural-mandos > button:hover { background: var(--brand-blue); }
+        .mural-puntos { display: flex; min-width: 0; }
+        .mural-puntos button { flex: 0 1 26px; min-width: 10px; width: 26px; padding: 0; }
+        .mural-puntos button::before { content: ''; width: 10px; height: 10px; border-radius: 5px; background: #666; transition: background .3s, width .3s; }
+        .mural-puntos button:hover::before { background: #aaa; }
+        .mural-puntos button[aria-current="true"] { flex: 0 0 40px; }
+        .mural-canal { display: table; margin: 14px auto 0; padding: 10px 14px; color: #9fc4e8; font-size: .95rem; }
+        .mural-canal[hidden] { display: none; }
+        .mural-canal:hover { color: #fff; }
+        .mural-puntos button[aria-current="true"]::before { width: 28px; background: var(--brand-blue); }
+        .mural-pausa svg { width: 16px; height: 16px; fill: currentColor; }
+
+        #mural { scroll-margin-top: 50px; }
+        @media (min-width: 769px) and (max-width: 1000px) {
+            .mural-item { grid-template-columns: 56fr 44fr; } .mural-media { aspect-ratio: auto; }
+            .mural-texto { padding: 18px 20px; gap: 9px; }
+            .mural-texto h3 { font-size: 1.3rem; }
+            .mural-texto p { font-size: .92rem; line-height: 1.4; }
         }
 
-        .carousel-content h3 {
-            color: var(--brand-blue);
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
+        /* Reproductor del mural */
+        .mv-modal { display: none; position: fixed; inset: 0; z-index: 6000; background: rgba(0,0,0,.9); overflow-y: auto; padding: 24px 16px; }
+        .mv-modal.open { display: flex; }
+        .mv-box { position: relative; margin: auto; width: 100%; max-width: min(1100px, calc((100vh - 190px) * 16 / 9)); min-width: min(100%, 320px); background: var(--netflix-dark-gray); border: 1px solid #2a2a2a; border-radius: 10px; overflow: hidden; }
+        .mv-cuadro { aspect-ratio: 16 / 9; background: #000; }
+        .mv-cuadro video, .mv-cuadro iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .mv-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; }
+        .mv-pie h2 { font-size: 1.25rem; }
+        .mv-pie small { display: block; margin-top: 4px; color: #9a9a9a; font-size: .8rem; line-height: 1.4; }
+        .mv-pie > div { flex: 1 1 260px; }
+        .mv-pie .pi-btn { flex: 0 0 auto; font-family: inherit; }
 
-        .carousel-content p {
-            font-size: 0.95rem;
-            color: #d1d1d1;
-            line-height: 1.4;
+        @media (max-width: 768px) {
+            .mural { --m-ancho: min(480px, 86vw); }
+            .mural-item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+            .mural-media { align-self: start; }
+            .mural-texto { padding: 18px 18px 22px; justify-content: flex-start; }
+            .mural-texto h3 { font-size: 1.3rem; }
+            .mural-texto p { font-size: .95rem; }
+            .mural-boton { margin-top: auto; }
+            .mural-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+            .mv-pie .pi-btn { flex: 1 1 100%; }
         }
-
-        /* --- BOTONES DE CONTROL MANUAL --- */
-        .carousel-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 100;
-            transition: background-color 0.3s, transform 0.2s;
-            user-select: none;
-        }
-
-        .carousel-nav-btn:hover {
-            background-color: var(--brand-blue);
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .carousel-nav-btn.prev {
-            left: 5%;
-        }
-
-        .carousel-nav-btn.next {
-            right: 5%;
-        }
-
-        /* --- Estados del Carrusel --- */
-        
-        /* Central (Activa) */
-        .carousel-item.active {
-            transform: translate3d(0, 0, 0) scale(1.1);
-            opacity: 1;
-            z-index: 10;
-            filter: brightness(1.1);
-            border-color: var(--brand-blue);
-            box-shadow: 0 0 25px rgba(0, 113, 235, 0.3);
-            cursor: default; /* No clicable si ya está activa */
-        }
-
-        /* Siguiente (Derecha) */
-        .carousel-item.next {
-            transform: translate3d(110%, 0, -100px) scale(0.85) rotateY(-15deg);
-            opacity: 0.4;
-            z-index: 5;
-            filter: grayscale(80%) brightness(0.6);
-        }
-        .carousel-item.next:hover {
-            filter: grayscale(40%) brightness(0.8);
-            opacity: 0.6;
-        }
-
-        /* Anterior (Izquierda) */
-        .carousel-item.prev {
-            transform: translate3d(-110%, 0, -100px) scale(0.85) rotateY(15deg);
-            opacity: 0.4;
-            z-index: 5;
-            filter: grayscale(80%) brightness(0.6);
-        }
-        .carousel-item.prev:hover {
-            filter: grayscale(40%) brightness(0.8);
-            opacity: 0.6;
-        }
-
-        /* Ocultos (Detrás) */
-        .carousel-item.hidden {
-            transform: translate3d(0, 0, -200px) scale(0.5);
-            opacity: 0;
-            z-index: 0;
+        @media (prefers-reduced-motion: reduce) {
+            .mural-item, .mural-media video { transition: none; }
         }
 
         /* --- Footer --- */
@@ -564,28 +508,6 @@
             
             .hero h1 { font-size: 2.5rem; }
             .hero p { font-size: 1.2rem; }
-            
-            /* Ajuste del carrusel para móviles */
-            .carousel-track {
-                width: 80%; /* Más ancho en móvil relativo a pantalla */
-                max-width: 280px; 
-            }
-            
-            .carousel-item.next {
-                transform: translate3d(60%, 0, -150px) scale(0.8) rotateY(-10deg);
-            }
-            
-            .carousel-item.prev {
-                transform: translate3d(-60%, 0, -150px) scale(0.8) rotateY(10deg);
-            }
-
-            .carousel-nav-btn {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-            }
-            .carousel-nav-btn.prev { left: 10px; }
-            .carousel-nav-btn.next { right: 10px; }
         }
 
         /* Móviles (hasta 480px) */
@@ -650,13 +572,6 @@
                 border-bottom: 1px solid #333;
             }
             
-            /* Carrusel en móvil vertical */
-            .carousel-container {
-                height: 480px;
-            }
-            .carousel-content p {
-                font-size: 0.85rem; /* Texto más pequeño */
-            }
         }
 
         /* --- Modal "Cuenta Pioneer's" (Google) al entrar a Psynapsis --- */
@@ -994,71 +909,25 @@
     </div>
 
 
-    <!-- SECCIÓN DE PERFILES MODIFICADA (Carrusel con Controles) -->
-    
-    <div class="feature-split-intro">
+    <!-- MURAL: videos, mejoras, investigaciones y noticias.
+         Para agregar o cambiar tarjetas se edita SOLO mural/contenidos.js -->
+    <div class="feature-split-intro" id="mural">
         <div class="feature-text">
-            <h2>PERFILES.</h2>
-            <p>Descubre el enfoque ideal para ti: Profesional, Docente, Académico, Corporativo y Comercial.</p>
+            <h2>MURAL DE INGENIERÍA.</h2>
+            <p>Videos, mejoras del software, investigaciones y noticias del Hub.</p>
         </div>
     </div>
 
-    <!-- Contenedor del Carrusel -->
-    <div class="carousel-container">
-        <!-- Botones de Navegación Manual -->
-        <button class="carousel-nav-btn prev" id="prev-btn">&#10094;</button>
-        <button class="carousel-nav-btn next" id="next-btn">&#10095;</button>
-
-        <div class="carousel-track" id="profiles-track">
-            <!-- Los items serán renderizados aquí por JS o inyectados directamente -->
-            
-            <!-- Item 1: FORMANDO -->
-            <div class="carousel-item active" data-index="0">
-                <img src="../ImagenesPlataformas/web/ImgEstudiantes.webp" alt="Formando" onerror="this.onerror=null;this.src='https://placehold.co/600x400/141414/white?text=Formando';">
-                <div class="carousel-content">
-                    <h3>FORMANDO</h3>
-                    <p>En la educación, la formación es lo que una persona va obteniendo a lo largo de sus estudios y su vida. Material de estudio y desarrollo de actividades con miras al "Concepto de aptitud".</p>
-                </div>
-            </div>
-
-            <!-- Item 2: PROFESIONAL -->
-            <div class="carousel-item next" data-index="1">
-                <img src="../ImagenesPlataformas/web/img_perfilprofecionale_interfazopcioninicio.webp" alt="Profesional" onerror="this.onerror=null;this.src='https://placehold.co/600x400/141414/white?text=Profesional';">
-                <div class="carousel-content">
-                    <h3>PROFESIONAL</h3>
-                    <p>Los profesionales se rigen por códigos de ética y profesan un compromiso con la competencia, la integridad y el bien común. Responsables ante quienes sirven y ante la sociedad.</p>
-                </div>
-            </div>
-
-            <!-- Item 3: DOCENTE -->
-            <div class="carousel-item hidden" data-index="2">
-                <img src="../ImagenesPlataformas/web/img_perfildocente_interfazopcioninicio.webp" alt="Docente" onerror="this.onerror=null;this.src='https://placehold.co/600x400/141414/white?text=Docente';">
-                <div class="carousel-content">
-                    <h3>DOCENTE</h3>
-                    <p>Un docente es un profesional dedicado a la enseñanza y facilitación del aprendizaje, cuya función principal es transmitir conocimientos y habilidades a estudiantes en cualquier nivel.</p>
-                </div>
-            </div>
-
-            <!-- Item 4: CORPORATIVO -->
-            <div class="carousel-item hidden" data-index="3">
-                <img src="../ImagenesPlataformas/web/img_perfilcorporativo_interfazopcioninicio.webp" alt="Corporativo" onerror="this.onerror=null;this.src='https://placehold.co/600x400/141414/white?text=Corporativo';">
-                <div class="carousel-content">
-                    <h3>CORPORATIVO</h3>
-                    <p>Membresía donde una empresa paga una tarifa para que sus empleados accedan a beneficios exclusivos, recursos de desarrollo y eventos de networking.</p>
-                </div>
-            </div>
-
-            <!-- Item 5: COMERCIAL -->
-            <div class="carousel-item prev" data-index="4">
-                <img src="../ImagenesPlataformas/web/img_perfilcomercial_interfazopcioninicio.webp" alt="Comercial" onerror="this.onerror=null;this.src='https://placehold.co/600x400/141414/white?text=Comercial';">
-                <div class="carousel-content">
-                    <h3>COMERCIAL</h3>
-                    <p>Modelo de negocio basado en un acuerdo contractual donde el cliente paga una tarifa recurrente para acceder de forma continua a beneficios exclusivos y servicios.</p>
-                </div>
-            </div>
-
+    <section class="mural" id="mural-caja" aria-roledescription="carrusel" aria-label="Mural de ingeniería">
+        <div class="mural-pista" id="mural-pista"></div>
+        <div class="mural-mandos" id="mural-mandos">
+            <button type="button" id="mural-ant" aria-label="Anterior">&#10094;</button>
+            <div class="mural-puntos" id="mural-puntos"></div>
+            <button type="button" id="mural-sig" aria-label="Siguiente">&#10095;</button>
+            <button type="button" class="mural-pausa" id="mural-pausa"></button>
         </div>
-    </div>
+        <a class="mural-canal" id="mural-canal" target="_blank" rel="noopener" hidden>Ver todos los videos en YouTube</a>
+    </section>
     
     <footer>
         <p>¿Preguntas? Llama al +57 304-221-4098</p>
@@ -1120,6 +989,18 @@
                     </div>
                     <div class="pi-login">¿Ya eres Pioneer's? <a href="../Modales Plataforma/ModalPortalProyectosClaude.html">Ingresa al portal</a></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reproductor de los videos del mural -->
+    <div class="mv-modal" id="mv-modal" role="dialog" aria-modal="true" aria-labelledby="mv-titulo">
+        <div class="mv-box">
+            <button class="pi-close" id="mv-cerrar" aria-label="Cerrar">&times;</button>
+            <div class="mv-cuadro" id="mv-cuadro"></div>
+            <div class="mv-pie">
+                <div><h2 id="mv-titulo"></h2><small id="mv-credito"></small></div>
+                <a class="pi-btn primary" id="mv-destino"></a>
             </div>
         </div>
     </div>
@@ -1206,86 +1087,6 @@
                 });
             }
 
-            // --- Lógica del Carrusel 3D Automático y Manual ---
-            const items = document.querySelectorAll('.carousel-item');
-            const totalItems = items.length;
-            const prevBtn = document.getElementById('prev-btn');
-            const nextBtn = document.getElementById('next-btn');
-            const container = document.querySelector('.carousel-container');
-            let currentIndex = 0;
-            let autoRotate;
-
-            function updateCarousel() {
-                items.forEach((item, index) => {
-                    // Limpiar clases
-                    item.className = 'carousel-item';
-
-                    // Calcular distancia relativa circular
-                    // (0 = active, 1 = next, -1 = prev, etc)
-                    let diff = index - currentIndex;
-                    
-                    // Ajuste para loop infinito visual
-                    if (diff > totalItems / 2) diff -= totalItems;
-                    if (diff < -totalItems / 2) diff += totalItems;
-
-                    if (diff === 0) {
-                        item.classList.add('active');
-                    } else if (diff === 1) {
-                        item.classList.add('next');
-                        // Hacer clicable el item "next"
-                        item.onclick = () => { manualRotate(1); };
-                    } else if (diff === -1) {
-                        item.classList.add('prev');
-                        // Hacer clicable el item "prev"
-                        item.onclick = () => { manualRotate(-1); };
-                    } else {
-                        item.classList.add('hidden');
-                        item.onclick = null;
-                    }
-                });
-            }
-
-            // Función para rotar una posición (1 para derecha, -1 para izquierda)
-            function rotate(direction) {
-                if (direction === 1) {
-                    currentIndex = (currentIndex + 1) % totalItems;
-                } else {
-                    currentIndex = (currentIndex - 1 + totalItems) % totalItems;
-                }
-                updateCarousel();
-            }
-
-            // Función para rotación manual (resetea el timer)
-            function manualRotate(direction) {
-                rotate(direction);
-                resetTimer();
-            }
-
-            // Iniciar intervalo automático
-            function startTimer() {
-                autoRotate = setInterval(() => rotate(1), 3500);
-            }
-
-            function stopTimer() {
-                clearInterval(autoRotate);
-            }
-
-            function resetTimer() {
-                stopTimer();
-                startTimer();
-            }
-
-            // Event Listeners para botones
-            nextBtn.addEventListener('click', () => manualRotate(1));
-            prevBtn.addEventListener('click', () => manualRotate(-1));
-
-            // Pausar al pasar el mouse por encima (opcional, pero buena UX)
-            container.addEventListener('mouseenter', stopTimer);
-            container.addEventListener('mouseleave', startTimer);
-
-            // Iniciar todo
-            updateCarousel();
-            startTimer();
         });
     </script>
 
@@ -1513,6 +1314,7 @@
                 $('pi-alcance').style.display = h.alcance ? '' : 'none';
             }
 
+            window.abrirFichaCatalogo = id => abrir({ dataset: { tool: String(id) }, querySelector: () => null, focus() {} });
             let ultimoFoco = null;
             function abrir(tarjeta) {
                 const id = tarjeta.dataset.tool;
@@ -1622,6 +1424,193 @@
             $('pg-close').addEventListener('click', cerrar);
             modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) cerrar(); });
+        })();
+    </script>
+
+    <script src="../mural/contenidos.js"></script>
+    <script>
+        // --- Mural de la portada. Los contenidos están en mural/contenidos.js ---
+        (function () {
+            const SEGUNDOS = 8; // tiempo que dura cada tarjeta
+            const $ = id => document.getElementById(id);
+            const caja = $('mural-caja'), pista = $('mural-pista');
+            const lista = (window.MURAL || []).filter(c => c && c.titulo && !c.oculto);
+            if (!lista.length) { caja.style.display = 'none'; $('mural').style.display = 'none'; return; }
+
+            const COLOR = { 'mejora': 'verde', 'software': 'verde', 'investigación': 'oro', 'formación': 'oro' };
+            const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const ahorro = !!(navigator.connection && navigator.connection.saveData);
+            const crear = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
+
+            // --- Destinos: página, enlace externo, "ficha:N" o "programa:N" ---
+            function tarjetaInterna(destino) {
+                const m = /^(ficha|programa):(\w+)$/.exec(destino || '');
+                return m && document.querySelector(m[1] === 'ficha' ? `.card-info[data-tool="${m[2]}"]` : `.card-programa[data-programa="${m[2]}"]`);
+            }
+            const esInterno = d => /^(ficha|programa):/.test(d || '');
+            const esExterno = d => /^https?:/i.test(d || '') && new URL(d).host !== location.host;
+            function enlazar(a, destino) {
+                a.href = esInterno(destino) || !destino ? '#mural' : destino;
+                a.removeAttribute('target');
+                if (esExterno(destino)) { a.target = '_blank'; a.rel = 'noopener'; }
+            }
+            function abrirInterno(destino) {
+                const t = tarjetaInterna(destino);
+                if (t) t.click();
+                else if (/^ficha:/.test(destino) && window.abrirFichaCatalogo) window.abrirFichaCatalogo(destino.slice(6)); // herramienta sin tarjeta en la portada
+            }
+
+            // --- Tarjetas ---
+            const tarjetas = lista.map((c, i) => {
+                const a = crear('a', 'mural-item');
+                enlazar(a, c.video ? '' : c.destino);
+                a.draggable = false;
+                const media = crear('div', 'mural-media');
+                const img = crear('img');
+                img.alt = ''; img.loading = 'lazy'; img.draggable = false; img.src = c.imagen || '';
+                img.onerror = () => { img.style.display = 'none'; };
+                media.appendChild(img);
+                if (c.video) media.appendChild(crear('span', 'mural-play'));
+                const t = crear('div', 'mural-texto');
+                if (c.tipo) t.appendChild(crear('span', 'mural-tipo ' + (COLOR[c.tipo.toLowerCase()] || ''), c.tipo));
+                t.appendChild(crear('h3', '', c.titulo));
+                if (c.texto) t.appendChild(crear('p', '', c.texto));
+                const f = c.fecha && new Date(c.fecha + 'T12:00:00');
+                if (f && !isNaN(f)) t.appendChild(crear('span', 'mural-fecha', f.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })));
+                if (c.video || c.destino) t.appendChild(crear('span', 'mural-boton', c.video ? 'Ver el video' : (c.boton || 'Ver más')));
+                a.append(media, t);
+                a.addEventListener('click', e => {
+                    if (arrastro) { e.preventDefault(); return; }
+                    if (i !== actual) { e.preventDefault(); ir(i); return; }
+                    if (c.video) { e.preventDefault(); abrirVideo(c, a); }
+                    else if (esInterno(c.destino)) { e.preventDefault(); abrirInterno(c.destino); }
+                    else if (!c.destino) e.preventDefault();
+                });
+                pista.appendChild(a);
+                return a;
+            });
+            const puntos = lista.map((c, i) => {
+                const b = crear('button'); b.type = 'button'; b.setAttribute('aria-label', `${i + 1} de ${lista.length}: ${c.titulo}`);
+                b.addEventListener('click', () => ir(i));
+                $('mural-puntos').appendChild(b);
+                return b;
+            });
+            if (lista.length < 2) $('mural-mandos').style.display = 'none';
+
+            if (window.MURAL_CANAL) { $('mural-canal').href = window.MURAL_CANAL; $('mural-canal').hidden = false; }
+
+            // --- Movimiento ---
+            let actual = 0, reloj = null, arrastro = false;
+            let enPausa = reducido, encima = false, visible = !('IntersectionObserver' in window), modalAbierto = false;
+            const n = lista.length;
+
+            function pintar() {
+                tarjetas.forEach((a, i) => {
+                    const d = (i - actual + n) % n;
+                    a.className = 'mural-item' + (d === 0 ? ' activa' : d === 1 ? ' sig' : d === n - 1 ? ' ant' : '');
+                    a.tabIndex = d === 0 ? 0 : -1;
+                    a.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+                });
+                puntos.forEach((b, i) => b.setAttribute('aria-current', String(i === actual)));
+                actualizar();
+            }
+            function ir(i) { actual = (i + n) % n; pintar(); }
+
+            // El clip solo se descarga cuando su tarjeta está al frente y el mural está a la vista
+            function clip(i, mover) {
+                const c = lista[i], media = tarjetas[i].querySelector('.mural-media');
+                let v = media.querySelector('video');
+                if (!mover) { if (v) v.pause(); return; }
+                if (!c.vista || ahorro) return;
+                if (!v) {
+                    v = crear('video');
+                    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true');
+                    v.addEventListener('playing', () => v.classList.add('lista'));
+                    v.src = c.vista;
+                    media.insertBefore(v, media.querySelector('.mural-play'));
+                }
+                const p = v.play(); if (p) p.catch(() => {});
+            }
+            function actualizar() {
+                const activo = visible && !document.hidden && !modalAbierto && !enPausa;
+                tarjetas.forEach((_, i) => clip(i, activo && i === actual));
+                clearTimeout(reloj);
+                if (activo && !encima && n > 1) reloj = setTimeout(() => ir(actual + 1), SEGUNDOS * 1000);
+            }
+            function pintarPausa() {
+                const b = $('mural-pausa');
+                b.innerHTML = enPausa ? '<svg viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>';
+                b.setAttribute('aria-label', enPausa ? 'Reanudar el mural' : 'Pausar el mural');
+            }
+            $('mural-ant').addEventListener('click', () => ir(actual - 1));
+            $('mural-sig').addEventListener('click', () => ir(actual + 1));
+            $('mural-pausa').addEventListener('click', () => { enPausa = !enPausa; pintarPausa(); actualizar(); });
+            pista.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { encima = true; actualizar(); } });
+            pista.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { encima = false; actualizar(); } });
+            pista.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { encima = true; actualizar(); } });
+            pista.addEventListener('focusout', () => { encima = false; actualizar(); });
+            caja.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const enTarjeta = pista.contains(document.activeElement);
+                ir(actual + (e.key === 'ArrowRight' ? 1 : -1));
+                if (enTarjeta) tarjetas[actual].focus({ preventScroll: true });
+            });
+            document.addEventListener('visibilitychange', actualizar);
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; actualizar(); }, { threshold: 0.25 }).observe(caja);
+
+            // Deslizar con el dedo
+            let x0 = null, y0 = 0;
+            pista.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; arrastro = false; }, { passive: true });
+            pista.addEventListener('touchend', e => {
+                if (x0 === null) return;
+                const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+                x0 = null;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { arrastro = true; setTimeout(() => { arrastro = false; }, 350); ir(actual + (dx < 0 ? 1 : -1)); }
+            });
+
+            // --- Reproductor ---
+            const modal = $('mv-modal'), boton = $('mv-destino');
+            let destinoVideo = '', foco = null;
+            function abrirVideo(c, a) {
+                const yt = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/.exec(c.video);
+                const v = crear(yt ? 'iframe' : 'video');
+                if (yt) {
+                    v.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; v.allowFullscreen = true;
+                    v.referrerPolicy = 'strict-origin-when-cross-origin'; v.title = c.titulo;
+                    v.src = `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
+                } else { v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = c.imagen || ''; v.src = c.video; }
+                $('mv-cuadro').replaceChildren(v);
+                $('mv-titulo').textContent = c.titulo;
+                $('mv-credito').textContent = c.credito || '';
+                destinoVideo = c.destino || '';
+                boton.style.display = destinoVideo ? '' : 'none';
+                boton.textContent = c.boton || 'Ver más';
+                enlazar(boton, destinoVideo);
+                foco = a; modalAbierto = true;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                $('mv-cerrar').focus();
+                actualizar();
+            }
+            function cerrarVideo() {
+                modal.classList.remove('open');
+                $('mv-cuadro').replaceChildren();
+                document.body.style.overflow = '';
+                modalAbierto = false;
+                if (foco) foco.focus({ preventScroll: true });
+                actualizar();
+            }
+            $('mv-cerrar').addEventListener('click', cerrarVideo);
+            modal.addEventListener('click', e => { if (e.target === modal) cerrarVideo(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalAbierto) cerrarVideo(); });
+            boton.addEventListener('click', e => {
+                if (!esInterno(destinoVideo)) return;
+                e.preventDefault(); cerrarVideo(); abrirInterno(destinoVideo);
+            });
+
+            pintarPausa();
+            pintar();
         })();
     </script>
 
