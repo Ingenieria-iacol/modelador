@@ -93,13 +93,15 @@
         .mesa-tabs img { width: 32px; height: 32px; }
         .mesa-tabs [aria-pressed=true] { border-color: #ffb020; color: #fff; }
         .mesa-bt { flex: 0 0 auto; min-height: 40px; border-radius: 8px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+        .mesa-ayuda { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--eng-line); background: var(--ti-900); }
+        .mesa-ayuda button { display: flex; align-items: center; gap: 6px; min-height: 36px; border-radius: 8px; padding: 0 12px; font-size: 13.5px; }
         .mesa-aviso { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #33270d; color: #ffe2a8; font-size: 14px; }
         .mesa-aviso span { flex: 1 1 220px; }
         .mesa-hoja { position: relative; flex: 1; min-height: 0; }
         .mesa-hoja iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
         .mesa-hoja iframe[hidden] { display: none; }
         .mesa-carga { position: absolute; z-index: 1; left: 50%; top: 24px; transform: translateX(-50%); padding: 6px 14px; border-radius: 8px; background: var(--ti-800); color: var(--steel-200); font-size: 14px; }
-        @media (max-width: 640px) { .mesa-bt { padding: 0 10px; } }
+        @media (max-width: 640px) { .mesa-bt { padding: 0 10px; } .mesa-ayuda button { flex: 1; justify-content: center; padding: 0 6px; min-height: 40px; } }
         @media (max-width: 640px) { .gal-eq { flex-basis: 78%; } .gal-busca { width: 100%; } }
         /* Extensiones propias (calculadora, graficadora, notas y tareas) dentro de la mesa */
         .mesa-propia { position: absolute; inset: 0; overflow: auto; display: flex; padding: 16px; }
@@ -190,6 +192,10 @@
 <body>
     <div id="root"></div>
 
+    <!-- Tutorial, Curso y Saber más de cada herramienta -->
+    <script src="../AppsPlataforma/fichas_herramientas.js"></script>
+    <script src="../AppsPlataforma/fichas_tecnologias_basicas.js"></script>
+    <script src="tarjetas_herramientas.js"></script>
     <!-- JSX:INICIO -->
 <script>
 const { useState, useEffect, useRef, useMemo } = React;
@@ -827,7 +833,7 @@ const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
     document.documentElement.style.overflow = ver ? "hidden" : "";
     if (!ver) return;
     const esc = (e) => {
-      if (e.key === "Escape") setGrande(false);
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) setGrande(false);
     };
     window.addEventListener("keydown", esc);
     return () => {
@@ -862,6 +868,7 @@ const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
     else quitar(eq);
   };
   if (!app) return null;
+  const VF = window.VENTANA_FICHA, ficha = VF && app.url && VF.buscar(app.url);
   return /* @__PURE__ */ React.createElement("section", { ref, className: "mesa" + (grande ? " mesa-grande" : ""), "aria-label": "Extensi\xF3n abierta: " + app.name }, /* @__PURE__ */ React.createElement("div", { className: "mesa-barra" }, /* @__PURE__ */ React.createElement("div", { className: "mesa-tabs", role: "group", "aria-label": "Extensiones abiertas" }, abiertas.map((eq) => {
     const x = EXTENSIONES.find((e) => e.eq === eq);
     return /* @__PURE__ */ React.createElement("button", { key: eq, "aria-pressed": eq === activa, className: "key eng-focus", onClick: () => {
@@ -871,7 +878,10 @@ const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
   })), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => {
     playSound("click");
     setGrande(!grande);
-  } }, grande ? "Reducir" : "Ampliar"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", "aria-label": "Cerrar " + app.name, onClick: () => pedirCierre(activa) }, "Cerrar")), porCerrar === activa && /* @__PURE__ */ React.createElement("div", { className: "mesa-aviso", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, "Si cierras ", app.name, ", puedes perder lo que escribiste."), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => setPorCerrar(null) }, "Seguir aqu\xED"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => quitar(activa) }, "Cerrar de todos modos")), /* @__PURE__ */ React.createElement("div", { className: "mesa-hoja" }, !app.comp && !listas[activa] && /* @__PURE__ */ React.createElement("p", { className: "mesa-carga", role: "status" }, "Abriendo ", app.name, "..."), abiertas.map((eq) => {
+  } }, grande ? "Reducir" : "Ampliar"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", "aria-label": "Cerrar " + app.name, onClick: () => pedirCierre(activa) }, "Cerrar")), ficha && /* @__PURE__ */ React.createElement("div", { className: "mesa-ayuda", role: "group", "aria-label": "Aprender a usar " + app.name }, VF.secciones(ficha).map(([k, n]) => /* @__PURE__ */ React.createElement("button", { key: k, className: "key eng-focus", onClick: () => {
+    playSound("click");
+    VF.abrir(ficha, k);
+  } }, /* @__PURE__ */ React.createElement("span", { dangerouslySetInnerHTML: { __html: VF.icono(k) } }), n))), porCerrar === activa && /* @__PURE__ */ React.createElement("div", { className: "mesa-aviso", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, "Si cierras ", app.name, ", puedes perder lo que escribiste."), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => setPorCerrar(null) }, "Seguir aqu\xED"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => quitar(activa) }, "Cerrar de todos modos")), /* @__PURE__ */ React.createElement("div", { className: "mesa-hoja" }, !app.comp && !listas[activa] && /* @__PURE__ */ React.createElement("p", { className: "mesa-carga", role: "status" }, "Abriendo ", app.name, "..."), abiertas.map((eq) => {
     const x = EXTENSIONES.find((e) => e.eq === eq);
     if (x.comp) {
       const Propia = x.comp;

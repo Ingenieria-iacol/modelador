@@ -649,7 +649,7 @@
                 const ver = grande && !!activa;
                 document.documentElement.style.overflow = ver ? 'hidden' : '';
                 if (!ver) return;
-                const esc = (e) => { if (e.key === 'Escape') setGrande(false); };
+                const esc = (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) setGrande(false); };
                 window.addEventListener('keydown', esc);
                 return () => { window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; };
             }, [grande, activa]);
@@ -676,6 +676,8 @@
             const pedirCierre = (eq) => { playSound('click'); if (escritas.current[eq]) setPorCerrar(eq); else quitar(eq); };
 
             if (!app) return null;
+            // Tutorial, Curso y Saber más: salen de las fichas de Tecnologías Básicas, por la misma dirección de la aplicación
+            const VF = window.VENTANA_FICHA, ficha = VF && app.url && VF.buscar(app.url);
             return (
                 <section ref={ref} className={'mesa' + (grande ? ' mesa-grande' : '')} aria-label={'Extensión abierta: ' + app.name}>
                     <div className="mesa-barra">
@@ -688,6 +690,13 @@
                         <button className="key eng-focus mesa-bt" onClick={() => { playSound('click'); setGrande(!grande); }}>{grande ? 'Reducir' : 'Ampliar'}</button>
                         <button className="key eng-focus mesa-bt" aria-label={'Cerrar ' + app.name} onClick={() => pedirCierre(activa)}>Cerrar</button>
                     </div>
+                    {ficha && (
+                        <div className="mesa-ayuda" role="group" aria-label={'Aprender a usar ' + app.name}>
+                            {VF.secciones(ficha).map(([k, n]) => (
+                                <button key={k} className="key eng-focus" onClick={() => { playSound('click'); VF.abrir(ficha, k); }}><span dangerouslySetInnerHTML={{ __html: VF.icono(k) }}></span>{n}</button>
+                            ))}
+                        </div>
+                    )}
                     {porCerrar === activa && (
                         <div className="mesa-aviso" role="alert">
                             <span>Si cierras {app.name}, puedes perder lo que escribiste.</span>

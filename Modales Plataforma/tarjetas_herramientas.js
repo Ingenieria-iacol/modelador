@@ -3,13 +3,14 @@
    sin él, todas las aplicaciones de Labs: HERRAMIENTAS (AppsPlataforma/catalogo.html).
    Tutoriales, cursos y guías: FICHAS y AULAS (AppsPlataforma/fichas_herramientas.js).
    Una aplicación nueva en HERRAMIENTAS aparece sola; sin ficha muestra solo Ir y Saber más.
-   Enlace directo a una sección: ...html#cpd-tutorial, #cpd-curso o #cpd-saber */
+   Enlace directo a una sección: ...html#cpd-tutorial, #cpd-curso o #cpd-saber
+   En una página sin #lista-herramientas (Extensiones) no pinta tarjetas: solo ofrece la ventana en window.VENTANA_FICHA. */
 (function () {
   'use strict';
   const CATALOGO = '../AppsPlataforma/catalogo.html', CLIPS = '../Videos Plataforma/tutoriales/', FOTOS = '../ImagenesPlataformas/web/tutoriales/';
   const CAMPUS = '../Modales Plataforma/ModalDeCursosPerfilAcademico_V1.html?programa=';
   const lista = document.getElementById('lista-herramientas');
-  if (!lista) return;
+  const suelta = !lista; // la ventana se usa sin tarjetas y sin tocar la dirección de la página
   const FICHAS = window.FICHAS || {}, AULAS = window.AULAS || {};
   const SECCIONES = [['tutorial', 'Tutorial'], ['curso', 'Curso'], ['saber', 'Saber más']];
   const ICONO = {
@@ -21,7 +22,7 @@
   function el(tag, clase, texto) { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
   function enlace(clase, texto, url, fuera) { const a = el('a', clase, texto); a.href = url; if (fuera) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
   const claveDe = h => h.clave || String(h.id);
-  const grupo = lista.dataset.grupo;
+  const grupo = suelta ? 'extensiones' : lista.dataset.grupo;
   // Las de Labs abren dentro de Labs, sin pasar por el menú; las demás abren su propia página.
   const urlDe = h => grupo ? h.url : CATALOGO + '?app=' + encodeURIComponent(claveDe(h));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,7 +96,7 @@
     [...new Set(f.cursos.map(x => x.programa))].forEach(id => {
       const a = AULAS[id]; c.append(el('h3', '', a.nombre));
       f.cursos.filter(x => x.programa === id).forEach(x => { const d = el('div', 'fh-clase'); d.append(el('strong', '', (x.codigo ? x.codigo + ' · ' : '') + x.nombre), el('span', '', x.practica)); c.append(d); });
-      const b = el('div', 'th-bot'); if (a.url) b.append(enlace('th-b', 'Abrir el aula en Classroom', a.url, true)); b.append(enlace('th-b', a.url ? 'Ver el programa en el Campus' : 'Ver el curso en el Campus', CAMPUS + id)); c.append(b);
+      const b = el('div', 'th-bot'); if (a.url) b.append(enlace('th-b', 'Abrir el aula en Classroom', a.url, true)); b.append(enlace('th-b', a.url ? 'Ver el programa en el Campus' : 'Ver el curso en el Campus', CAMPUS + id, suelta)); c.append(b);
     });
     c.append(el('p', 'fh-nota', 'Si todavía no estás inscrito, entra primero al programa desde el Campus: allí están el contenido y el código de clase.'));
   }
@@ -116,17 +117,27 @@
     tabs.setAttribute('role', 'tablist'); c.setAttribute('role', 'tabpanel');
     SECCIONES.filter(([k]) => tiene(h, k)).forEach(([k, n]) => {
       const b = el('button', '', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === s);
-      b.onclick = () => { history.replaceState(history.state, '', '#' + claveDe(h) + '-' + k); pintar(h, k); v.querySelector('[aria-selected=true]').focus(); }; tabs.append(b);
+      b.onclick = () => { if (!suelta) history.replaceState(history.state, '', '#' + claveDe(h) + '-' + k); pintar(h, k); v.querySelector('[aria-selected=true]').focus(); }; tabs.append(b);
     });
     top.append(t, tabs, x); const ir = enlace('th-b ir', 'Ir a la herramienta', urlDe(h)); ir.insertAdjacentHTML('beforeend', icono('ir')); pie.append(ir);
-    v.append(top, c, pie); ({ tutorial, curso, saber })[s](h, c); v.scrollTop = 0;
+    v.append(top, c); if (!suelta) v.append(pie); ({ tutorial, curso, saber })[s](h, c); v.scrollTop = 0;
   }
-  function abrir(h, s) { pintar(h, s); if (!v.open) v.showModal(); document.documentElement.style.overflow = 'hidden'; }
-  function ocultar() { if (!v.open) return; v.close(); v.replaceChildren(); document.documentElement.style.overflow = ''; actual = null; }
+  function abrir(h, s) { pintar(h, s); if (!v.open) v.showModal(); if (!suelta) document.documentElement.style.overflow = 'hidden'; }
+  function ocultar() { if (!v.open) return; v.close(); v.replaceChildren(); if (!suelta) document.documentElement.style.overflow = ''; actual = null; }
   // Con el botón «atrás» del teléfono también se cierra la ventana.
-  function cerrar() { if (conHistoria) { conHistoria = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); ocultar(); }
+  function cerrar() { if (suelta) { ocultar(); return; } if (conHistoria) { conHistoria = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); ocultar(); }
   v.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
   v.addEventListener('click', e => { if (e.target === v) cerrar(); });
+
+  if (suelta) {
+    const todas = Object.values(window.GRUPOS || {}).flat();
+    window.VENTANA_FICHA = {
+      buscar: url => todas.find(h => h.url === url),
+      secciones: h => SECCIONES.filter(([k]) => tiene(h, k)),
+      icono, abrir
+    };
+    return;
+  }
 
   // --- Tarjetas ---
   function tarjeta(h) {
