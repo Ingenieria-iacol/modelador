@@ -176,7 +176,7 @@
   "archivo": "AppsPlataforma/appcalibradorcombustion.html",
   "app": "ThermoTrainer",
   "sub": "Simulador de calibración de combustión",
-  "ver": "2.0",
+  "ver": "2.1",
   "oscuro": false,
   "pdf": false,
   "css": ".modal-backdrop{top:var(--ek-hdr)!important;bottom:var(--ek-ftr)!important}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:2px}"

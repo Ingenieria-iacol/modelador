@@ -10,13 +10,6 @@
         const Svg = ({ size = 20, children }) => (
             <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
         );
-        const IconScan = ({ size }) => <Svg size={size}><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></Svg>;
-        const IconVideo = ({ size }) => <Svg size={size}><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 5.5-3.5v10L16 13.5"/></Svg>;
-        const IconSpeaker = ({ size }) => <Svg size={size}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></Svg>;
-        const IconInvoice = ({ size }) => <Svg size={size}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></Svg>;
-        const IconChat = ({ size }) => <Svg size={size}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></Svg>;
-        const IconClipboard = ({ size }) => <Svg size={size}><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><polyline points="9 14 11 16 15 12"/></Svg>;
-        const IconExternal = ({ size }) => <Svg size={size}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></Svg>;
         const IconClock = ({ size }) => <Svg size={size}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></Svg>;
         const IconCalc = ({ size }) => <Svg size={size}><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></Svg>;
         const IconGraph = ({ size }) => <Svg size={size}><path d="M3 3v18h18"/><path d="M7 15c2-8 4-8 6-2s4 4 6-5"/></Svg>;
@@ -603,6 +596,172 @@
         };
 
         // --- APP PRINCIPAL ---
+        // --- EQUIPOS DE LA GALERÍA: dibujados con el motor 3D de Isoflux (herramientas/equipos3d_extensiones) ---
+        const Equipo = ({ id }) => <img src={'../ImagenesPlataformas/web/extensiones/' + id + '.webp'} width="720" height="720" alt="" loading="lazy" decoding="async" />;
+
+        // --- GALERÍA: un solo estante que se recorre, por categoría o buscando ---
+        const EXTENSIONES = [
+            { eq: 'ocr', cat: 'oficina', name: 'OCR', desc: 'Convierte imágenes en texto editable.', url: '../extensiones/app_ocr_v1.html' },
+            { eq: 'video', cat: 'oficina', name: 'Grabar pantalla', desc: 'Graba tu pantalla para tutoriales y evidencias.', url: '../extensiones/app_grabar_pantalla_v1.html' },
+            { eq: 'voz', cat: 'oficina', name: 'Texto a voz', desc: 'Convierte texto escrito en audio.', url: '../extensiones/aap_texto_a_voz.html' },
+            { eq: 'cobro', cat: 'oficina', name: 'Generador ctas de cobro', desc: 'Genera cuentas de cobro listas para enviar.', url: '../extensiones/generador_ctas_de_cobro.html' },
+            { eq: 'docs', cat: 'oficina', name: 'CentralDocs', desc: 'Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.', url: '../AppsPlataforma/app_gestor_normativo.html' },
+            { eq: 'anemo', cat: 'calculo', name: 'Calculadora de ventilación', desc: 'Ventilación de un recinto según sus dimensiones y la potencia instalada.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html' },
+            { eq: 'multi', cat: 'calculo', name: 'Convertidor SIM', desc: 'Convierte unidades de magnitudes físicas del sistema internacional.', url: '../AppsPlataforma/Convertidor de unidades Todas las unidades.html' },
+            { eq: 'glp', cat: 'calculo', name: 'Convertidor universal GLP', desc: 'Convierte kg, galones, m³, BTU y kWh de gas LP.', url: '../AppsPlataforma/app_convertidor_universal_glp.html' },
+            { eq: 'alti', cat: 'validacion', name: 'Ventilación recintos 260 msnm', desc: 'NTC 3631: método alternativo para recintos hasta 260 metros sobre el nivel del mar.', url: '../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html' },
+            { eq: 'ducto', cat: 'validacion', name: 'Sistemas de evacuación', desc: 'NTC 3833: dimensionamiento y construcción de la evacuación de productos de la combustión.', url: '../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html' },
+            { eq: 'gases', cat: 'validacion', name: 'Verificaciones artefacto instalado', desc: 'NTC 3833: condiciones de instalación de artefactos que operan con gas.', url: '../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html' },
+            { eq: 'laser', cat: 'validacion', name: 'Localización extremos terminales', desc: 'NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.', url: '../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html' },
+            { eq: 'boro', cat: 'validacion', name: 'Inspector de vacíos internos', desc: 'Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.', url: '../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html' },
+            { eq: 'detector', cat: 'validacion', name: 'Ubicación de artefactos Tipo A', desc: 'NTC 3833: relación entre potencia y volumen, y CO ambiente.', url: '../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html' },
+            { eq: 'rejilla', cat: 'validacion', name: 'Inspector de ventilación', desc: 'NTC 3631: volumen, aberturas y lista de verificación del recinto.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html' },
+            { eq: 'maqueta', cat: 'validacion', name: 'Evalúa monoespacio', desc: 'NTC 3631 Anexo B: potencia máxima, ubicación y ventilación.', url: '../AppsPlataforma/app_anexo_b_ntc_3631.html' }
+        ];
+        const CATEGORIAS = [['todas', 'Todas'], ['oficina', 'Oficina y gestión'], ['calculo', 'Calculadoras y convertidores'], ['validacion', 'Validaciones técnicas']];
+        const plano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        // --- MESA DE TRABAJO: cada extensión se abre y se diligencia aquí mismo ---
+        // Cada una queda en su propio marco mientras esté abierta, así que cambiar de pestaña o ampliar no borra lo escrito.
+        const PERMISOS = 'display-capture; microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen';
+        const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
+            const [grande, setGrande] = useState(false);
+            const [listas, setListas] = useState({});      // ya terminaron de cargar
+            const [porCerrar, setPorCerrar] = useState(null);
+            const escritas = useRef({});                    // tienen algo diligenciado
+            const ref = useRef(null);
+            const app = EXTENSIONES.find(x => x.eq === activa);
+
+            useEffect(() => {
+                setPorCerrar(null);
+                const tab = ref.current && ref.current.querySelector('.mesa-tabs [aria-pressed=true]');
+                if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.offsetLeft - 8;
+                if (activa && ref.current) ref.current.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }, [activa]);
+            useEffect(() => {
+                const ver = grande && !!activa;
+                document.documentElement.style.overflow = ver ? 'hidden' : '';
+                if (!ver) return;
+                const esc = (e) => { if (e.key === 'Escape') setGrande(false); };
+                window.addEventListener('keydown', esc);
+                return () => { window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; };
+            }, [grande, activa]);
+
+            const alCargar = (eq, marco) => {
+                setListas(l => ({ ...l, [eq]: true }));
+                escritas.current[eq] = false;
+                try {
+                    const d = marco.contentDocument;
+                    // «Volver» sacaría la aplicación de su marco: aquí se usa Cerrar
+                    const st = d.createElement('style');
+                    st.textContent = '[data-ek-volver]{display:none!important}';
+                    d.head.appendChild(st);
+                    ['input', 'change'].forEach(t => d.addEventListener(t, () => { escritas.current[eq] = true; }, true));
+                } catch (e) { /* sin acceso al marco: la aplicación funciona igual */ }
+            };
+            const quitar = (eq) => {
+                setPorCerrar(null);
+                delete escritas.current[eq];
+                setListas(l => ({ ...l, [eq]: false }));
+                if (abiertas.length === 1) setGrande(false);
+                cerrar(eq);
+            };
+            const pedirCierre = (eq) => { playSound('click'); if (escritas.current[eq]) setPorCerrar(eq); else quitar(eq); };
+
+            if (!app) return null;
+            return (
+                <section ref={ref} className={'mesa' + (grande ? ' mesa-grande' : '')} aria-label={'Extensión abierta: ' + app.name}>
+                    <div className="mesa-barra">
+                        <div className="mesa-tabs" role="group" aria-label="Extensiones abiertas">
+                            {abiertas.map(eq => {
+                                const x = EXTENSIONES.find(e => e.eq === eq);
+                                return <button key={eq} aria-pressed={eq === activa} className="key eng-focus" onClick={() => { playSound('click'); setActiva(eq); }}><Equipo id={eq} /><span>{x.name}</span></button>;
+                            })}
+                        </div>
+                        <button className="key eng-focus mesa-bt" onClick={() => { playSound('click'); setGrande(!grande); }}>{grande ? 'Reducir' : 'Ampliar'}</button>
+                        <button className="key eng-focus mesa-bt" aria-label={'Cerrar ' + app.name} onClick={() => pedirCierre(activa)}>Cerrar</button>
+                    </div>
+                    {porCerrar === activa && (
+                        <div className="mesa-aviso" role="alert">
+                            <span>Si cierras {app.name}, puedes perder lo que escribiste.</span>
+                            <button className="key eng-focus mesa-bt" onClick={() => setPorCerrar(null)}>Seguir aquí</button>
+                            <button className="key eng-focus mesa-bt" onClick={() => quitar(activa)}>Cerrar de todos modos</button>
+                        </div>
+                    )}
+                    <div className="mesa-hoja">
+                        {!listas[activa] && <p className="mesa-carga" role="status">Abriendo {app.name}...</p>}
+                        {abiertas.map(eq => {
+                            const x = EXTENSIONES.find(e => e.eq === eq);
+                            return <iframe key={eq} src={x.url} title={x.name} allow={PERMISOS} hidden={eq !== activa} onLoad={(e) => alCargar(eq, e.currentTarget)}></iframe>;
+                        })}
+                    </div>
+                </section>
+            );
+        };
+
+        const Galeria = () => {
+            // La extensión abierta queda en la dirección (#glp): al volver del ingreso se abre de nuevo.
+            const [mesa, setMesa] = useState(() => {
+                const eq = location.hash.slice(1);
+                return EXTENSIONES.some(x => x.eq === eq) ? { abiertas: [eq], activa: eq } : { abiertas: [], activa: null };
+            });
+            useEffect(() => {
+                try { history.replaceState(null, '', mesa.activa ? '#' + mesa.activa : location.pathname + location.search); } catch (e) { /* copia local */ }
+            }, [mesa.activa]);
+            const abrir = (e, eq) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // el navegador conserva sus atajos
+                e.preventDefault();
+                playSound('click');
+                setMesa(m => ({ abiertas: m.abiertas.includes(eq) ? m.abiertas : [...m.abiertas, eq], activa: eq }));
+            };
+            const cerrar = (eq) => setMesa(m => {
+                const abiertas = m.abiertas.filter(x => x !== eq);
+                return { abiertas, activa: m.activa === eq ? abiertas[abiertas.length - 1] || null : m.activa };
+            });
+            const [cat, setCat] = useState('todas');
+            const [busca, setBusca] = useState('');
+            const [borde, setBorde] = useState([true, true]); // [en el inicio, en el final]
+            const ref = useRef(null);
+            const q = plano(busca.trim());
+            const lista = EXTENSIONES.filter(x => q
+                ? q.split(/\s+/).every(p => plano(x.name + ' ' + x.desc + ' ' + CATEGORIAS.find(c => c[0] === x.cat)[1]).includes(p))
+                : cat === 'todas' || x.cat === cat);
+            const medir = () => { const e = ref.current; if (e) setBorde([e.scrollLeft < 4, e.scrollLeft + e.clientWidth > e.scrollWidth - 4]); };
+            useEffect(() => { if (ref.current) ref.current.scrollLeft = 0; medir(); }, [cat, q]);
+            useEffect(() => { window.addEventListener('resize', medir); return () => window.removeEventListener('resize', medir); }, []);
+            const mover = (d) => { playSound('click'); ref.current.scrollBy({ left: d * ref.current.clientWidth * 0.85, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+            return (
+                <section aria-labelledby="h-gal">
+                    <div className="gal-cab">
+                        <div>
+                            <h2 id="h-gal" className="text-2xl md:text-3xl font-bold text-white">Galería de extensiones</h2>
+                            <p className="text-steel-400 mt-1 max-w-[60ch]">Toma un equipo del estante: se abre aquí mismo, debajo, y lo puedes ampliar.</p>
+                        </div>
+                        <input type="search" className="field gal-busca" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: ventilación, GLP, 3833..." aria-label="Buscar una extensión" />
+                    </div>
+                    <div className="gal-cats" role="group" aria-label="Categorías">
+                        {CATEGORIAS.map(([id, t]) => (
+                            <button key={id} aria-pressed={!q && cat === id} onClick={() => { playSound('click'); setBusca(''); setCat(id); }} className="key eng-focus">{t} <span>{id === 'todas' ? EXTENSIONES.length : EXTENSIONES.filter(x => x.cat === id).length}</span></button>
+                        ))}
+                    </div>
+                    <div className="gal-marco">
+                        <button className="key eng-focus gal-fl" style={{ left: 8 }} aria-label="Ver anteriores" hidden={borde[0]} onClick={() => mover(-1)}>‹</button>
+                        <div className="gal-est" ref={ref} onScroll={medir}>
+                            {lista.map(x => (
+                                <a key={x.eq} href={x.url} onClick={(e) => abrir(e, x.eq)} aria-current={x.eq === mesa.activa ? 'true' : undefined} className="gal-eq eng-focus">
+                                    <Equipo id={x.eq} />
+                                    <span className="gal-placa"><h3>{x.name}</h3><p>{x.desc}</p></span>
+                                </a>
+                            ))}
+                            {!lista.length && <p className="gal-nada">No hay una extensión con ese nombre. Prueba con otra palabra.</p>}
+                        </div>
+                        <button className="key eng-focus gal-fl" style={{ right: 8 }} aria-label="Ver siguientes" hidden={borde[1]} onClick={() => mover(1)}>›</button>
+                    </div>
+                    <Mesa abiertas={mesa.abiertas} activa={mesa.activa} setActiva={(eq) => setMesa(m => ({ ...m, activa: eq }))} cerrar={cerrar} />
+                </section>
+            );
+        };
+
         const App = () => {
             const [sound, setSound] = useState(soundOn);
             const toggleSound = () => {
@@ -610,15 +769,6 @@
                 store.set('ENTALPIA_sound', soundOn ? '1' : '0');
                 setSound(soundOn);
             };
-
-            const shortcuts = [
-                { name: "OCR", desc: "Convierte imágenes en texto editable.", icon: <IconScan size={22} />, url: "../extensiones/app_ocr_v1.html" },
-                { name: "Grabar pantalla", desc: "Graba tu pantalla para tutoriales y evidencias.", icon: <IconVideo size={22} />, url: "../extensiones/app_grabar_pantalla_v1.html" },
-                { name: "Texto a voz", desc: "Convierte texto escrito en audio.", icon: <IconSpeaker size={22} />, url: "../extensiones/aap_texto_a_voz.html" },
-                { name: "Generador ctas de cobro", desc: "Genera cuentas de cobro listas para enviar.", icon: <IconInvoice size={22} />, url: "../extensiones/generador_ctas_de_cobro.html" },
-                { name: "Chat INSE", desc: "Mensajería interna de INSE.", icon: <IconChat size={22} />, url: "../inse/Mensajeria _INSE.html" },
-                { name: "ATS", desc: "Abre la herramienta ATS.", icon: <IconClipboard size={22} />, url: "../extensiones/atsV1.html" },
-            ];
 
             return (
                 <div className="min-h-screen font-sans">
@@ -645,25 +795,7 @@
                     </header>
 
                     <main className="max-w-6xl mx-auto px-4 md:px-6 py-10 space-y-14">
-                        {/* Aplicaciones */}
-                        <section aria-labelledby="h-apps">
-                            <h2 id="h-apps" className="text-2xl md:text-3xl font-bold text-white">Aplicaciones</h2>
-                            <p className="text-steel-400 mt-1 max-w-[60ch]">Se abren en una pestaña nueva para que sigas trabajando aquí.</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-                                {shortcuts.map((link) => (
-                                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="app-card eng-focus group flex items-start gap-4 p-5 rounded-xl">
-                                        <div className="tile w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">{link.icon}</div>
-                                        <div className="min-w-0 flex-1">
-                                            <div className="flex items-center justify-between gap-2">
-                                                <h3 className="font-bold text-white">{link.name}</h3>
-                                                <span className="text-steel-400 group-hover:text-white transition-colors"><IconExternal size={16} /></span>
-                                            </div>
-                                            <p className="text-sm text-steel-300 mt-1 leading-relaxed">{link.desc}</p>
-                                        </div>
-                                    </a>
-                                ))}
-                            </div>
-                        </section>
+                        <Galeria />
 
                         {/* Herramientas */}
                         <section aria-labelledby="h-tools">
