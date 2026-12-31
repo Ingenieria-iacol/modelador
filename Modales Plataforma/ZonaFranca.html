@@ -178,7 +178,7 @@ hoja.addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b||(mov>6&
 hoja.addEventListener('focusin',e=>{if(e.target.matches('.bd:focus-visible')){pl.scrollTop=pl.scrollLeft=0;const r=e.target.getBoundingClientRect();if(r.left<0||r.right>W||r.top<70||r.bottom>H)ir((r.left+r.width/2-x0)/(bw*z),(r.top+r.height/2-y0)/(bw*z/PA),z,300)}});
 $('zm').onclick=()=>ir((W/2-x0)/(bw*z),(H/2-y0)/(bw*z/PA),Math.min(ZM,z*1.6),300);$('zn').onclick=()=>ir((W/2-x0)/(bw*z),(H/2-y0)/(bw*z/PA),Math.max(zmin,z/1.6),300);
 function campus(){const u=M+'Ciudadela.html';if(MUESTRA){open(u,'_blank','noopener');return}avisa('Entrando a la ciudadela…',6000);ir(px(85),py(-24,0),2.6,800,()=>{location.href=u})}
-function laboratorio(){const u=M+'LaboratorioCalibracion.html';if(MUESTRA){open(u,'_blank','noopener');return}avisa('Entrando al laboratorio…',6000);ir(px(85),py(43,5),2.6,800,()=>{location.href=u})}
+function laboratorio(){if(yo&&tiene('lab'))return abre(REC.find(r=>r.k==='lab'));dialogo('Laboratorio','El laboratorio se visita con la misma llave de su bodega. Toque su bodega en el plano, ábrala y encontrará la entrada al fondo.',[])}
 /* ---------- vuelo hasta el portón ---------- */
 let volo=false;const vid=$('vuelo').firstElementChild,lista=s=>new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>r(s);i.src=s});
 const clip=q=>{const u=IMG.vuelo[q];if(!u.startsWith('data:'))return u;const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return IMG.vuelo[q]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}))};
