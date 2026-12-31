@@ -605,8 +605,6 @@
             { eq: 'video', cat: 'oficina', name: 'Grabar pantalla', desc: 'Graba tu pantalla para tutoriales y evidencias.', url: '../extensiones/app_grabar_pantalla_v1.html' },
             { eq: 'voz', cat: 'oficina', name: 'Texto a voz', desc: 'Convierte texto escrito en audio.', url: '../extensiones/aap_texto_a_voz.html' },
             { eq: 'cobro', cat: 'oficina', name: 'Generador ctas de cobro', desc: 'Genera cuentas de cobro listas para enviar.', url: '../extensiones/generador_ctas_de_cobro.html' },
-            { eq: 'chat', cat: 'oficina', name: 'Chat INSE', desc: 'Mensajería interna de INSE.', url: '../inse/Mensajeria _INSE.html' },
-            { eq: 'ats', cat: 'oficina', name: 'ATS', desc: 'Abre la herramienta ATS.', url: '../extensiones/atsV1.html' },
             { eq: 'docs', cat: 'oficina', name: 'CentralDocs', desc: 'Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.', url: '../AppsPlataforma/app_gestor_normativo.html' },
             { eq: 'anemo', cat: 'calculo', name: 'Calculadora de ventilación', desc: 'Ventilación de un recinto según sus dimensiones y la potencia instalada.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html' },
             { eq: 'multi', cat: 'calculo', name: 'Convertidor SIM', desc: 'Convierte unidades de magnitudes físicas del sistema internacional.', url: '../AppsPlataforma/Convertidor de unidades Todas las unidades.html' },
