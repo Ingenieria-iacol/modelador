@@ -338,6 +338,13 @@
             color: #fff;
         }
 
+        /* Etiqueta de tarjetas que aún se están construyendo */
+        .dev-badge {
+            display: inline-block; margin-bottom: 8px; padding: 5px 11px; border-radius: 6px;
+            background: #ffc400; color: #141414; font-size: .8rem; font-weight: 800;
+            letter-spacing: .4px; text-transform: uppercase; box-shadow: 0 2px 10px rgba(0,0,0,.6);
+        }
+
         /* Efecto hover solo en dispositivos con ratón (no táctiles) */
         @media (hover: hover) {
             .card:hover {
@@ -774,21 +781,24 @@
             </a>
             
             <a href="../Modales Plataforma/modal_network.html" class="card">
-                <img id="card-img-1" src="../ImagenesPlataformas/web/img_simulaciones_sondas_interfazopcioninicio.webp" alt="Simulaciones y sondas" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Simulaciones';">
+                <img id="card-img-1" src="../ImagenesPlataformas/web/img_simulaciones_sondas_interfazopcioninicio.webp" alt="Sistemas periféricos" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Sistemas+Perif%C3%A9ricos';">
                 <div class="card-overlay">
-                    <div class="card-title">Simulaciones y Sondas</div>
+                    <span class="dev-badge">🚧 En desarrollo</span>
+                    <div class="card-title">Sistemas Periféricos</div>
                 </div>
             </a>
             <a href="../Modales Plataforma/tjt_ingenieriadeprocesoconsultoria.html" class="card">
-                <img id="card-img-2" src="../ImagenesPlataformas/web/img_ia_interfazopcioninicio.webp" alt="Consultorías" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=IA+Consultoria';">
+                <img id="card-img-2" src="../ImagenesPlataformas/web/img_ia_interfazopcioninicio.webp" alt="Por definir" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Por+definir';">
                 <div class="card-overlay">
-                    <div class="card-title">Ingeniería de proceso y Consultorías</div>
+                    <span class="dev-badge">🚧 En desarrollo</span>
+                    <div class="card-title">Por definir</div>
                 </div>
             </a>
             <a href="../Modales Plataforma/tjt_validacionestecnicas.html" class="card">
-                <img id="card-img-3" src="../ImagenesPlataformas/web/ImgUtilidades.webp" alt="Utilidades" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Utilidades';">
+                <img id="card-img-3" src="../ImagenesPlataformas/web/ImgUtilidades.webp" alt="Por definir" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Por+definir';">
                 <div class="card-overlay">
-                     <div class="card-title">Validaciones Tecnicas</div>
+                    <span class="dev-badge">🚧 En desarrollo</span>
+                    <div class="card-title">Por definir</div>
                 </div>
             </a>
             <a href="../Modales Plataforma/modal_extensiones_interfazdeopciondeiniciov1.html" class="card">
@@ -944,7 +954,7 @@
         <p style="font-size: 0.8rem;">© 2025 Software De Inteligencia Artificial - SofI.A.</p>
         <!-- Versión de la portada: subir data-version en cada cambio de esta página.
              La fecha sale sola: es la de publicación del archivo que el navegador tiene abierto (hora de Colombia). -->
-        <p id="version-portada" data-version="1.1" style="font-size: 0.8rem;">Versión 1.1</p>
+        <p id="version-portada" data-version="1.2" style="font-size: 0.8rem;">Versión 1.2</p>
         <script>
             (function () {
                 const p = document.getElementById('version-portada');
