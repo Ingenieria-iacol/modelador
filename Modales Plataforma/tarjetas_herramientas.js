@@ -46,7 +46,7 @@
   .fh-cu{padding:20px 24px;line-height:1.55;font-size:.95rem;color:#d6d6d6}
   .fh-cu h3{color:#fff;font-size:1.02rem;margin:22px 0 8px}.fh-cu h3:first-child{margin-top:0}.fh-cu p{margin-bottom:10px;max-width:72ch}
   .fh-cu ul,.fh-cu ol{padding-left:22px;max-width:72ch}.fh-cu li{margin-bottom:6px}
-  .fh-v{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}.fh-v video,.fh-v iframe{width:100%;height:100%;border:0;display:block}
+  .fh-v{position:relative;aspect-ratio:16/9;max-width:max(440px,calc((100dvh - 440px)*16/9));margin-inline:auto;background:#000;border-radius:6px;overflow:hidden}.fh-v video,.fh-v iframe{width:100%;height:100%;border:0;display:block}
   .fh-pasos{list-style:none;padding:0!important;margin-top:14px;display:grid;gap:4px;max-width:none!important}.fh-pasos li{margin:0}
   .fh-pasos button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:9px 12px;border:0;border-radius:6px;background:none;color:#c4c4c4;font:500 .95rem Inter,sans-serif;cursor:pointer}
   .fh-pasos button:hover{background:#242424}.fh-pasos button b{flex:none;width:26px;height:26px;border-radius:50%;background:#333;color:#fff;display:grid;place-items:center;font-size:.82rem}
@@ -71,7 +71,7 @@
     const ol = el('ol', 'fh-pasos');
     const bot = f.pasos.map(([s, t], i) => {
       const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('b', '', i + 1), el('span', '', t));
-      b.onclick = () => { if (!video.isConnected) marco.replaceChildren(video); video.currentTime = s + .05; video.play().catch(() => {}); };
+      b.onclick = () => { if (!video.isConnected) marco.replaceChildren(video); v.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); video.currentTime = s + .05; video.play().catch(() => {}); };
       li.append(b); ol.append(li); return b;
     });
     const marcar = () => { let k = 0; f.pasos.forEach(([s], i) => { if (video.currentTime >= s) k = i; }); bot.forEach((b, i) => i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
