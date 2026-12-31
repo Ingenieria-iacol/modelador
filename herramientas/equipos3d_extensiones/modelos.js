@@ -1,4 +1,4 @@
-/* Los 18 equipos de la galería de Extensiones, con el motor 3D de Isoflux (v168).
+/* Los equipos de la galería de Extensiones, con el motor 3D de Isoflux (v168).
    Unidades propias: el equipo cabe en x = ±9. x = derecha, y = arriba, z = hacia el frente.
    Colores: nombre de material de Isoflux o [color lineal, metal, rugosidad, grano]. */
 (function(root){
@@ -87,10 +87,21 @@ const E={
   /* ventana */cj(b,-7.82,5.4,3.4,.16,3.6,5,'alum',.05);for(const z of[2.2,4.6])cj(b,-7.72,5.4,z,.1,3,2.1,m(.10,.32,.55,0,.08),.02);
   /* cama, sofá, mesa */cj(b,-5,1.6,3.6,5.4,1,4.2,C.nogal,.12);cj(b,-4.9,2.4,3.6,5.2,.9,4,'blanco',.3);cj(b,-4,2.65,3.6,3.5,.7,4.15,C.tela,.25);for(const z of[2.6,4.6])cj(b,-6.8,3,z,1.1,.45,1.6,C.papel,.2);
   cj(b,5.4,1.8,4.6,4.8,1.2,2.2,C.coral,.3);cj(b,5.4,2.6,5.7,4.8,2,.7,C.coral,.25);for(const s of[-1,1])cj(b,5.4+s*2.3,2.2,4.7,.6,1.6,2.4,C.coral,.2);cy(b,3.4,2.4,2.65,-.4,1.7,C.haya,.05);cy(b,3.4,1,2.5,-.4,.2,'negro',.03);for(const[x,z]of[[1,-.4],[5.8,-.4]]){cy(b,x,1.8,2,z,.7,C.menta,.05);cy(b,x,1,1.9,z,.14,'acero',.02);}cj(b,5.4,1.1,2.6,5,.08,2.4,C.lino,.02);
-}
+},
+ /* calculadora científica de mesa */
+ calc(b){gira(b,[0,.4,0],-24,0,0,()=>{cj(b,0,8.2,-.2,11.6,16.4,1.9,'grafito',.9);cj(b,0,8.2,.75,10.8,15.6,.5,C.pizarra,.24);cj(b,0,13.5,1.05,9.4,3.5,.3,'negro',.14);lam(b,0,13.5,1.22,8.8,3,'calc');
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++)cj(b,-3.6+j*2.4,10.3-i*1.75,1.2,1.95,1.25,.8,i==5&&j==3?C.coral:j==3?'naranja':i<2?'azul':'blanco',.26);});cj(b,0,3.4,-6,5,6.6,.5,'acero',.12);cj(b,0,.25,-2.6,11,.5,8,'negro',.2);},
+ /* graficadora: pantalla de laboratorio con las dos curvas */
+ grafica(b){for(const s of[-1,1])cj(b,s*5.8,.4,0,1.8,.8,6.4,'caucho',.25);cj(b,0,6.6,0,17,11.6,6.4,'gris',.9);cj(b,0,6.6,3.1,16,10.6,.5,'grafito',.22);cj(b,-2.1,7,3.35,10.8,8.6,.35,'negro',.15);lam(b,-2.1,7,3.55,10.2,8,'grafica');
+  for(const[y,k]of[[10,C.marino],[6.9,'naranja']])b.en([5.7,y,3.3],'z',()=>{b.cil(0,.2,1.35,'negro',.05);b.torno([[.15,1.1],[1,1],[1.12,.85],[1.12,0]],k);b.caja([1.13,.5,0],.08,.7,.18,.03,'blanco');});for(let i=0;i<2;i++)for(let j=0;j<2;j++)cj(b,4.9+i*1.6,4.4-j*1.3,3.5,1.15,.75,.5,i+j?'blanco':'verde',.14);
+  b.camino(curva([[-5.6,12.2,0],[-5.4,14.2,0],[0,14.6,0],[5.4,14.2,0],[5.6,12.2,0]]),.42,'negro');for(const s of[-1,1])cj(b,s*5.6,12.5,0,1.3,.7,1.5,'acero',.15);},
+ /* libreta de argollas con lápiz */
+ notas(b){gira(b,[-1,.3,0],-26,6,0,()=>{cj(b,0,7.4,-.35,11.6,14.4,.4,C.marino,.12);cj(b,0,7.3,.1,11,13.6,.6,C.papel,.08);b.placa([0,7.3,.42],[0,0,1],[0,1,0],10.8,13.4,'notas');for(let i=0;i<9;i++)b.en([-4.6+i*1.15,14.1,.05],'x',()=>b.toro(.72,.13,'acero'));});cj(b,-1,2.6,-5.6,3,5.4,.4,C.nogal,.1);
+  gira(b,[6.4,1,4.6],0,34,0,()=>{b.en([0,0,0],'z',()=>{b.cil(-6,3.4,.62,'amar',.04);b.cil(-6.9,-6,.66,'acero',.05);b.cil(-7.9,-6.9,.6,C.coral,.2);b.torno([[3.4,.6],[5,.2]],C.haya);b.torno([[5,.2],[5.5,.02]],'negro');});});},
+ /* tablero de tareas pendientes */
+ tareas(b){gira(b,[0,.3,-1],-20,0,0,()=>{cj(b,0,7.6,0,12,15,.55,C.haya,.2);cj(b,0,7,.36,10.6,12.8,.16,C.papel,.05);b.placa([0,7,.46],[0,0,1],[0,1,0],10.4,12.6,'tareas');cj(b,0,14.1,.5,5.4,1.6,.55,'acero',.18);b.en([0,15,.45],'x',()=>b.cil(-2.2,2.2,.45,'acero',.08));});cj(b,0,2.8,-5.9,1.2,6,.4,C.nogal,.1);
+  gira(b,[4.9,1.1,5.2],0,-52,0,()=>{b.en([0,0,0],'z',()=>{b.cil(-4,2,.8,'verde',.15);b.cil(2,3.3,.55,'blanco',.05);b.torno([[3.3,.45],[4.2,.12]],'negro');});});},
 };
-/* rótulo que sigue la curva de un cilindro: tiras de la misma imagen */
-function lamCurva(b,x,z,R,w,y0,h,k){const n=10,T=w/R;b.franja(k,n,i=>{const a=PI/4-T/2+T*i/n;return[[x+Math.sin(a)*R,z+Math.cos(a)*R],[Math.sin(a),Math.cos(a)]];},y0,y0+h);}
 root.EXT3D=E;
 /* pantallas y rótulos: c = lienzo, R(clave, dibujo en 256×256) */
 root.EXT3D_CALCOS=(c,R)=>{
@@ -121,5 +132,9 @@ root.EXT3D_CALCOS=(c,R)=>{
  R('boro',()=>{c.fillStyle='#1a120c';c.fillRect(0,0,256,256);for(let i=7;i>0;i--){const v=20+i*17;c.fillStyle=`rgb(${v*1.15|0},${v*.86|0},${v*.6|0})`;c.beginPath();c.ellipse(132-(7-i)*3,128+(7-i)*3,i*19,i*24,0,0,7);c.fill();}c.fillStyle='#d8d8d2';c.fillRect(0,170,256,18);c.fillStyle='#e8b43a';c.fillRect(0,206,256,14);c.strokeStyle='#5cf09a';c.lineWidth=5;c.strokeRect(74,66,108,116);c.fillStyle='#ff4036';c.beginPath();c.arc(24,28,9,0,7);c.fill();});
  P('co',5.6,3,'#a9bfa0',W=>{T('0',W*.4,46,66,'#10180f','center',1);T('ppm',W*.72,58,24,'#10180f');T('CO',W*.15,20,20,'#10180f');T('NORMAL',W/2,88,15,'#10180f');});
  P('rejilla',7,3,N,W=>{T('ÁREA LIBRE',W/2,20,20,CI);T('600 cm²',W/2,62,44,'#fff');});
+ P('calc',8.8,3,'#a9bfa0',W=>{T('sin(30)+√(16)',W-12,24,22,'#10180f','right');T('4,5',W-12,68,50,'#10180f','right',1);T('DEG',10,88,14,'#10180f','left');});
+ P('grafica',10.2,8,N,W=>{c.strokeStyle='#23405a';c.lineWidth=.7;for(let i=1;i<10;i++){c.beginPath();c.moveTo(i*W/10,0);c.lineTo(i*W/10,100);c.moveTo(0,i*10);c.lineTo(W,i*10);c.stroke();}c.strokeStyle='#7f9bbb';c.lineWidth=1.3;c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,100);c.moveTo(0,62);c.lineTo(W,62);c.stroke();const G=(f,k)=>{c.strokeStyle=k;c.lineWidth=3;c.beginPath();for(let i=0;i<=80;i++){const x=i/80*20-10,y=62-f(x)*4.6;i?c.lineTo(i/80*W,y):c.moveTo(0,y);}c.stroke();};G(x=>x*x/10,'#ffb020');G(x=>4*Math.sin(x*.8),CI);T('f(x)',8,10,10,CI,'left');T('g(x)',34,10,10,'#ffb020','left');});
+ P('notas',10.8,13.4,'#fbf3cf',W=>{L(12,0,.8,100,'#e08a80');for(let i=0;i<9;i++)L(0,19+i*9,W,.6,'#a9c4dc');T('NOTAS',W/2+5,12,8,'#1d3f77');c.strokeStyle='#1d3f77';c.lineWidth=1.5;for(let i=0;i<5;i++){c.beginPath();for(let k=0;k<=40;k++){const x=16+k/40*(W-24)*[.95,.8,.9,.6,.4][i],y=25+i*9+Math.sin(k*1.7+i)*1.7;k?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}});
+ P('tareas',10.4,12.6,'#fafaf6',W=>{L(0,0,W,16,'#1b62b5');T('PENDIENTES',W/2,9,9,'#fff');for(let i=0;i<5;i++){const y=28+i*15;c.strokeStyle='#345';c.lineWidth=1.3;c.strokeRect(7,y-5,10,10);if(i<3){c.strokeStyle='#12944a';c.lineWidth=2.8;c.beginPath();c.moveTo(9,y);c.lineTo(12,y+3);c.lineTo(18,y-6);c.stroke();}L(24,y-2,W*[.55,.42,.6,.48,.36][i],4,i<3?'#a5adb5':'#39424d');}});
 };
 })(window);
