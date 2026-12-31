@@ -773,10 +773,10 @@
                 </div>
             </a>
             
-            <a href="../Modales Plataforma/tjt_convertidores_calculadoras.html" class="card">
-                <img id="card-img-1" src="../ImagenesPlataformas/web/img_calculadoras_interfazopcioninicio.webp" alt="Calculadoras" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Calculadoras';">
+            <a href="../Modales Plataforma/modal_network.html" class="card">
+                <img id="card-img-1" src="../ImagenesPlataformas/web/img_simulaciones_sondas_interfazopcioninicio.webp" alt="Simulaciones y sondas" onerror="this.onerror=null;this.src='https://placehold.co/300x200/141414/white?text=Simulaciones';">
                 <div class="card-overlay">
-                    <div class="card-title">Calculadoras y Convertidores</div>
+                    <div class="card-title">Simulaciones y Sondas</div>
                 </div>
             </a>
             <a href="../Modales Plataforma/tjt_ingenieriadeprocesoconsultoria.html" class="card">
@@ -942,6 +942,19 @@
         </div>
         <br>
         <p style="font-size: 0.8rem;">© 2025 Software De Inteligencia Artificial - SofI.A.</p>
+        <!-- Versión de la portada: subir data-version en cada cambio de esta página.
+             La fecha sale sola: es la de publicación del archivo que el navegador tiene abierto (hora de Colombia). -->
+        <p id="version-portada" data-version="1.1" style="font-size: 0.8rem;">Versión 1.1</p>
+        <script>
+            (function () {
+                const p = document.getElementById('version-portada');
+                const f = new Date(document.lastModified);
+                if (isNaN(f)) return;
+                const op = { timeZone: 'America/Bogota', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true };
+                const copia = location.hostname !== 'desarrollosdeia.org' && location.hostname !== 'www.desarrollosdeia.org';
+                p.textContent = 'Versión ' + p.dataset.version + (copia ? ' · Copia de prueba del ' : ' · Publicada el ') + f.toLocaleString('es-CO', op);
+            })();
+        </script>
     </footer>
 
     <!-- Ficha informativa de programas de la Escuela de Ingeniería ENTALPIA: solo informa; el acceso es por el Campus -->
