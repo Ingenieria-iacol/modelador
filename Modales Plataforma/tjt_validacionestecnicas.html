@@ -211,8 +211,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 40%;
+            height: 260px;
             /* Ruta especificada por el usuario */
             background-image: url('../ImagenesPlataformas/web/logo_entalpia.webp');
             background-repeat: no-repeat;
@@ -261,85 +261,6 @@
             padding-top: 20px;
         }
 
-        /* --- ESTILOS MEJORADOS PARA LAS TARJETAS (TOOL-ITEM) --- */
-        .tool-item {
-            display: flex;
-            gap: 20px;
-            padding: 15px;
-            border-radius: 8px; /* Bordes un poco más suaves */
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            text-decoration: none; 
-            color: inherit;     
-            position: relative; /* Necesario para posicionar el botón "Ir" */
-            border: 1px solid transparent; /* Para evitar saltos al añadir borde */
-        }
-
-        /* Efecto Hover en la Tarjeta */
-        .tool-item:hover { 
-            background-color: rgba(37, 37, 37, 0.8); /* Fondo semi-transparente al hover para ver marca de agua */
-            transform: scale(1.02); /* Ligero aumento de tamaño */
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            border-color: rgba(249, 115, 22, 0.3); /* Borde sutil naranja */
-        }
-
-        /* Botón "Ir" que aparece al hacer hover */
-        .go-btn {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%) translateX(10px);
-            background-color: #f97316; /* Naranja */
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            opacity: 0; /* Invisible por defecto */
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
-        }
-
-        /* Mostrar botón "Ir" al hacer hover en la tarjeta */
-        .tool-item:hover .go-btn {
-            opacity: 1;
-            transform: translateY(-50%) translateX(0);
-        }
-
-        /* MINIATURAS: Tamaño aumentado según solicitud */
-        .tool-thumbnail {
-            width: 180px;  /* Aumentado (antes 140px) */
-            height: 110px; /* Aumentado (antes 80px) */
-            background-color: #444;
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-        }
-        .tool-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.7;
-            transition: opacity 0.3s;
-        }
-        
-        .tool-item:hover .tool-thumbnail img {
-            opacity: 1; /* Imagen se aclara al hacer hover */
-        }
-
-        .tool-info {
-            flex-grow: 1;
-            padding-right: 60px; /* Espacio para que el botón "Ir" no tape texto */
-        }
-
-        .tool-info h4 { font-size: 1rem; margin-bottom: 5px; color: #fff; }
-        .tool-info p { font-size: 0.85rem; color: #aaa; }
-
         /* Detalles laterales */
         .details-col {
             font-size: 0.9rem;
@@ -366,25 +287,6 @@
             .hero-content { padding: 20px; }
             .action-buttons { gap: 10px; }
             .btn { font-size: 1rem; padding: 10px 20px; }
-            
-            /* Ajustes para móvil en hover */
-            .go-btn {
-                position: static;
-                opacity: 1;
-                transform: none;
-                margin-top: 10px;
-                display: inline-flex;
-                width: auto;
-            }
-            .tool-item {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .tool-thumbnail {
-                width: 100%;
-                height: 150px; /* Aún más grande en móvil para verse bien */
-            }
-            .tool-info { padding-right: 0; }
         }
     </style>
 </head>
@@ -448,103 +350,8 @@
 
                 <h3 class="tools-list-title">Módulos Incluidos</h3>
 
-                <!-- Lista de herramientas con Botón "Ir" integrado -->
-                
-                <!-- 1. Ventilacion recintos 260 msnm -->
-                <a href="../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgAnexoD_ntc3631.webp" alt="Combustión">
-                    </div>                    
-                    <div class="tool-info">
-                        <h4>2. Ventilacion recintos 260 msnm</h4>
-                        <p>NTC 3631: Metodo alternativo para ventilar recintos ubicados hasta 260 metros sobre el nivel del mar.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-                       
-                <!-- 2. Dimensionamiento y Construcción de Sistemas de Evacuación -->
-                <a href="../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgEvaluaNral4_NTC3833_V1Libre.webp" alt="Fluidos">
-                    </div>
-                    <div class="tool-info">
-                        <h4>3. Dimensionamiento y Construcción de Sistemas de Evacuación</h4>
-                        <p>NTC 3833: Evalue o determine las condiciones para la instalacion de un sistema de evacucion de los productos de la combustion (PDC).</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-                  
-                <!-- 3. Verificaciones Artefacto Instalado -->
-                <a href="../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgEvaluaNral5_NTC3833_V1Libre.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>4. Verificaciones Artefacto Instalado</h4>
-                        <p>NTC 3833: Evalue de acuerdo con la norma las condiciones de instalacion de artefactos que operan gas.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-
-                <!-- 4. Localización Extremos Terminales -->
-                <a href="../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgAppEvaluaNral6_NTC3833_V1Libre.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>4. Localización Extremos Terminales</h4>
-                        <p>XDetermine con base en los requerimientos normativos si la ubicacion de los puntos de descarga cumple con las distancias minimas.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-
-                <!-- 5. Inspector De Vacios Internos -->
-                <a href="../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgAppInspVaciosInternos_V1Libre.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>5. Inspector De Vacios Internos</h4>
-                        <p>Realice una evaluacion del un vacio interno segun su uso: Evacuacion, Ventilacion o Evacuacion y Ventilacion.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-
-                 <!-- 6. Ubicacion de artefactos Tipo A -->
-                <a href="../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgNTC3833_ReqUbicaArtefTipoA.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>6. Ubicacion de artefactos Tipo A</h4>
-                        <p>Levante un plano en planta, esta aplicacion permite crear un espacio mediante bloques de inserccion y elementos prediseñados, tan facil como pegar adhesivos o estiquer's.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-
-                 <!-- 7. Inspector De Ventilacion -->
-                <a href="../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgCalculadoras.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>7. Inspector De Ventilacion</h4>
-                        <p>Levante un plano en planta, esta aplicacion permite crear un espacio mediante bloques de inserccion y elementos prediseñados, tan facil como pegar adhesivos o estiquer's.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-                
-                <!-- 8. Evalua Monoespacio -->
-                <a href="../AppsPlataforma/app_anexo_b_ntc_3631.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImgMonoespacioV1_Libre.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>8. Evalua Monoespacio</h4>
-                        <p>Levante un plano en planta, esta aplicacion permite crear un espacio mediante bloques de inserccion y elementos prediseñados, tan facil como pegar adhesivos o estiquer's.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
+                <!-- Las tarjetas, sus tutoriales, cursos y guías se editan en AppsPlataforma/fichas_tecnologias_basicas.js -->
+                <div id="lista-herramientas" data-grupo="validaciones"><p class="th-aviso">Cargando aplicaciones…</p></div>
 
              </div>
             <!-- Columna Lateral -->
@@ -620,6 +427,9 @@
         setInterval(rotateBanner, 5000);
 
     </script>
+    <script src="../AppsPlataforma/fichas_herramientas.js"></script>
+    <script src="../AppsPlataforma/fichas_tecnologias_basicas.js"></script>
+    <script src="tarjetas_herramientas.js"></script>
 </body>
 </html>
 

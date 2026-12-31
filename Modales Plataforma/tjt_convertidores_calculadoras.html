@@ -210,8 +210,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 70%;
-            height: 70%;
+            width: 40%;
+            height: 260px;
             /* Ruta especificada por el usuario */
             background-image: url('../ImagenesPlataformas/web/logo_entalpia.webp');
             background-repeat: no-repeat;
@@ -260,84 +260,6 @@
             padding-top: 20px;
         }
 
-        /* --- ESTILOS MEJORADOS PARA LAS TARJETAS (TOOL-ITEM) --- */
-        .tool-item {
-            display: flex;
-            gap: 20px;
-            padding: 15px;
-            border-radius: 8px; /* Bordes un poco más suaves */
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            text-decoration: none; 
-            color: inherit;     
-            position: relative; /* Necesario para posicionar el botón "Ir" */
-            border: 1px solid transparent; /* Para evitar saltos al añadir borde */
-        }
-
-        /* Efecto Hover en la Tarjeta */
-        .tool-item:hover { 
-            background-color: rgba(37, 37, 37, 0.8); /* Fondo semi-transparente al hover para ver marca de agua */
-            transform: scale(1.02); /* Ligero aumento de tamaño */
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            border-color: rgba(34, 197, 94, 0.3); /* Borde sutil verde */
-        }
-
-        /* Botón "Ir" que aparece al hacer hover */
-        .go-btn {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%) translateX(10px);
-            background-color: #22c55e; /* Verde */
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            opacity: 0; /* Invisible por defecto */
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-        }
-
-        /* Mostrar botón "Ir" al hacer hover en la tarjeta */
-        .tool-item:hover .go-btn {
-            opacity: 1;
-            transform: translateY(-50%) translateX(0);
-        }
-
-        /* MINIATURAS: Tamaño aumentado según solicitud */
-        .tool-thumbnail {
-            width: 180px;  /* Aumentado (antes 140px) */
-            height: 110px; /* Aumentado (antes 80px) */
-            background-color: #444;
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-        }
-        .tool-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.7;
-            transition: opacity 0.3s;
-        }
-        
-        .tool-item:hover .tool-thumbnail img {
-            opacity: 1; /* Imagen se aclara al hacer hover */
-        }
-
-        .tool-info {
-            flex-grow: 1;
-            padding-right: 60px; /* Espacio para que el botón "Ir" no tape texto */
-        }
-
-        .tool-info h4 { font-size: 1rem; margin-bottom: 5px; color: #fff; }
-        .tool-info p { font-size: 0.85rem; color: #aaa; }
-
         /* Detalles laterales */
         .details-col {
             font-size: 0.9rem;
@@ -364,25 +286,6 @@
             .hero-content { padding: 20px; }
             .action-buttons { gap: 10px; }
             .btn { font-size: 1rem; padding: 10px 20px; }
-            
-            /* Ajustes para móvil en hover */
-            .go-btn {
-                position: static;
-                opacity: 1;
-                transform: none;
-                margin-top: 10px;
-                display: inline-flex;
-                width: auto;
-            }
-            .tool-item {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .tool-thumbnail {
-                width: 100%;
-                height: 150px; /* Aún más grande en móvil para verse bien */
-            }
-            .tool-info { padding-right: 0; }
         }
     </style>
 </head>
@@ -445,44 +348,8 @@
 
                 <h3 class="tools-list-title">Módulos Incluidos</h3>
 
-                <!-- Lista de herramientas con Botón "Ir" integrado -->
-                
-                <!-- 1. Calculadora de ventilacion -->
-                <a href="../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImCalculadoraEspecializada.webp" alt="Ventilacion">
-                    </div>
-                    <div class="tool-info">
-                        <h4>1. Calculadora de ventilacion</h4>
-                        <p>Determina la capacidad de ventilacion de un recinto ingresando las 3 dimensiones del espacio y la potencia instalada.</p>
-                    </div>
-                    <!-- Botón Flotante -->
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
-
-                <!-- 2. Convertidor SIM -->
-                <a href="../AppsPlataforma/Convertidor de unidades Todas las unidades.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/ImagenConvertidorUniversalDeUnidades.webp" alt="Combustión">
-                    </div>                    
-                    <div class="tool-info">
-                        <h4>2. Convertidor SIM</h4>
-                        <p>Realiza conversiones entre variables fisicas del sistema internacional de medida.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>                      
-                               
-                <!-- 3. Convertidor universal GLP -->
-                <a href="../AppsPlataforma/app_convertidor_universal_glp.html" class="tool-item">
-                    <div class="tool-thumbnail">
-                        <img src="../ImagenesPlataformas/web/Imagen004convertidorGLP.webp" alt="Combustión">
-                    </div>
-                    <div class="tool-info">
-                        <h4>3. Convertidor universal GLP</h4>
-                        <p>Realice conversiones de flujo masico basicas asociadas al gas LP.</p>
-                    </div>
-                    <span class="go-btn">Ir <i data-lucide="arrow-right" size="16"></i></span>
-                </a>
+                <!-- Las tarjetas, sus tutoriales, cursos y guías se editan en AppsPlataforma/fichas_tecnologias_basicas.js -->
+                <div id="lista-herramientas" data-grupo="calculadoras"><p class="th-aviso">Cargando aplicaciones…</p></div>
 
              </div>
             <!-- Columna Lateral -->
@@ -558,6 +425,9 @@
         setInterval(rotateBanner, 5000);
 
     </script>
+    <script src="../AppsPlataforma/fichas_herramientas.js"></script>
+    <script src="../AppsPlataforma/fichas_tecnologias_basicas.js"></script>
+    <script src="tarjetas_herramientas.js"></script>
 </body>
 </html>
 
