@@ -599,31 +599,32 @@
 
         // --- APP PRINCIPAL ---
         // --- EQUIPOS DE LA GALERÍA: dibujados con el motor 3D de Isoflux (herramientas/equipos3d_extensiones) ---
+        // En reposo es una imagen fija; el equipo señalado lo dibuja en vivo vendor/extensiones3d.js, con el mismo encuadre.
         const Equipo = ({ id }) => <img src={'../ImagenesPlataformas/web/extensiones/' + id + '.webp'} width="720" height="720" alt="" loading="lazy" decoding="async" />;
 
         // Las que traen «comp» están hechas en esta misma página; las demás se abren con su «url».
         // --- GALERÍA: un solo estante que se recorre, por categoría o buscando ---
         const EXTENSIONES = [
-            { eq: 'ocr', cat: 'oficina', name: 'OCR', desc: 'Convierte imágenes en texto editable.', url: '../extensiones/app_ocr_v1.html' },
-            { eq: 'video', cat: 'oficina', name: 'Grabar pantalla', desc: 'Graba tu pantalla para tutoriales y evidencias.', url: '../extensiones/app_grabar_pantalla_v1.html' },
-            { eq: 'voz', cat: 'oficina', name: 'Texto a voz', desc: 'Convierte texto escrito en audio.', url: '../extensiones/aap_texto_a_voz.html' },
-            { eq: 'cobro', cat: 'oficina', name: 'Generador ctas de cobro', desc: 'Genera cuentas de cobro listas para enviar.', url: '../extensiones/generador_ctas_de_cobro.html' },
-            { eq: 'docs', cat: 'oficina', name: 'CentralDocs', desc: 'Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.', url: '../AppsPlataforma/app_gestor_normativo.html' },
-            { eq: 'notas', cat: 'oficina', name: 'Notas rápidas', desc: 'Escribe recordatorios: quedan guardados en este navegador.', comp: NotesWidget },
-            { eq: 'tareas', cat: 'oficina', name: 'Tareas pendientes', desc: 'Lista de pendientes para marcar a medida que avanzas.', comp: TodoWidget },
-            { eq: 'calc', cat: 'calculo', name: 'Calculadora científica', desc: 'Operaciones, trigonometría, logaritmos, raíces y potencias.', comp: CalculatorWidget },
-            { eq: 'grafica', cat: 'calculo', name: 'Graficadora', desc: 'Dibuja dos funciones a la vez y lee sus valores con el cursor.', comp: GraphWidget },
-            { eq: 'anemo', cat: 'calculo', name: 'Calculadora de ventilación', desc: 'Ventilación de un recinto según sus dimensiones y la potencia instalada.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html' },
-            { eq: 'multi', cat: 'calculo', name: 'Convertidor SIM', desc: 'Convierte unidades de magnitudes físicas del sistema internacional.', url: '../AppsPlataforma/Convertidor de unidades Todas las unidades.html' },
-            { eq: 'glp', cat: 'calculo', name: 'Convertidor universal GLP', desc: 'Convierte kg, galones, m³, BTU y kWh de gas LP.', url: '../AppsPlataforma/app_convertidor_universal_glp.html' },
-            { eq: 'alti', cat: 'validacion', name: 'Ventilación recintos 260 msnm', desc: 'NTC 3631: método alternativo para recintos hasta 260 metros sobre el nivel del mar.', url: '../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html' },
-            { eq: 'ducto', cat: 'validacion', name: 'Sistemas de evacuación', desc: 'NTC 3833: dimensionamiento y construcción de la evacuación de productos de la combustión.', url: '../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html' },
-            { eq: 'gases', cat: 'validacion', name: 'Verificaciones artefacto instalado', desc: 'NTC 3833: condiciones de instalación de artefactos que operan con gas.', url: '../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html' },
-            { eq: 'laser', cat: 'validacion', name: 'Localización extremos terminales', desc: 'NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.', url: '../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html' },
-            { eq: 'boro', cat: 'validacion', name: 'Inspector de vacíos internos', desc: 'Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.', url: '../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html' },
-            { eq: 'detector', cat: 'validacion', name: 'Ubicación de artefactos Tipo A', desc: 'NTC 3833: relación entre potencia y volumen, y CO ambiente.', url: '../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html' },
-            { eq: 'rejilla', cat: 'validacion', name: 'Inspector de ventilación', desc: 'NTC 3631: volumen, aberturas y lista de verificación del recinto.', url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html' },
-            { eq: 'maqueta', cat: 'validacion', name: 'Evalúa monoespacio', desc: 'NTC 3631 Anexo B: potencia máxima, ubicación y ventilación.', url: '../AppsPlataforma/app_anexo_b_ntc_3631.html' }
+            { eq: 'ocr', cat: 'oficina', name: 'OCR', desc: 'Convierte imágenes en texto editable.', hace: ['Sube la foto o el escaneado de un documento.', 'Reconoce el texto en español y en inglés.', 'Descárgalo para seguir en Word o en Excel.'], url: '../extensiones/app_ocr_v1.html' },
+            { eq: 'video', cat: 'oficina', name: 'Grabar pantalla', desc: 'Graba tu pantalla para tutoriales y evidencias.', hace: ['Elige la pantalla completa, una ventana o una pestaña.', 'Mira la vista previa mientras grabas.', 'Descarga el video al terminar.'], url: '../extensiones/app_grabar_pantalla_v1.html' },
+            { eq: 'voz', cat: 'oficina', name: 'Texto a voz', desc: 'Convierte texto escrito en audio.', hace: ['Carga un archivo de texto, PDF o Excel.', 'Elige la voz que lo va a leer.', 'Reproduce, pausa y reanuda cuando quieras.'], url: '../extensiones/aap_texto_a_voz.html' },
+            { eq: 'cobro', cat: 'oficina', name: 'Generador ctas de cobro', desc: 'Genera cuentas de cobro listas para enviar.', hace: ['Pon el logo de tu empresa.', 'Escribe los datos del deudor y del pago.', 'Genera el documento y descárgalo.'], url: '../extensiones/generador_ctas_de_cobro.html' },
+            { eq: 'docs', cat: 'oficina', name: 'CentralDocs', desc: 'Biblioteca técnica y normativa, con un bibliotecario que orienta la consulta.', hace: ['Reúne decretos, resoluciones, NTC y certificados.', 'Filtra por carpeta o busca por nombre o código.', 'Abre el documento que necesitas.'], url: '../AppsPlataforma/app_gestor_normativo.html' },
+            { eq: 'notas', cat: 'oficina', name: 'Notas rápidas', desc: 'Escribe recordatorios: quedan guardados en este navegador.', hace: ['Escribe sin preocuparte por guardar.', 'Tus notas siguen ahí cuando vuelves.'], comp: NotesWidget },
+            { eq: 'tareas', cat: 'oficina', name: 'Tareas pendientes', desc: 'Lista de pendientes para marcar a medida que avanzas.', hace: ['Agrega tus pendientes uno a uno.', 'Márcalos al terminar o elimínalos.', 'La lista queda guardada en este navegador.'], comp: TodoWidget },
+            { eq: 'calc', cat: 'calculo', name: 'Calculadora científica', desc: 'Operaciones, trigonometría, logaritmos, raíces y potencias.', hace: ['Escribe la operación completa o usa las teclas.', 'Trabaja con senos, logaritmos, raíces y potencias.'], comp: CalculatorWidget },
+            { eq: 'grafica', cat: 'calculo', name: 'Graficadora', desc: 'Dibuja dos funciones a la vez y lee sus valores con el cursor.', hace: ['Escribe una o dos funciones de x.', 'Acerca, aleja y ajusta el rango.', 'Pasa el cursor y lee los valores.'], comp: GraphWidget },
+            { eq: 'anemo', cat: 'calculo', name: 'Calculadora de ventilación', desc: 'Ventilación de un recinto según sus dimensiones y la potencia instalada.', hace: ['Escribe las medidas del recinto y la potencia instalada.', 'Te dice si el espacio es confinado o no confinado.', 'Descarga el informe en PDF.'], url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html' },
+            { eq: 'multi', cat: 'calculo', name: 'Convertidor SIM', desc: 'Convierte unidades de magnitudes físicas del sistema internacional.', hace: ['Cubre 12 magnitudes: presión, caudal, energía, potencia y más.', 'Muestra el factor de equivalencia.', 'Invierte la conversión con un clic.'], url: '../AppsPlataforma/Convertidor de unidades Todas las unidades.html' },
+            { eq: 'glp', cat: 'calculo', name: 'Convertidor universal GLP', desc: 'Convierte kg, galones, m³, BTU y kWh de gas LP.', hace: ['Escribe una cantidad y mírala en todas sus unidades.', 'Calcula cuánto gas natural entrega la misma energía.', 'Muestra el desarrollo con tus valores.'], url: '../AppsPlataforma/app_convertidor_universal_glp.html' },
+            { eq: 'alti', cat: 'validacion', name: 'Ventilación recintos 260 msnm', desc: 'NTC 3631: método alternativo para recintos hasta 260 metros sobre el nivel del mar.', hace: ['Verifica el suministro de aire para artefactos a gas.', 'Aplica los métodos alternativos del Anexo D.'], url: '../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html' },
+            { eq: 'ducto', cat: 'validacion', name: 'Sistemas de evacuación', desc: 'NTC 3833: dimensionamiento y construcción de la evacuación de productos de la combustión.', hace: ['Revisa ventilación, materiales e independencia.', 'Comprueba la geometría del ducto.'], url: '../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html' },
+            { eq: 'gases', cat: 'validacion', name: 'Verificaciones artefacto instalado', desc: 'NTC 3833: condiciones de instalación de artefactos que operan con gas.', hace: ['Guía la prueba de revoco paso a paso.', 'Verifica la hermeticidad con el artefacto funcionando.'], url: '../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html' },
+            { eq: 'laser', cat: 'validacion', name: 'Localización extremos terminales', desc: 'NTC 3833: revisa si los puntos de descarga cumplen las distancias mínimas.', hace: ['Elige el tipo de artefacto y ubica la descarga.', 'Evalúa las distancias en tiempo real.'], url: '../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html' },
+            { eq: 'boro', cat: 'validacion', name: 'Inspector de vacíos internos', desc: 'Evalúa un vacío interno según su uso: evacuación, ventilación o ambos.', hace: ['Verifica las dimensiones mínimas del vacío interno.', 'Aplica el Anexo C de la NTC 3631.'], url: '../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html' },
+            { eq: 'detector', cat: 'validacion', name: 'Ubicación de artefactos Tipo A', desc: 'NTC 3833: relación entre potencia y volumen, y CO ambiente.', hace: ['Compara la potencia conjunta con el volumen disponible.', 'Verifica el monóxido de carbono en el ambiente.'], url: '../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html' },
+            { eq: 'rejilla', cat: 'validacion', name: 'Inspector de ventilación', desc: 'NTC 3631: volumen, aberturas y lista de verificación del recinto.', hace: ['Analiza el volumen y dimensiona las aberturas.', 'Recorre la lista de verificación del recinto.', 'Entrega el informe firmado.'], url: '../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html' },
+            { eq: 'maqueta', cat: 'validacion', name: 'Evalúa monoespacio', desc: 'NTC 3631 Anexo B: potencia máxima, ubicación y ventilación.', hace: ['Pensada para apartaestudios y lofts.', 'Calcula la potencia máxima según el volumen.', 'Revisa la ubicación frente al dormitorio.'], url: '../AppsPlataforma/app_anexo_b_ntc_3631.html' }
         ];
         const CATEGORIAS = [['todas', 'Todas'], ['oficina', 'Oficina y gestión'], ['calculo', 'Calculadoras y convertidores'], ['validacion', 'Validaciones técnicas']];
         const plano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -707,6 +708,7 @@
             );
         };
 
+        const con = (q) => matchMedia(q).matches;
         const Galeria = () => {
             // La extensión abierta queda en la dirección (#glp): al volver del ingreso se abre de nuevo.
             const [mesa, setMesa] = useState(() => {
@@ -730,6 +732,59 @@
             const [busca, setBusca] = useState('');
             const [borde, setBorde] = useState([true, true]); // [en el inicio, en el final]
             const ref = useRef(null);
+            // --- EQUIPO SEÑALADO: crece, gira sobre su eje y muestra su descripción al lado ---
+            const [foco, setFoco] = useState(null);         // { eq, lado: 'der' | 'izq' | null }
+            const [motor, setMotor] = useState(!!window.EXT3);
+            const espera = useRef(0);
+            const nodo = (eq) => ref.current && ref.current.querySelector('[data-eq="' + eq + '"]');
+            const ladoDe = (eq) => {
+                const a = nodo(eq).getBoundingClientRect(), m = ref.current.getBoundingClientRect();
+                return m.right - a.right >= a.left - m.left ? 'der' : 'izq';
+            };
+            const senalar = (eq, ms) => {
+                clearTimeout(espera.current);
+                espera.current = setTimeout(() => setFoco(eq && nodo(eq) ? { eq, lado: ladoDe(eq) } : null), ms);
+            };
+            // los equipos a la vista se alistan antes de que el puntero llegue
+            const alistar = () => {
+                const e = ref.current;
+                if (!window.EXT3 || !e || con('(hover: none)')) return;
+                const m = e.getBoundingClientRect();
+                EXT3.preparar([...e.querySelectorAll('[data-eq]')].filter(a => { const c = a.getBoundingClientRect(); return c.right > m.left && c.left < m.right; }).map(a => a.dataset.eq));
+            };
+            // en el teléfono no hay puntero: da una vuelta el equipo que queda al centro
+            const alCentro = () => {
+                const e = ref.current;
+                if (!e || !con('(hover: none)') || mesa.activa) return;
+                const m = e.getBoundingClientRect(), x = m.left + m.width / 2;
+                const a = [...e.querySelectorAll('[data-eq]')].find(n => { const c = n.getBoundingClientRect(); return c.left <= x && c.right > x; });
+                setFoco(f => a ? (f && f.eq === a.dataset.eq ? f : { eq: a.dataset.eq, lado: null }) : null);
+            };
+            const quieto = useRef(0);
+            const alRecorrer = () => { medir(); clearTimeout(quieto.current); quieto.current = setTimeout(() => { alistar(); alCentro(); setFoco(f => f && f.lado && nodo(f.eq) ? { eq: f.eq, lado: ladoDe(f.eq) } : f); }, 220); };
+            useEffect(() => {
+                if (window.EXT3) return;
+                const s = document.createElement('script');
+                s.src = 'vendor/extensiones3d.js';
+                s.onload = () => setMotor(true);            // si no carga, el equipo crece sin girar
+                const t = setTimeout(() => document.head.appendChild(s), 300);
+                return () => clearTimeout(t);
+            }, []);
+            useEffect(() => {
+                clearTimeout(espera.current);
+                setFoco(null);
+                if (!motor || mesa.activa) return;
+                const t = setTimeout(() => { alistar(); alCentro(); }, 150);
+                return () => clearTimeout(t);
+            }, [motor, cat, busca, mesa.activa]);
+            const senalado = foco && foco.eq;
+            useEffect(() => {
+                if (!senalado || !motor) return;
+                const a = nodo(senalado), caja = a && a.querySelector('.gal-caja');
+                if (!caja) return;
+                EXT3.mostrar(senalado, caja, { gira: !con('(prefers-reduced-motion: reduce)'), escala: 1.14, vueltas: con('(hover: none)') ? 1 : 0, listo: () => caja.classList.add('gal-en-vivo') });
+                return () => { EXT3.ocultar(); caja.classList.remove('gal-en-vivo'); };
+            }, [senalado, motor]);
             const q = plano(busca.trim());
             const lista = EXTENSIONES.filter(x => q
                 ? q.split(/\s+/).every(p => plano(x.name + ' ' + x.desc + ' ' + CATEGORIAS.find(c => c[0] === x.cat)[1]).includes(p))
@@ -765,11 +820,22 @@
                     </div>
                     <div className="gal-marco">
                         <button className="key eng-focus gal-fl" style={{ left: 8 }} aria-label="Ver anteriores" hidden={borde[0]} onClick={() => mover(-1)}>‹</button>
-                        <div className="gal-est" ref={ref} onScroll={medir}>
+                        <div className="gal-est" ref={ref} onScroll={alRecorrer}>
                             {lista.map((x, i) => (<React.Fragment key={x.eq}>
                                 {(!i || lista[i - 1].cat !== x.cat) && <h3 className="gal-grupo">{CATEGORIAS.find(c => c[0] === x.cat)[1]}</h3>}
-                                <a href={x.url || '#' + x.eq} title={x.name} onClick={(e) => abrir(e, x.eq)} aria-current={x.eq === mesa.activa ? 'true' : undefined} className="gal-eq eng-focus">
-                                    <Equipo id={x.eq} />
+                                <a href={x.url || '#' + x.eq} data-eq={x.eq} title={mesa.activa ? x.name : undefined} onClick={(e) => abrir(e, x.eq)} aria-current={x.eq === mesa.activa ? 'true' : undefined} className={'gal-eq eng-focus' + (senalado === x.eq ? ' gal-sen' : '')}
+                                    onPointerEnter={(e) => { if (e.pointerType !== 'touch' && !mesa.activa) senalar(x.eq, 90); }} onPointerLeave={(e) => { if (e.pointerType !== 'touch' && !mesa.activa) senalar(null, 60); }}
+                                    onFocus={(e) => { if (!mesa.activa && e.currentTarget.matches(':focus-visible') && !con('(hover: none)')) senalar(x.eq, 90); }} onBlur={() => { if (!mesa.activa && !con('(hover: none)')) senalar(null, 60); }}>
+                                    <span className="gal-caja"><Equipo id={x.eq} /></span>
+                                    {senalado === x.eq && foco.lado && !mesa.activa && (
+                                        <span className={'gal-info gal-info-' + foco.lado} aria-hidden="true">
+                                            <small>{CATEGORIAS.find(c => c[0] === x.cat)[1]}</small>
+                                            <b>{x.name}</b>
+                                            <span>{x.desc}</span>
+                                            <ul>{x.hace.map(h => <li key={h}>{h}</li>)}</ul>
+                                            <em>Haz clic para abrirla</em>
+                                        </span>
+                                    )}
                                     <span className="gal-placa"><h3>{x.name}</h3><p>{x.desc}</p></span>
                                 </a>
                             </React.Fragment>))}

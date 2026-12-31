@@ -72,12 +72,27 @@
         .gal-cats [aria-pressed=true] span { color: #dceafb; }
         .gal-marco { position: relative; border: 1px solid var(--eng-line); border-radius: 12px; overflow: hidden; background: radial-gradient(110% 80% at 50% 25%, #48658c 0, #263a56 55%, #141f30 100%); box-shadow: 0 16px 36px rgba(0,0,0,.4); }
         .gal-est { display: flex; overflow-x: auto; scroll-snap-type: x proximity; min-height: 330px; }
-        .gal-eq { flex: 1 0 272px; scroll-snap-align: start; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-        .gal-eq img { display: block; width: calc(100% - 28px); max-width: 280px; height: auto; margin: 18px 14px 0; position: relative; z-index: 1; transition: transform .25s ease, filter .25s ease; }
-        .gal-eq:hover img, .gal-eq:focus-visible img { transform: translateY(-6px) scale(1.03); filter: brightness(1.14); }
+        .gal-eq { position: relative; flex: 1 0 272px; scroll-snap-align: start; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+        .gal-caja { display: block; width: calc(100% - 28px); max-width: 280px; margin: 18px 14px 0; position: relative; z-index: 1; transform-origin: 50% 94%; transition: transform .3s cubic-bezier(.2,.8,.3,1); }
+        .gal-caja img { display: block; width: 100%; height: auto; }
+        /* el equipo señalado: crece, gira (lienzo .gal-vivo) y abre su descripción al lado */
+        .gal-sen { z-index: 5; }
+        .gal-vivo { position: absolute; max-width: none; pointer-events: none; }
+        .gal-en-vivo img { opacity: 0; }
+        .gal-info { position: absolute; top: 14px; z-index: 6; width: 300px; padding: 16px 18px; border-radius: 12px; pointer-events: none; color: var(--steel-200); font-size: 14px; line-height: 1.45; background: linear-gradient(180deg, #1c2a3f, #101925); border: 1px solid var(--steel-500); box-shadow: 0 20px 44px rgba(0,0,0,.55); animation: gal-info .22s ease-out; }
+        .gal-info-der { left: calc(100% + 6px); --de: -10px; }
+        .gal-info-izq { right: calc(100% + 6px); --de: 10px; }
+        .gal-info > * { display: block; }
+        .gal-info small { font-size: 12.5px; color: var(--steel-300); }
+        .gal-info b { margin: 2px 0 6px; font-size: 18px; line-height: 1.25; color: #fff; }
+        .gal-info ul { margin: 10px 0 12px; padding-left: 18px; list-style: disc; }
+        .gal-info li { margin-top: 4px; }
+        .gal-info li::marker { color: #ffb020; }
+        .gal-info em { font-style: normal; font-weight: 700; color: #ffd88a; }
+        @keyframes gal-info { from { opacity: 0; transform: translateX(var(--de)); } }
         .gal-eq:focus-visible { outline-offset: -4px; }
         /* el borde metálico del estante sostiene los equipos; debajo va la placa de cada uno */
-        .gal-placa { flex: 1; display: block; margin-top: -5px; padding: 24px 16px 18px; background: linear-gradient(180deg, #d3e0ef 0, #7f9bbb 4px, #2a3a52 10px, #060a10 10px, #131c29 26px); }
+        .gal-placa { position: relative; flex: 1; display: block; margin-top: -5px; padding: 24px 16px 18px; background: linear-gradient(180deg, #d3e0ef 0, #7f9bbb 4px, #2a3a52 10px, #060a10 10px, #131c29 26px); }
         .gal-placa h3 { font-weight: 700; color: #fff; line-height: 1.25; }
         .gal-placa p { font-size: 13.5px; line-height: 1.45; color: var(--steel-300); margin-top: 4px; }
         .gal-fl { position: absolute; top: 96px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; }
@@ -123,14 +138,16 @@
         .pan .gal-est { height: 100%; min-height: 0; overflow-y: auto; }
         .pan .gal-cats { margin: 14px 0; }
         .pan:not(.pan-abierto) .gal-eq { min-height: 330px; }
-        .pan:not(.pan-abierto) .gal-eq img { max-width: 360px; margin: auto auto 0; padding-top: 18px; }
+        .pan:not(.pan-abierto) .gal-caja { max-width: 340px; margin: auto auto 0; }
+        /* el piso de la vitrina, donde cae la sombra de los equipos */
+        .pan:not(.pan-abierto) .gal-eq::before { content: ''; position: absolute; inset: auto 0 138px; height: 34%; background: linear-gradient(180deg, rgba(150,180,216,0) 0, rgba(150,180,216,.16) 45%, rgba(178,203,232,.34) 100%); }
+        @media (hover: hover) { .pan:not(.pan-abierto) .gal-sen .gal-caja { transform: scale(1.14); } }
         .pan:not(.pan-abierto) .gal-placa { flex: 0 0 142px; }
         .pan:not(.pan-abierto) .gal-fl { top: calc(50% - 90px); }
         .gal-grupo { display: none; }
         .pan-abierto .gal-fl { display: none; }
         .pan-abierto .gal-eq { flex: 0 0 auto; }
-        .pan-abierto .gal-eq img { margin: 0; flex: 0 0 auto; }
-        .pan-abierto .gal-eq:hover img, .pan-abierto .gal-eq:focus-visible img { transform: none; }
+        .pan-abierto .gal-caja { margin: 0; flex: 0 0 auto; }
         .pan-abierto .gal-placa, .pan-abierto .gal-eq[aria-current] .gal-placa { margin: 0; padding: 0; background: none; }
         .pan-abierto .gal-placa p { display: none; }
         .pan-abierto .gal-eq[aria-current] { background: #1b2a40; box-shadow: inset 3px 0 0 #ffb020; }
@@ -144,7 +161,7 @@
             .pan-abierto .gal-est { flex-direction: column; scroll-snap-type: none; }
             .pan-abierto .gal-eq { flex-direction: row; align-items: center; gap: 10px; padding: 5px 12px; }
             .pan-abierto .gal-eq:hover { background: #162133; }
-            .pan-abierto .gal-eq img { width: 44px; }
+            .pan-abierto .gal-caja { width: 44px; }
             .pan-abierto .gal-placa h3 { font-size: 14px; font-weight: 600; }
             .pan-abierto .gal-grupo { display: block; flex: 0 0 auto; padding: 12px 12px 5px; font-size: 13px; font-weight: 700; color: var(--steel-400); }
         }
@@ -157,7 +174,7 @@
             .pan-abierto .gal-est { height: 92px; overflow-y: hidden; }
             .pan-abierto .gal-eq { flex: 0 0 92px; align-items: center; padding: 6px 4px; }
             .pan-abierto .gal-eq[aria-current] { box-shadow: inset 0 -3px 0 #ffb020; }
-            .pan-abierto .gal-eq img { width: 46px; }
+            .pan-abierto .gal-caja { width: 46px; }
             .pan-abierto .gal-placa { width: 100%; text-align: center; }
             .pan-abierto .gal-placa h3 { font-size: 11.5px; line-height: 1.2; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
             .mesa-propia { padding: 8px; }
@@ -180,7 +197,7 @@
             .pan-abierto .gal-est { max-height: 150px; }
             .mesa:not(.mesa-grande) { flex: 0 0 auto; height: calc(100vh - 12px); }
         }
-        @media (prefers-reduced-motion: reduce) { .gal-eq img { transition: none; } .gal-eq:hover img { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .gal-caja { transition: none; } .gal-info { animation: none; } }
     </style>
     <!-- Tailwind compilado y alojado en el repo (antes venía de cdn.tailwindcss.com) -->
     <link rel="stylesheet" href="vendor/tailwind-modal_extensiones_interfazdeopciondeiniciov1.css">
@@ -785,26 +802,26 @@ const ClockChip = () => {
 };
 const Equipo = ({ id }) => /* @__PURE__ */ React.createElement("img", { src: "../ImagenesPlataformas/web/extensiones/" + id + ".webp", width: "720", height: "720", alt: "", loading: "lazy", decoding: "async" });
 const EXTENSIONES = [
-  { eq: "ocr", cat: "oficina", name: "OCR", desc: "Convierte im\xE1genes en texto editable.", url: "../extensiones/app_ocr_v1.html" },
-  { eq: "video", cat: "oficina", name: "Grabar pantalla", desc: "Graba tu pantalla para tutoriales y evidencias.", url: "../extensiones/app_grabar_pantalla_v1.html" },
-  { eq: "voz", cat: "oficina", name: "Texto a voz", desc: "Convierte texto escrito en audio.", url: "../extensiones/aap_texto_a_voz.html" },
-  { eq: "cobro", cat: "oficina", name: "Generador ctas de cobro", desc: "Genera cuentas de cobro listas para enviar.", url: "../extensiones/generador_ctas_de_cobro.html" },
-  { eq: "docs", cat: "oficina", name: "CentralDocs", desc: "Biblioteca t\xE9cnica y normativa, con un bibliotecario que orienta la consulta.", url: "../AppsPlataforma/app_gestor_normativo.html" },
-  { eq: "notas", cat: "oficina", name: "Notas r\xE1pidas", desc: "Escribe recordatorios: quedan guardados en este navegador.", comp: NotesWidget },
-  { eq: "tareas", cat: "oficina", name: "Tareas pendientes", desc: "Lista de pendientes para marcar a medida que avanzas.", comp: TodoWidget },
-  { eq: "calc", cat: "calculo", name: "Calculadora cient\xEDfica", desc: "Operaciones, trigonometr\xEDa, logaritmos, ra\xEDces y potencias.", comp: CalculatorWidget },
-  { eq: "grafica", cat: "calculo", name: "Graficadora", desc: "Dibuja dos funciones a la vez y lee sus valores con el cursor.", comp: GraphWidget },
-  { eq: "anemo", cat: "calculo", name: "Calculadora de ventilaci\xF3n", desc: "Ventilaci\xF3n de un recinto seg\xFAn sus dimensiones y la potencia instalada.", url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html" },
-  { eq: "multi", cat: "calculo", name: "Convertidor SIM", desc: "Convierte unidades de magnitudes f\xEDsicas del sistema internacional.", url: "../AppsPlataforma/Convertidor de unidades Todas las unidades.html" },
-  { eq: "glp", cat: "calculo", name: "Convertidor universal GLP", desc: "Convierte kg, galones, m\xB3, BTU y kWh de gas LP.", url: "../AppsPlataforma/app_convertidor_universal_glp.html" },
-  { eq: "alti", cat: "validacion", name: "Ventilaci\xF3n recintos 260 msnm", desc: "NTC 3631: m\xE9todo alternativo para recintos hasta 260 metros sobre el nivel del mar.", url: "../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html" },
-  { eq: "ducto", cat: "validacion", name: "Sistemas de evacuaci\xF3n", desc: "NTC 3833: dimensionamiento y construcci\xF3n de la evacuaci\xF3n de productos de la combusti\xF3n.", url: "../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html" },
-  { eq: "gases", cat: "validacion", name: "Verificaciones artefacto instalado", desc: "NTC 3833: condiciones de instalaci\xF3n de artefactos que operan con gas.", url: "../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html" },
-  { eq: "laser", cat: "validacion", name: "Localizaci\xF3n extremos terminales", desc: "NTC 3833: revisa si los puntos de descarga cumplen las distancias m\xEDnimas.", url: "../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html" },
-  { eq: "boro", cat: "validacion", name: "Inspector de vac\xEDos internos", desc: "Eval\xFAa un vac\xEDo interno seg\xFAn su uso: evacuaci\xF3n, ventilaci\xF3n o ambos.", url: "../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html" },
-  { eq: "detector", cat: "validacion", name: "Ubicaci\xF3n de artefactos Tipo A", desc: "NTC 3833: relaci\xF3n entre potencia y volumen, y CO ambiente.", url: "../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html" },
-  { eq: "rejilla", cat: "validacion", name: "Inspector de ventilaci\xF3n", desc: "NTC 3631: volumen, aberturas y lista de verificaci\xF3n del recinto.", url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html" },
-  { eq: "maqueta", cat: "validacion", name: "Eval\xFAa monoespacio", desc: "NTC 3631 Anexo B: potencia m\xE1xima, ubicaci\xF3n y ventilaci\xF3n.", url: "../AppsPlataforma/app_anexo_b_ntc_3631.html" }
+  { eq: "ocr", cat: "oficina", name: "OCR", desc: "Convierte im\xE1genes en texto editable.", hace: ["Sube la foto o el escaneado de un documento.", "Reconoce el texto en espa\xF1ol y en ingl\xE9s.", "Desc\xE1rgalo para seguir en Word o en Excel."], url: "../extensiones/app_ocr_v1.html" },
+  { eq: "video", cat: "oficina", name: "Grabar pantalla", desc: "Graba tu pantalla para tutoriales y evidencias.", hace: ["Elige la pantalla completa, una ventana o una pesta\xF1a.", "Mira la vista previa mientras grabas.", "Descarga el video al terminar."], url: "../extensiones/app_grabar_pantalla_v1.html" },
+  { eq: "voz", cat: "oficina", name: "Texto a voz", desc: "Convierte texto escrito en audio.", hace: ["Carga un archivo de texto, PDF o Excel.", "Elige la voz que lo va a leer.", "Reproduce, pausa y reanuda cuando quieras."], url: "../extensiones/aap_texto_a_voz.html" },
+  { eq: "cobro", cat: "oficina", name: "Generador ctas de cobro", desc: "Genera cuentas de cobro listas para enviar.", hace: ["Pon el logo de tu empresa.", "Escribe los datos del deudor y del pago.", "Genera el documento y desc\xE1rgalo."], url: "../extensiones/generador_ctas_de_cobro.html" },
+  { eq: "docs", cat: "oficina", name: "CentralDocs", desc: "Biblioteca t\xE9cnica y normativa, con un bibliotecario que orienta la consulta.", hace: ["Re\xFAne decretos, resoluciones, NTC y certificados.", "Filtra por carpeta o busca por nombre o c\xF3digo.", "Abre el documento que necesitas."], url: "../AppsPlataforma/app_gestor_normativo.html" },
+  { eq: "notas", cat: "oficina", name: "Notas r\xE1pidas", desc: "Escribe recordatorios: quedan guardados en este navegador.", hace: ["Escribe sin preocuparte por guardar.", "Tus notas siguen ah\xED cuando vuelves."], comp: NotesWidget },
+  { eq: "tareas", cat: "oficina", name: "Tareas pendientes", desc: "Lista de pendientes para marcar a medida que avanzas.", hace: ["Agrega tus pendientes uno a uno.", "M\xE1rcalos al terminar o elim\xEDnalos.", "La lista queda guardada en este navegador."], comp: TodoWidget },
+  { eq: "calc", cat: "calculo", name: "Calculadora cient\xEDfica", desc: "Operaciones, trigonometr\xEDa, logaritmos, ra\xEDces y potencias.", hace: ["Escribe la operaci\xF3n completa o usa las teclas.", "Trabaja con senos, logaritmos, ra\xEDces y potencias."], comp: CalculatorWidget },
+  { eq: "grafica", cat: "calculo", name: "Graficadora", desc: "Dibuja dos funciones a la vez y lee sus valores con el cursor.", hace: ["Escribe una o dos funciones de x.", "Acerca, aleja y ajusta el rango.", "Pasa el cursor y lee los valores."], comp: GraphWidget },
+  { eq: "anemo", cat: "calculo", name: "Calculadora de ventilaci\xF3n", desc: "Ventilaci\xF3n de un recinto seg\xFAn sus dimensiones y la potencia instalada.", hace: ["Escribe las medidas del recinto y la potencia instalada.", "Te dice si el espacio es confinado o no confinado.", "Descarga el informe en PDF."], url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Libre.html" },
+  { eq: "multi", cat: "calculo", name: "Convertidor SIM", desc: "Convierte unidades de magnitudes f\xEDsicas del sistema internacional.", hace: ["Cubre 12 magnitudes: presi\xF3n, caudal, energ\xEDa, potencia y m\xE1s.", "Muestra el factor de equivalencia.", "Invierte la conversi\xF3n con un clic."], url: "../AppsPlataforma/Convertidor de unidades Todas las unidades.html" },
+  { eq: "glp", cat: "calculo", name: "Convertidor universal GLP", desc: "Convierte kg, galones, m\xB3, BTU y kWh de gas LP.", hace: ["Escribe una cantidad y m\xEDrala en todas sus unidades.", "Calcula cu\xE1nto gas natural entrega la misma energ\xEDa.", "Muestra el desarrollo con tus valores."], url: "../AppsPlataforma/app_convertidor_universal_glp.html" },
+  { eq: "alti", cat: "validacion", name: "Ventilaci\xF3n recintos 260 msnm", desc: "NTC 3631: m\xE9todo alternativo para recintos hasta 260 metros sobre el nivel del mar.", hace: ["Verifica el suministro de aire para artefactos a gas.", "Aplica los m\xE9todos alternativos del Anexo D."], url: "../AppsPlataforma/AppEvaluaAnexoDNTC3631_V1Libre.html" },
+  { eq: "ducto", cat: "validacion", name: "Sistemas de evacuaci\xF3n", desc: "NTC 3833: dimensionamiento y construcci\xF3n de la evacuaci\xF3n de productos de la combusti\xF3n.", hace: ["Revisa ventilaci\xF3n, materiales e independencia.", "Comprueba la geometr\xEDa del ducto."], url: "../AppsPlataforma/AppEvaluaNral4_NTC3833_V1Libre.html" },
+  { eq: "gases", cat: "validacion", name: "Verificaciones artefacto instalado", desc: "NTC 3833: condiciones de instalaci\xF3n de artefactos que operan con gas.", hace: ["Gu\xEDa la prueba de revoco paso a paso.", "Verifica la hermeticidad con el artefacto funcionando."], url: "../AppsPlataforma/AppEvaluaNral5_NTC3833_V1Libre.html" },
+  { eq: "laser", cat: "validacion", name: "Localizaci\xF3n extremos terminales", desc: "NTC 3833: revisa si los puntos de descarga cumplen las distancias m\xEDnimas.", hace: ["Elige el tipo de artefacto y ubica la descarga.", "Eval\xFAa las distancias en tiempo real."], url: "../AppsPlataforma/AppEvaluaNral6_NTC3833_V1Libre.html" },
+  { eq: "boro", cat: "validacion", name: "Inspector de vac\xEDos internos", desc: "Eval\xFAa un vac\xEDo interno seg\xFAn su uso: evacuaci\xF3n, ventilaci\xF3n o ambos.", hace: ["Verifica las dimensiones m\xEDnimas del vac\xEDo interno.", "Aplica el Anexo C de la NTC 3631."], url: "../AppsPlataforma/AppInspectorVaciosInternos_V1libre.html" },
+  { eq: "detector", cat: "validacion", name: "Ubicaci\xF3n de artefactos Tipo A", desc: "NTC 3833: relaci\xF3n entre potencia y volumen, y CO ambiente.", hace: ["Compara la potencia conjunta con el volumen disponible.", "Verifica el mon\xF3xido de carbono en el ambiente."], url: "../AppsPlataforma/AppNral3_NTC3833_ReqUbicaArtefTipoA.html" },
+  { eq: "rejilla", cat: "validacion", name: "Inspector de ventilaci\xF3n", desc: "NTC 3631: volumen, aberturas y lista de verificaci\xF3n del recinto.", hace: ["Analiza el volumen y dimensiona las aberturas.", "Recorre la lista de verificaci\xF3n del recinto.", "Entrega el informe firmado."], url: "../AppsPlataforma/Calculadora de ventilacion 3631 V_Pro.html" },
+  { eq: "maqueta", cat: "validacion", name: "Eval\xFAa monoespacio", desc: "NTC 3631 Anexo B: potencia m\xE1xima, ubicaci\xF3n y ventilaci\xF3n.", hace: ["Pensada para apartaestudios y lofts.", "Calcula la potencia m\xE1xima seg\xFAn el volumen.", "Revisa la ubicaci\xF3n frente al dormitorio."], url: "../AppsPlataforma/app_anexo_b_ntc_3631.html" }
 ];
 const CATEGORIAS = [["todas", "Todas"], ["oficina", "Oficina y gesti\xF3n"], ["calculo", "Calculadoras y convertidores"], ["validacion", "Validaciones t\xE9cnicas"]];
 const plano = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -880,6 +897,7 @@ const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
     return /* @__PURE__ */ React.createElement("iframe", { key: eq, src: x.url, title: x.name, allow: PERMISOS, hidden: eq !== activa, onLoad: (e) => alCargar(eq, e.currentTarget) });
   })));
 };
+const con = (q) => matchMedia(q).matches;
 const Galeria = () => {
   const [mesa, setMesa] = useState(() => {
     const eq = location.hash.slice(1);
@@ -905,6 +923,76 @@ const Galeria = () => {
   const [busca, setBusca] = useState("");
   const [borde, setBorde] = useState([true, true]);
   const ref = useRef(null);
+  const [foco, setFoco] = useState(null);
+  const [motor, setMotor] = useState(!!window.EXT3);
+  const espera = useRef(0);
+  const nodo = (eq) => ref.current && ref.current.querySelector('[data-eq="' + eq + '"]');
+  const ladoDe = (eq) => {
+    const a = nodo(eq).getBoundingClientRect(), m = ref.current.getBoundingClientRect();
+    return m.right - a.right >= a.left - m.left ? "der" : "izq";
+  };
+  const senalar = (eq, ms) => {
+    clearTimeout(espera.current);
+    espera.current = setTimeout(() => setFoco(eq && nodo(eq) ? { eq, lado: ladoDe(eq) } : null), ms);
+  };
+  const alistar = () => {
+    const e = ref.current;
+    if (!window.EXT3 || !e || con("(hover: none)")) return;
+    const m = e.getBoundingClientRect();
+    EXT3.preparar([...e.querySelectorAll("[data-eq]")].filter((a) => {
+      const c = a.getBoundingClientRect();
+      return c.right > m.left && c.left < m.right;
+    }).map((a) => a.dataset.eq));
+  };
+  const alCentro = () => {
+    const e = ref.current;
+    if (!e || !con("(hover: none)") || mesa.activa) return;
+    const m = e.getBoundingClientRect(), x = m.left + m.width / 2;
+    const a = [...e.querySelectorAll("[data-eq]")].find((n) => {
+      const c = n.getBoundingClientRect();
+      return c.left <= x && c.right > x;
+    });
+    setFoco((f) => a ? f && f.eq === a.dataset.eq ? f : { eq: a.dataset.eq, lado: null } : null);
+  };
+  const quieto = useRef(0);
+  const alRecorrer = () => {
+    medir();
+    clearTimeout(quieto.current);
+    quieto.current = setTimeout(() => {
+      alistar();
+      alCentro();
+      setFoco((f) => f && f.lado && nodo(f.eq) ? { eq: f.eq, lado: ladoDe(f.eq) } : f);
+    }, 220);
+  };
+  useEffect(() => {
+    if (window.EXT3) return;
+    const s = document.createElement("script");
+    s.src = "vendor/extensiones3d.js";
+    s.onload = () => setMotor(true);
+    const t = setTimeout(() => document.head.appendChild(s), 300);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    clearTimeout(espera.current);
+    setFoco(null);
+    if (!motor || mesa.activa) return;
+    const t = setTimeout(() => {
+      alistar();
+      alCentro();
+    }, 150);
+    return () => clearTimeout(t);
+  }, [motor, cat, busca, mesa.activa]);
+  const senalado = foco && foco.eq;
+  useEffect(() => {
+    if (!senalado || !motor) return;
+    const a = nodo(senalado), caja = a && a.querySelector(".gal-caja");
+    if (!caja) return;
+    EXT3.mostrar(senalado, caja, { gira: !con("(prefers-reduced-motion: reduce)"), escala: 1.14, vueltas: con("(hover: none)") ? 1 : 0, listo: () => caja.classList.add("gal-en-vivo") });
+    return () => {
+      EXT3.ocultar();
+      caja.classList.remove("gal-en-vivo");
+    };
+  }, [senalado, motor]);
   const q = plano(busca.trim());
   const lista = EXTENSIONES.filter((x) => q ? q.split(/\s+/).every((p) => plano(x.name + " " + x.desc + " " + CATEGORIAS.find((c) => c[0] === x.cat)[1]).includes(p)) : cat === "todas" || x.cat === cat);
   const medir = () => {
@@ -939,7 +1027,32 @@ const Galeria = () => {
     playSound("click");
     setBusca("");
     setCat(id);
-  }, className: "key eng-focus" }, t, " ", /* @__PURE__ */ React.createElement("span", null, id === "todas" ? EXTENSIONES.length : EXTENSIONES.filter((x) => x.cat === id).length)))), /* @__PURE__ */ React.createElement("div", { className: "gal-marco" }, /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { left: 8 }, "aria-label": "Ver anteriores", hidden: borde[0], onClick: () => mover(-1) }, "\u2039"), /* @__PURE__ */ React.createElement("div", { className: "gal-est", ref, onScroll: medir }, lista.map((x, i) => /* @__PURE__ */ React.createElement(React.Fragment, { key: x.eq }, (!i || lista[i - 1].cat !== x.cat) && /* @__PURE__ */ React.createElement("h3", { className: "gal-grupo" }, CATEGORIAS.find((c) => c[0] === x.cat)[1]), /* @__PURE__ */ React.createElement("a", { href: x.url || "#" + x.eq, title: x.name, onClick: (e) => abrir(e, x.eq), "aria-current": x.eq === mesa.activa ? "true" : void 0, className: "gal-eq eng-focus" }, /* @__PURE__ */ React.createElement(Equipo, { id: x.eq }), /* @__PURE__ */ React.createElement("span", { className: "gal-placa" }, /* @__PURE__ */ React.createElement("h3", null, x.name), /* @__PURE__ */ React.createElement("p", null, x.desc))))), !lista.length && /* @__PURE__ */ React.createElement("p", { className: "gal-nada" }, "No hay una extensi\xF3n con ese nombre. Prueba con otra palabra.")), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { right: 8 }, "aria-label": "Ver siguientes", hidden: borde[1], onClick: () => mover(1) }, "\u203A"))), /* @__PURE__ */ React.createElement(Mesa, { abiertas: mesa.abiertas, activa: mesa.activa, setActiva: (eq) => setMesa((m) => ({ ...m, activa: eq })), cerrar }));
+  }, className: "key eng-focus" }, t, " ", /* @__PURE__ */ React.createElement("span", null, id === "todas" ? EXTENSIONES.length : EXTENSIONES.filter((x) => x.cat === id).length)))), /* @__PURE__ */ React.createElement("div", { className: "gal-marco" }, /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { left: 8 }, "aria-label": "Ver anteriores", hidden: borde[0], onClick: () => mover(-1) }, "\u2039"), /* @__PURE__ */ React.createElement("div", { className: "gal-est", ref, onScroll: alRecorrer }, lista.map((x, i) => /* @__PURE__ */ React.createElement(React.Fragment, { key: x.eq }, (!i || lista[i - 1].cat !== x.cat) && /* @__PURE__ */ React.createElement("h3", { className: "gal-grupo" }, CATEGORIAS.find((c) => c[0] === x.cat)[1]), /* @__PURE__ */ React.createElement(
+    "a",
+    {
+      href: x.url || "#" + x.eq,
+      "data-eq": x.eq,
+      title: mesa.activa ? x.name : void 0,
+      onClick: (e) => abrir(e, x.eq),
+      "aria-current": x.eq === mesa.activa ? "true" : void 0,
+      className: "gal-eq eng-focus" + (senalado === x.eq ? " gal-sen" : ""),
+      onPointerEnter: (e) => {
+        if (e.pointerType !== "touch" && !mesa.activa) senalar(x.eq, 90);
+      },
+      onPointerLeave: (e) => {
+        if (e.pointerType !== "touch" && !mesa.activa) senalar(null, 60);
+      },
+      onFocus: (e) => {
+        if (!mesa.activa && e.currentTarget.matches(":focus-visible") && !con("(hover: none)")) senalar(x.eq, 90);
+      },
+      onBlur: () => {
+        if (!mesa.activa && !con("(hover: none)")) senalar(null, 60);
+      }
+    },
+    /* @__PURE__ */ React.createElement("span", { className: "gal-caja" }, /* @__PURE__ */ React.createElement(Equipo, { id: x.eq })),
+    senalado === x.eq && foco.lado && !mesa.activa && /* @__PURE__ */ React.createElement("span", { className: "gal-info gal-info-" + foco.lado, "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("small", null, CATEGORIAS.find((c) => c[0] === x.cat)[1]), /* @__PURE__ */ React.createElement("b", null, x.name), /* @__PURE__ */ React.createElement("span", null, x.desc), /* @__PURE__ */ React.createElement("ul", null, x.hace.map((h) => /* @__PURE__ */ React.createElement("li", { key: h }, h))), /* @__PURE__ */ React.createElement("em", null, "Haz clic para abrirla")),
+    /* @__PURE__ */ React.createElement("span", { className: "gal-placa" }, /* @__PURE__ */ React.createElement("h3", null, x.name), /* @__PURE__ */ React.createElement("p", null, x.desc))
+  ))), !lista.length && /* @__PURE__ */ React.createElement("p", { className: "gal-nada" }, "No hay una extensi\xF3n con ese nombre. Prueba con otra palabra.")), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { right: 8 }, "aria-label": "Ver siguientes", hidden: borde[1], onClick: () => mover(1) }, "\u203A"))), /* @__PURE__ */ React.createElement(Mesa, { abiertas: mesa.abiertas, activa: mesa.activa, setActiva: (eq) => setMesa((m) => ({ ...m, activa: eq })), cerrar }));
 };
 const App = () => {
   const [sound, setSound] = useState(soundOn);

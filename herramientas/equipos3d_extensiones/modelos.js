@@ -102,6 +102,8 @@ const E={
  tareas(b){gira(b,[0,.3,-1],-20,0,0,()=>{cj(b,0,7.6,0,12,15,.55,C.haya,.2);cj(b,0,7,.36,10.6,12.8,.16,C.papel,.05);b.placa([0,7,.46],[0,0,1],[0,1,0],10.4,12.6,'tareas');cj(b,0,14.1,.5,5.4,1.6,.55,'acero',.18);b.en([0,15,.45],'x',()=>b.cil(-2.2,2.2,.45,'acero',.08));});cj(b,0,2.8,-5.9,1.2,6,.4,C.nogal,.1);
   gira(b,[4.9,1.1,5.2],0,-52,0,()=>{b.en([0,0,0],'z',()=>{b.cil(-4,2,.8,'verde',.15);b.cil(2,3.3,.55,'blanco',.05);b.torno([[3.3,.45],[4.2,.12]],'negro');});});},
 };
+/* rótulo que sigue la curva de un cilindro: tiras de la misma imagen */
+function lamCurva(b,x,z,R,w,y0,h,k){const n=10,T=w/R;b.franja(k,n,i=>{const a=PI/4-T/2+T*i/n;return[[x+Math.sin(a)*R,z+Math.cos(a)*R],[Math.sin(a),Math.cos(a)]];},y0,y0+h);}
 root.EXT3D=E;
 /* pantallas y rótulos: c = lienzo, R(clave, dibujo en 256×256) */
 root.EXT3D_CALCOS=(c,R)=>{
