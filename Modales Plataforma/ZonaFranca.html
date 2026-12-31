@@ -71,13 +71,13 @@ const $=i=>document.getElementById(i),QUIETO=matchMedia('(prefers-reduced-motion
 const lee=(k,s)=>{try{return JSON.parse((s||localStorage).getItem(k)||'null')}catch(e){return null}},pon=(k,v,s)=>{try{v==null?(s||localStorage).removeItem(k):(s||localStorage).setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
 /* ---------- recursos: lon/lat en grados dentro de la imagen de 160°×80° ---------- */
 const REC=[
-{k:'alm',n:'Almacenamiento',b:[-79,-42.5,31,-13],t:'Sus documentos y proyectos, cada uno en su estante.',op:()=>[['Mis proyectos',"Planos, registros y documentos en el Portal de Proyectos",M+'ModalPortalProyectosClaude.html'],['Mi carpeta en Google Drive','Los archivos guardados en su cuenta de Google',(lee('pd_usuario')||{}).carpeta||'https://drive.google.com/drive/my-drive',1]]},
-{k:'wor',n:'Google Workspace',b:[-41.5,-26,10.7,-11.5],t:'Las redes de la bodega: los servicios de Google en su puesto de trabajo.',op:()=>[['Drive','Archivos y carpetas','https://drive.google.com/',1],['Documentos','Informes y memorias','https://docs.google.com/document/',1],['Hojas de cálculo','Presupuestos y cantidades','https://docs.google.com/spreadsheets/',1],['Correo','Gmail','https://mail.google.com/',1],['Calendario','Visitas y entregas','https://calendar.google.com/',1]]},
-{k:'cad',n:'CadGas',b:[-25.5,-10.3,10.7,-10.5],t:'El taller: software de diseño y cálculo de Entalpia Labs.',op:()=>[['Isoflux','Modelador de redes de fluidos a presión',LAB+'?app=1'],['GLP fase líquida','Líneas de conducción de GLP líquido',LAB+'?app=6'],['Selector de regulación','Reguladores para gas natural y GLP',LAB+'?app=2'],['Vaporización de GLP','Capacidad de vaporización de tanques',LAB+'?app=4']]},
-{k:'lab',n:'Laboratorio',b:[-6.2,6.2,9.2,-4],u:LAB},
-{k:'erp',n:'ERP · Obras',b:[9.7,28.4,10.7,-10.5],u:M+'CentroDeObras.html'},
-{k:'crm',n:'CRM · Clientes',b:[29,44.3,10.7,-12],u:M+'CRM.html'},
-{k:'asi',n:'Asistente I.A.',b:[45.2,70.6,10,-15.5],t:'La oficina del asistente está en preparación. Por ahora, SofI.A. le atiende desde Psinapsis, dentro del Centro de Obras.',op:()=>[['Consultar a Psinapsis','Preguntas sobre sus obras, en el Centro de Obras',M+'CentroDeObras.html']]}];
+{k:'alm',n:'Almacenamiento',b:[-79,-14,31,-22],t:'Planos, memorias, contratos y fotografías, cada uno en su estante.',op:()=>[['Mis proyectos',"Planos, registros y documentos en el Portal de Proyectos",M+'ModalPortalProyectosClaude.html'],['Mi carpeta en Google Drive','Los archivos guardados en su cuenta de Google',(lee('pd_usuario')||{}).carpeta||'https://drive.google.com/drive/my-drive',1]]},
+{k:'lab',n:'Laboratorio',b:[-11.3,-.4,11.5,-3.8],u:LAB},
+{k:'wor',n:'Google Workspace',b:[.8,11.4,6,-7],t:'Las redes de la bodega: los servicios de Google en su puesto de trabajo.',op:()=>[['Drive','Archivos y carpetas','https://drive.google.com/',1],['Documentos','Informes y memorias','https://docs.google.com/document/',1],['Hojas de cálculo','Presupuestos y cantidades','https://docs.google.com/spreadsheets/',1],['Correo','Gmail','https://mail.google.com/',1],['Calendario','Visitas y entregas','https://calendar.google.com/',1]]},
+{k:'cad',n:'CadGas',b:[11.2,24.8,7,-9.5],t:'El taller: software de diseño y cálculo de Entalpia Labs.',op:()=>[['Isoflux','Modelador de redes de fluidos a presión',LAB+'?app=1'],['GLP fase líquida','Líneas de conducción de GLP líquido',LAB+'?app=6'],['Selector de regulación','Reguladores para gas natural y GLP',LAB+'?app=2'],['Vaporización de GLP','Capacidad de vaporización de tanques',LAB+'?app=4']]},
+{k:'erp',n:'ERP · Obras',b:[25.2,40.8,8.5,-11.5],u:M+'CentroDeObras.html'},
+{k:'crm',n:'CRM · Clientes',b:[41.2,56.8,10,-14],u:M+'CRM.html'},
+{k:'asi',n:'Asistente I.A.',b:[57,79,12,-18],t:'La oficina del asistente está en preparación. Por ahora, SofI.A. le atiende desde Psinapsis, dentro del Centro de Obras.',op:()=>[['Consultar a Psinapsis','Preguntas sobre sus obras, en el Centro de Obras',M+'CentroDeObras.html']]}];
 /* ---------- estado y sesión ---------- */
 let sel=0,yo=null,mia=0,vista='plano',GEN=0;
 function sesion(){if(MUESTRA)return null;const h=Date.now(),a=lee('entalpiaSesion');if(a&&a.t&&h-(+a.ultimaActividad||0)<72e5)return a;const p=lee('isoflux_ses');return p&&p.t&&+p.exp>h?p:null}
@@ -116,7 +116,7 @@ pl.addEventListener('wheel',e=>{e.preventDefault();if(vista!=='plano')return;can
 hoja.addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b||(mov>6&&e.detail))return;b.dataset.n==='L'?laboratorio():acercar(+b.dataset.n)});
 hoja.addEventListener('focusin',e=>{if(e.target.matches('.bd:focus-visible')){pl.scrollTop=pl.scrollLeft=0;const r=e.target.getBoundingClientRect();if(r.left<0||r.right>W||r.top<70||r.bottom>H)ir((r.left+r.width/2-x0)/(bw*z),(r.top+r.height/2-y0)/(bw*z/PA),z,300)}});
 $('zm').onclick=()=>ir((W/2-x0)/(bw*z),(H/2-y0)/(bw*z/PA),Math.min(ZM,z*1.6),300);$('zn').onclick=()=>ir((W/2-x0)/(bw*z),(H/2-y0)/(bw*z/PA),Math.max(zmin,z/1.6),300);
-function laboratorio(){if(yo)return abre(REC[3]);dialogo('Laboratorio','El laboratorio se visita con la misma llave de su bodega. Toque su bodega en el plano, ábrala y encontrará la entrada al fondo.',[])}
+function laboratorio(){if(yo)return abre(REC.find(r=>r.k==='lab'));dialogo('Laboratorio','El laboratorio se visita con la misma llave de su bodega. Toque su bodega en el plano, ábrala y encontrará la entrada al fondo.',[])}
 /* ---------- vuelo hasta el portón ---------- */
 let volo=false;const vid=$('vuelo').firstElementChild,lista=s=>new Promise(r=>{const i=new Image;i.onload=i.onerror=()=>r(s);i.src=s});
 const clip=q=>{const u=IMG.vuelo[q];if(!u.startsWith('data:'))return u;const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return IMG.vuelo[q]=URL.createObjectURL(new Blob([a],{type:'video/mp4'}))};
@@ -169,10 +169,10 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{Q.delete(e.po
 DE.addEventListener('wheel',e=>{if(e.target.closest('#re')){$('re').scrollLeft+=e.deltaY;return}e.preventDefault();f*=Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?16:1)))*.002);pide()},{passive:false});
 addEventListener('keydown',e=>{if(vista==='dentro'&&!$('dg').open&&/^Arrow(Left|Right)$/.test(e.key)){mira(yaw+(e.key==='ArrowLeft'?-.25:.25),cy,f,250)}if(e.key==='Escape'&&vista==='frente'&&!$('frente').classList.contains('abre'))volver()});
 async function entrar(anima){pon('zfDentro',{n:sel,m:mia,e:yo.empresa,o:yo.nombre},sessionStorage);yaw=0;cy=.12;f=fbase()*(anima&&!QUIETO?1.9:1);ver('dentro');dib();$('frente').className='capa';if(anima)await mira(0,.12,fbase(),1500);
- if(anima&&innerWidth<innerHeight&&!QUIETO&&vista==='dentro'&&!Q.size){await mira(-.7,.12,fbase(),1300);if(vista==='dentro'&&!Q.size&&!$('dg').open)await mira(0,.12,fbase(),1100)}}
-function abre(r){const[a,b,t,o]=r.b,c=(a+b)/2*R;
- if(r.u){if(MUESTRA){open(r.u,'_blank','noopener');return}if(vista!=='dentro'){location.href=r.u;return}avisa('Abriendo '+r.n+'…',6000);mira(c,.02,fbase()*1.9,650).then(()=>{location.href=r.u});return}
- mira(c,.03,fbase()*1.55,600);dialogo(r.n,r.t,r.op())}
+ if(anima&&innerWidth<innerHeight&&!QUIETO&&vista==='dentro'&&!Q.size){await mira(.95,.12,fbase(),1500);if(vista==='dentro'&&!Q.size&&!$('dg').open)await mira(.22,.12,fbase(),1200)}}
+function abre(r){const[a,b,t,o]=r.b,c=(a+b)/2*R,zf=innerWidth<innerHeight?1.15:Math.min(2.6,Math.max(1.4,34/(b-a)));
+ if(r.u){if(MUESTRA){open(r.u,'_blank','noopener');return}if(vista!=='dentro'){location.href=r.u;return}avisa('Abriendo '+r.n+'…',6000);mira(c,.02,fbase()*zf,650).then(()=>{location.href=r.u});return}
+ mira(c,.03,fbase()*zf,600);dialogo(r.n,r.t,r.op())}
 function dialogo(t,p,op){$('dt').textContent=t;$('dp').textContent=p;$('op').replaceChildren(...op.map(([n,d,u,x])=>{const a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');a.href=u;if(x||MUESTRA){a.target='_blank';a.rel='noopener'}b.textContent=n;s.textContent=d;a.append(b,s);return a}));$('dg').showModal()}
 $('dg').querySelector('.x').onclick=()=>$('dg').close();$('dg').onclick=e=>{if(e.target===$('dg'))$('dg').close()};$('dg').onclose=()=>{if(vista==='dentro')mira(yaw,.12,fbase(),500)};
 function volver(){GEN++;$('ll').classList.add('va');volo=false;ver('plano');pinta();const c=caja(sel);ir(c.cx,c.cy,Math.max(1,Math.min(z,2)),600);marca()}
