@@ -83,6 +83,23 @@
         .gal-fl { position: absolute; top: 96px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; }
         .gal-fl[hidden] { display: none; }
         .gal-nada { margin: auto; padding: 24px; color: var(--steel-300); }
+        .gal-eq[aria-current] .gal-placa { background: linear-gradient(180deg, #ffd88a 0, #ffb020 4px, #2a3a52 10px, #060a10 10px, #1b2a40 26px); }
+        /* Mesa de trabajo: la extensión abierta, debajo del estante */
+        .mesa { margin-top: 20px; scroll-margin-top: 96px; border: 1px solid var(--steel-600); border-radius: 12px; overflow: hidden; background: var(--ti-900); box-shadow: 0 16px 36px rgba(0,0,0,.4); display: flex; flex-direction: column; height: min(calc(100vh - 116px), 860px); min-height: 460px; }
+        .mesa-grande { position: fixed; inset: 0; z-index: 60; margin: 0; border: 0; border-radius: 0; height: auto; min-height: 0; }
+        .mesa-barra { display: flex; gap: 8px; align-items: center; padding: 8px; border-bottom: 1px solid var(--eng-line); background: linear-gradient(180deg, var(--ti-800), var(--ti-900)); }
+        .mesa-tabs { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; }
+        .mesa-tabs button { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; border-radius: 8px; padding: 4px 12px 4px 6px; font-size: 14px; }
+        .mesa-tabs img { width: 32px; height: 32px; }
+        .mesa-tabs [aria-pressed=true] { border-color: #ffb020; color: #fff; }
+        .mesa-bt { flex: 0 0 auto; min-height: 40px; border-radius: 8px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+        .mesa-aviso { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #33270d; color: #ffe2a8; font-size: 14px; }
+        .mesa-aviso span { flex: 1 1 220px; }
+        .mesa-hoja { position: relative; flex: 1; min-height: 0; }
+        .mesa-hoja iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+        .mesa-hoja iframe[hidden] { display: none; }
+        .mesa-carga { position: absolute; z-index: 1; left: 50%; top: 24px; transform: translateX(-50%); padding: 6px 14px; border-radius: 8px; background: var(--ti-800); color: var(--steel-200); font-size: 14px; }
+        @media (max-width: 640px) { header.sticky { position: static !important; } .mesa:not(.mesa-grande) { margin-left: -12px; margin-right: -12px; scroll-margin-top: 8px; height: calc(100vh - 90px); } .mesa-bt { padding: 0 10px; } }
         @media (max-width: 640px) { .gal-eq { flex-basis: 78%; } .gal-busca { width: 100%; } }
         @media (prefers-reduced-motion: reduce) { .gal-eq img { transition: none; } .gal-eq:hover img { transform: none; } }
     </style>
@@ -707,7 +724,95 @@ const EXTENSIONES = [
 ];
 const CATEGORIAS = [["todas", "Todas"], ["oficina", "Oficina y gesti\xF3n"], ["calculo", "Calculadoras y convertidores"], ["validacion", "Validaciones t\xE9cnicas"]];
 const plano = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const PERMISOS = "display-capture; microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen";
+const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
+  const [grande, setGrande] = useState(false);
+  const [listas, setListas] = useState({});
+  const [porCerrar, setPorCerrar] = useState(null);
+  const escritas = useRef({});
+  const ref = useRef(null);
+  const app = EXTENSIONES.find((x) => x.eq === activa);
+  useEffect(() => {
+    setPorCerrar(null);
+    const tab = ref.current && ref.current.querySelector(".mesa-tabs [aria-pressed=true]");
+    if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.offsetLeft - 8;
+    if (activa && ref.current) ref.current.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [activa]);
+  useEffect(() => {
+    const ver = grande && !!activa;
+    document.documentElement.style.overflow = ver ? "hidden" : "";
+    if (!ver) return;
+    const esc = (e) => {
+      if (e.key === "Escape") setGrande(false);
+    };
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", esc);
+      document.documentElement.style.overflow = "";
+    };
+  }, [grande, activa]);
+  const alCargar = (eq, marco) => {
+    setListas((l) => ({ ...l, [eq]: true }));
+    escritas.current[eq] = false;
+    try {
+      const d = marco.contentDocument;
+      const st = d.createElement("style");
+      st.textContent = "[data-ek-volver]{display:none!important}";
+      d.head.appendChild(st);
+      ["input", "change"].forEach((t) => d.addEventListener(t, () => {
+        escritas.current[eq] = true;
+      }, true));
+    } catch (e) {
+    }
+  };
+  const quitar = (eq) => {
+    setPorCerrar(null);
+    delete escritas.current[eq];
+    setListas((l) => ({ ...l, [eq]: false }));
+    if (abiertas.length === 1) setGrande(false);
+    cerrar(eq);
+  };
+  const pedirCierre = (eq) => {
+    playSound("click");
+    if (escritas.current[eq]) setPorCerrar(eq);
+    else quitar(eq);
+  };
+  if (!app) return null;
+  return /* @__PURE__ */ React.createElement("section", { ref, className: "mesa" + (grande ? " mesa-grande" : ""), "aria-label": "Extensi\xF3n abierta: " + app.name }, /* @__PURE__ */ React.createElement("div", { className: "mesa-barra" }, /* @__PURE__ */ React.createElement("div", { className: "mesa-tabs", role: "group", "aria-label": "Extensiones abiertas" }, abiertas.map((eq) => {
+    const x = EXTENSIONES.find((e) => e.eq === eq);
+    return /* @__PURE__ */ React.createElement("button", { key: eq, "aria-pressed": eq === activa, className: "key eng-focus", onClick: () => {
+      playSound("click");
+      setActiva(eq);
+    } }, /* @__PURE__ */ React.createElement(Equipo, { id: eq }), /* @__PURE__ */ React.createElement("span", null, x.name));
+  })), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => {
+    playSound("click");
+    setGrande(!grande);
+  } }, grande ? "Reducir" : "Ampliar"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", "aria-label": "Cerrar " + app.name, onClick: () => pedirCierre(activa) }, "Cerrar")), porCerrar === activa && /* @__PURE__ */ React.createElement("div", { className: "mesa-aviso", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, "Si cierras ", app.name, ", puedes perder lo que escribiste."), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => setPorCerrar(null) }, "Seguir aqu\xED"), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus mesa-bt", onClick: () => quitar(activa) }, "Cerrar de todos modos")), /* @__PURE__ */ React.createElement("div", { className: "mesa-hoja" }, !listas[activa] && /* @__PURE__ */ React.createElement("p", { className: "mesa-carga", role: "status" }, "Abriendo ", app.name, "..."), abiertas.map((eq) => {
+    const x = EXTENSIONES.find((e) => e.eq === eq);
+    return /* @__PURE__ */ React.createElement("iframe", { key: eq, src: x.url, title: x.name, allow: PERMISOS, hidden: eq !== activa, onLoad: (e) => alCargar(eq, e.currentTarget) });
+  })));
+};
 const Galeria = () => {
+  const [mesa, setMesa] = useState(() => {
+    const eq = location.hash.slice(1);
+    return EXTENSIONES.some((x) => x.eq === eq) ? { abiertas: [eq], activa: eq } : { abiertas: [], activa: null };
+  });
+  useEffect(() => {
+    try {
+      history.replaceState(null, "", mesa.activa ? "#" + mesa.activa : location.pathname + location.search);
+    } catch (e) {
+    }
+  }, [mesa.activa]);
+  const abrir = (e, eq) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    playSound("click");
+    setMesa((m) => ({ abiertas: m.abiertas.includes(eq) ? m.abiertas : [...m.abiertas, eq], activa: eq }));
+  };
+  const cerrar = (eq) => setMesa((m) => {
+    const abiertas = m.abiertas.filter((x) => x !== eq);
+    return { abiertas, activa: m.activa === eq ? abiertas[abiertas.length - 1] || null : m.activa };
+  });
   const [cat, setCat] = useState("todas");
   const [busca, setBusca] = useState("");
   const [borde, setBorde] = useState([true, true]);
@@ -730,11 +835,11 @@ const Galeria = () => {
     playSound("click");
     ref.current.scrollBy({ left: d * ref.current.clientWidth * 0.85, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
-  return /* @__PURE__ */ React.createElement("section", { "aria-labelledby": "h-gal" }, /* @__PURE__ */ React.createElement("div", { className: "gal-cab" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { id: "h-gal", className: "text-2xl md:text-3xl font-bold text-white" }, "Galer\xEDa de extensiones"), /* @__PURE__ */ React.createElement("p", { className: "text-steel-400 mt-1 max-w-[60ch]" }, "Toma un equipo del estante: se abre en una pesta\xF1a nueva.")), /* @__PURE__ */ React.createElement("input", { type: "search", className: "field gal-busca", value: busca, onChange: (e) => setBusca(e.target.value), placeholder: "Buscar: ventilaci\xF3n, GLP, 3833...", "aria-label": "Buscar una extensi\xF3n" })), /* @__PURE__ */ React.createElement("div", { className: "gal-cats", role: "group", "aria-label": "Categor\xEDas" }, CATEGORIAS.map(([id, t]) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-pressed": !q && cat === id, onClick: () => {
+  return /* @__PURE__ */ React.createElement("section", { "aria-labelledby": "h-gal" }, /* @__PURE__ */ React.createElement("div", { className: "gal-cab" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { id: "h-gal", className: "text-2xl md:text-3xl font-bold text-white" }, "Galer\xEDa de extensiones"), /* @__PURE__ */ React.createElement("p", { className: "text-steel-400 mt-1 max-w-[60ch]" }, "Toma un equipo del estante: se abre aqu\xED mismo, debajo, y lo puedes ampliar.")), /* @__PURE__ */ React.createElement("input", { type: "search", className: "field gal-busca", value: busca, onChange: (e) => setBusca(e.target.value), placeholder: "Buscar: ventilaci\xF3n, GLP, 3833...", "aria-label": "Buscar una extensi\xF3n" })), /* @__PURE__ */ React.createElement("div", { className: "gal-cats", role: "group", "aria-label": "Categor\xEDas" }, CATEGORIAS.map(([id, t]) => /* @__PURE__ */ React.createElement("button", { key: id, "aria-pressed": !q && cat === id, onClick: () => {
     playSound("click");
     setBusca("");
     setCat(id);
-  }, className: "key eng-focus" }, t, " ", /* @__PURE__ */ React.createElement("span", null, id === "todas" ? EXTENSIONES.length : EXTENSIONES.filter((x) => x.cat === id).length)))), /* @__PURE__ */ React.createElement("div", { className: "gal-marco" }, /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { left: 8 }, "aria-label": "Ver anteriores", hidden: borde[0], onClick: () => mover(-1) }, "\u2039"), /* @__PURE__ */ React.createElement("div", { className: "gal-est", ref, onScroll: medir }, lista.map((x) => /* @__PURE__ */ React.createElement("a", { key: x.eq, href: x.url, target: "_blank", rel: "noopener noreferrer", className: "gal-eq eng-focus" }, /* @__PURE__ */ React.createElement(Equipo, { id: x.eq }), /* @__PURE__ */ React.createElement("span", { className: "gal-placa" }, /* @__PURE__ */ React.createElement("h3", null, x.name), /* @__PURE__ */ React.createElement("p", null, x.desc)))), !lista.length && /* @__PURE__ */ React.createElement("p", { className: "gal-nada" }, "No hay una extensi\xF3n con ese nombre. Prueba con otra palabra.")), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { right: 8 }, "aria-label": "Ver siguientes", hidden: borde[1], onClick: () => mover(1) }, "\u203A")));
+  }, className: "key eng-focus" }, t, " ", /* @__PURE__ */ React.createElement("span", null, id === "todas" ? EXTENSIONES.length : EXTENSIONES.filter((x) => x.cat === id).length)))), /* @__PURE__ */ React.createElement("div", { className: "gal-marco" }, /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { left: 8 }, "aria-label": "Ver anteriores", hidden: borde[0], onClick: () => mover(-1) }, "\u2039"), /* @__PURE__ */ React.createElement("div", { className: "gal-est", ref, onScroll: medir }, lista.map((x) => /* @__PURE__ */ React.createElement("a", { key: x.eq, href: x.url, onClick: (e) => abrir(e, x.eq), "aria-current": x.eq === mesa.activa ? "true" : void 0, className: "gal-eq eng-focus" }, /* @__PURE__ */ React.createElement(Equipo, { id: x.eq }), /* @__PURE__ */ React.createElement("span", { className: "gal-placa" }, /* @__PURE__ */ React.createElement("h3", null, x.name), /* @__PURE__ */ React.createElement("p", null, x.desc)))), !lista.length && /* @__PURE__ */ React.createElement("p", { className: "gal-nada" }, "No hay una extensi\xF3n con ese nombre. Prueba con otra palabra.")), /* @__PURE__ */ React.createElement("button", { className: "key eng-focus gal-fl", style: { right: 8 }, "aria-label": "Ver siguientes", hidden: borde[1], onClick: () => mover(1) }, "\u203A")), /* @__PURE__ */ React.createElement(Mesa, { abiertas: mesa.abiertas, activa: mesa.activa, setActiva: (eq) => setMesa((m) => ({ ...m, activa: eq })), cerrar }));
 };
 const App = () => {
   const [sound, setSound] = useState(soundOn);

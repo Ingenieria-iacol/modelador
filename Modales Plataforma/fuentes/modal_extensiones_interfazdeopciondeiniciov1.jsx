@@ -621,7 +621,103 @@
         const CATEGORIAS = [['todas', 'Todas'], ['oficina', 'Oficina y gestión'], ['calculo', 'Calculadoras y convertidores'], ['validacion', 'Validaciones técnicas']];
         const plano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+        // --- MESA DE TRABAJO: cada extensión se abre y se diligencia aquí mismo ---
+        // Cada una queda en su propio marco mientras esté abierta, así que cambiar de pestaña o ampliar no borra lo escrito.
+        const PERMISOS = 'display-capture; microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen';
+        const Mesa = ({ abiertas, activa, setActiva, cerrar }) => {
+            const [grande, setGrande] = useState(false);
+            const [listas, setListas] = useState({});      // ya terminaron de cargar
+            const [porCerrar, setPorCerrar] = useState(null);
+            const escritas = useRef({});                    // tienen algo diligenciado
+            const ref = useRef(null);
+            const app = EXTENSIONES.find(x => x.eq === activa);
+
+            useEffect(() => {
+                setPorCerrar(null);
+                const tab = ref.current && ref.current.querySelector('.mesa-tabs [aria-pressed=true]');
+                if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - tab.parentNode.offsetLeft - 8;
+                if (activa && ref.current) ref.current.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }, [activa]);
+            useEffect(() => {
+                const ver = grande && !!activa;
+                document.documentElement.style.overflow = ver ? 'hidden' : '';
+                if (!ver) return;
+                const esc = (e) => { if (e.key === 'Escape') setGrande(false); };
+                window.addEventListener('keydown', esc);
+                return () => { window.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; };
+            }, [grande, activa]);
+
+            const alCargar = (eq, marco) => {
+                setListas(l => ({ ...l, [eq]: true }));
+                escritas.current[eq] = false;
+                try {
+                    const d = marco.contentDocument;
+                    // «Volver» sacaría la aplicación de su marco: aquí se usa Cerrar
+                    const st = d.createElement('style');
+                    st.textContent = '[data-ek-volver]{display:none!important}';
+                    d.head.appendChild(st);
+                    ['input', 'change'].forEach(t => d.addEventListener(t, () => { escritas.current[eq] = true; }, true));
+                } catch (e) { /* sin acceso al marco: la aplicación funciona igual */ }
+            };
+            const quitar = (eq) => {
+                setPorCerrar(null);
+                delete escritas.current[eq];
+                setListas(l => ({ ...l, [eq]: false }));
+                if (abiertas.length === 1) setGrande(false);
+                cerrar(eq);
+            };
+            const pedirCierre = (eq) => { playSound('click'); if (escritas.current[eq]) setPorCerrar(eq); else quitar(eq); };
+
+            if (!app) return null;
+            return (
+                <section ref={ref} className={'mesa' + (grande ? ' mesa-grande' : '')} aria-label={'Extensión abierta: ' + app.name}>
+                    <div className="mesa-barra">
+                        <div className="mesa-tabs" role="group" aria-label="Extensiones abiertas">
+                            {abiertas.map(eq => {
+                                const x = EXTENSIONES.find(e => e.eq === eq);
+                                return <button key={eq} aria-pressed={eq === activa} className="key eng-focus" onClick={() => { playSound('click'); setActiva(eq); }}><Equipo id={eq} /><span>{x.name}</span></button>;
+                            })}
+                        </div>
+                        <button className="key eng-focus mesa-bt" onClick={() => { playSound('click'); setGrande(!grande); }}>{grande ? 'Reducir' : 'Ampliar'}</button>
+                        <button className="key eng-focus mesa-bt" aria-label={'Cerrar ' + app.name} onClick={() => pedirCierre(activa)}>Cerrar</button>
+                    </div>
+                    {porCerrar === activa && (
+                        <div className="mesa-aviso" role="alert">
+                            <span>Si cierras {app.name}, puedes perder lo que escribiste.</span>
+                            <button className="key eng-focus mesa-bt" onClick={() => setPorCerrar(null)}>Seguir aquí</button>
+                            <button className="key eng-focus mesa-bt" onClick={() => quitar(activa)}>Cerrar de todos modos</button>
+                        </div>
+                    )}
+                    <div className="mesa-hoja">
+                        {!listas[activa] && <p className="mesa-carga" role="status">Abriendo {app.name}...</p>}
+                        {abiertas.map(eq => {
+                            const x = EXTENSIONES.find(e => e.eq === eq);
+                            return <iframe key={eq} src={x.url} title={x.name} allow={PERMISOS} hidden={eq !== activa} onLoad={(e) => alCargar(eq, e.currentTarget)}></iframe>;
+                        })}
+                    </div>
+                </section>
+            );
+        };
+
         const Galeria = () => {
+            // La extensión abierta queda en la dirección (#glp): al volver del ingreso se abre de nuevo.
+            const [mesa, setMesa] = useState(() => {
+                const eq = location.hash.slice(1);
+                return EXTENSIONES.some(x => x.eq === eq) ? { abiertas: [eq], activa: eq } : { abiertas: [], activa: null };
+            });
+            useEffect(() => {
+                try { history.replaceState(null, '', mesa.activa ? '#' + mesa.activa : location.pathname + location.search); } catch (e) { /* copia local */ }
+            }, [mesa.activa]);
+            const abrir = (e, eq) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // el navegador conserva sus atajos
+                e.preventDefault();
+                playSound('click');
+                setMesa(m => ({ abiertas: m.abiertas.includes(eq) ? m.abiertas : [...m.abiertas, eq], activa: eq }));
+            };
+            const cerrar = (eq) => setMesa(m => {
+                const abiertas = m.abiertas.filter(x => x !== eq);
+                return { abiertas, activa: m.activa === eq ? abiertas[abiertas.length - 1] || null : m.activa };
+            });
             const [cat, setCat] = useState('todas');
             const [busca, setBusca] = useState('');
             const [borde, setBorde] = useState([true, true]); // [en el inicio, en el final]
@@ -639,7 +735,7 @@
                     <div className="gal-cab">
                         <div>
                             <h2 id="h-gal" className="text-2xl md:text-3xl font-bold text-white">Galería de extensiones</h2>
-                            <p className="text-steel-400 mt-1 max-w-[60ch]">Toma un equipo del estante: se abre en una pestaña nueva.</p>
+                            <p className="text-steel-400 mt-1 max-w-[60ch]">Toma un equipo del estante: se abre aquí mismo, debajo, y lo puedes ampliar.</p>
                         </div>
                         <input type="search" className="field gal-busca" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: ventilación, GLP, 3833..." aria-label="Buscar una extensión" />
                     </div>
@@ -652,7 +748,7 @@
                         <button className="key eng-focus gal-fl" style={{ left: 8 }} aria-label="Ver anteriores" hidden={borde[0]} onClick={() => mover(-1)}>‹</button>
                         <div className="gal-est" ref={ref} onScroll={medir}>
                             {lista.map(x => (
-                                <a key={x.eq} href={x.url} target="_blank" rel="noopener noreferrer" className="gal-eq eng-focus">
+                                <a key={x.eq} href={x.url} onClick={(e) => abrir(e, x.eq)} aria-current={x.eq === mesa.activa ? 'true' : undefined} className="gal-eq eng-focus">
                                     <Equipo id={x.eq} />
                                     <span className="gal-placa"><h3>{x.name}</h3><p>{x.desc}</p></span>
                                 </a>
@@ -661,6 +757,7 @@
                         </div>
                         <button className="key eng-focus gal-fl" style={{ right: 8 }} aria-label="Ver siguientes" hidden={borde[1]} onClick={() => mover(1)}>›</button>
                     </div>
+                    <Mesa abiertas={mesa.abiertas} activa={mesa.activa} setActiva={(eq) => setMesa(m => ({ ...m, activa: eq }))} cerrar={cerrar} />
                 </section>
             );
         };
