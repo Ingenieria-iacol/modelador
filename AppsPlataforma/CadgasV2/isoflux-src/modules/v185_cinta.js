@@ -54,7 +54,7 @@ const MAPA=[
  ['📡 Datos de campo',['bsenp','breal47'].map(I)]]},
 {id:'obr',ic:'🛠️',t:'Obra y mantenimiento',co:'Obra',tip:'Plan de la obra, seguridad, fichas y cronograma de mantenimiento',G:[
  ['🏗️ Obra',['bplan','bsst69'].map(I)],
- ['🛠️ Mantenimiento',['bfo66','bcrn'].map(I)]]},
+ ['🛠️ Mantenimiento',['bfo66','bcrn','bcp174'].map(I)]]},
 {id:'ent',ic:'📦',t:'Entregables',tip:'Lo que se entrega: costos, informes, planos, datos y video',G:[
  ['',[I('bpr86')]],
  ['📋 Cantidades y costos',['bz','blp76o'].map(I)],

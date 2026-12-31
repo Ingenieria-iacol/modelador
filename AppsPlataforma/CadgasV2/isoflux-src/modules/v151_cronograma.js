@@ -181,6 +181,8 @@
  function boot(){
   if(typeof allFichas!=='function'||typeof renderCrn!=='function'){return false;}
   installRows();installRender();wrapOpen();
+  /* los controles se enlazaron al renderCrn original: al cambiar la vista o un filtro se perdían los grupos, el avance y la fase */
+  ['crn_v','crn_e','crn_t'].forEach(i=>{if($(i))$(i).onchange=()=>window.renderCrn();});if($('crn_q'))$('crn_q').oninput=()=>window.renderCrn();
   injectFields();injectGroupSel();
   /* re-enganchar el guardado (el botón existe en el DOM desde el inicio) */
   wrapSave();
