@@ -1,6 +1,7 @@
 /* TARJETAS DE HERRAMIENTAS · Ir, Tutorial, Curso y Saber más
-   Pinta una tarjeta por cada aplicación de Labs dentro de #lista-herramientas.
-   Datos: HERRAMIENTAS (AppsPlataforma/catalogo.html) + FICHAS y AULAS (AppsPlataforma/fichas_herramientas.js).
+   Pinta las tarjetas dentro de #lista-herramientas. Con data-grupo="…" usa GRUPOS (AppsPlataforma/fichas_tecnologias_basicas.js);
+   sin él, todas las aplicaciones de Labs: HERRAMIENTAS (AppsPlataforma/catalogo.html).
+   Tutoriales, cursos y guías: FICHAS y AULAS (AppsPlataforma/fichas_herramientas.js).
    Una aplicación nueva en HERRAMIENTAS aparece sola; sin ficha muestra solo Ir y Saber más.
    Enlace directo a una sección: ...html#cpd-tutorial, #cpd-curso o #cpd-saber */
 (function () {
@@ -20,7 +21,9 @@
   function el(tag, clase, texto) { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
   function enlace(clase, texto, url, fuera) { const a = el('a', clase, texto); a.href = url; if (fuera) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
   const claveDe = h => h.clave || String(h.id);
-  const urlDe = h => CATALOGO + '?app=' + encodeURIComponent(claveDe(h));
+  const grupo = lista.dataset.grupo;
+  // Las de Labs abren dentro de Labs, sin pasar por el menú; las demás abren su propia página.
+  const urlDe = h => grupo ? h.url : CATALOGO + '?app=' + encodeURIComponent(claveDe(h));
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tiene = (h, s) => { const f = FICHAS[claveDe(h)]; return s === 'saber' || !!(f && (s === 'tutorial' ? f.clip : f.cursos || f.sinCurso)); };
 
@@ -88,11 +91,11 @@
   function curso(h, c) {
     const f = FICHAS[claveDe(h)];
     if (!f.cursos) { c.append(el('p', '', f.sinCurso)); return; }
-    c.append(el('p', '', 'Estas son las clases donde se trabaja con esta herramienta. El aula se abre con la cuenta de Google con la que te inscribiste.'));
+    c.append(el('p', '', 'Estas son las clases donde se trabaja con esta herramienta. ' + (f.cursos.some(x => AULAS[x.programa].url) ? 'El aula se abre con la cuenta de Google con la que te inscribiste.' : '')));
     [...new Set(f.cursos.map(x => x.programa))].forEach(id => {
       const a = AULAS[id]; c.append(el('h3', '', a.nombre));
-      f.cursos.filter(x => x.programa === id).forEach(x => { const d = el('div', 'fh-clase'); d.append(el('strong', '', x.codigo + ' · ' + x.nombre), el('span', '', x.practica)); c.append(d); });
-      const b = el('div', 'th-bot'); b.append(enlace('th-b', 'Abrir el aula en Classroom', a.url, true), enlace('th-b', 'Ver el programa en el Campus', CAMPUS + id)); c.append(b);
+      f.cursos.filter(x => x.programa === id).forEach(x => { const d = el('div', 'fh-clase'); d.append(el('strong', '', (x.codigo ? x.codigo + ' · ' : '') + x.nombre), el('span', '', x.practica)); c.append(d); });
+      const b = el('div', 'th-bot'); if (a.url) b.append(enlace('th-b', 'Abrir el aula en Classroom', a.url, true)); b.append(enlace('th-b', a.url ? 'Ver el programa en el Campus' : 'Ver el curso en el Campus', CAMPUS + id)); c.append(b);
     });
     c.append(el('p', 'fh-nota', 'Si todavía no estás inscrito, entra primero al programa desde el Campus: allí están el contenido y el código de clase.'));
   }
@@ -144,10 +147,12 @@
     d.append(foto, info, bot); return d;
   }
 
-  fetch(CATALOGO, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(txt => {
+  const deLabs = () => fetch(CATALOGO, { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(txt => {
     const i = txt.indexOf('const HERRAMIENTAS = ['), f = txt.indexOf('\n];', i);
     if (i < 0 || f < 0) throw new Error('Formato del catálogo no reconocido');
-    const hs = new Function('return ' + txt.slice(i + 'const HERRAMIENTAS = '.length, f + 2))();
+    return new Function('return ' + txt.slice(i + 'const HERRAMIENTAS = '.length, f + 2))();
+  });
+  Promise.resolve(grupo ? window.GRUPOS[grupo] : deLabs()).then(hs => {
     lista.replaceChildren(...hs.map(tarjeta));
     const segunDireccion = () => {
       const m = /^#(.+)-(tutorial|curso|saber)$/.exec(decodeURIComponent(location.hash)), h = m && hs.find(x => claveDe(x) === m[1]);

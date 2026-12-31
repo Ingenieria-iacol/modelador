@@ -113,7 +113,8 @@ window.FICHAS = {
     clip: "cpd",
     pasos: [[0, "Enciende el calentador"], [2.6, "Abre el gas y la llave de agua"], [8.2, "Lee la llama, el CO y la temperatura de salida"], [10.5, "Cierra el aire y mira cómo sube el CO"], [16.2, "Abre el aire y el CO vuelve a bajar"]],
     cursos: [
-      { programa: 203, codigo: "VAP-161", nombre: "Puesta en marcha y mantenimiento", practica: "El simulador se usa en esta clase como apoyo para entender la combustión. Aún no hay un curso dedicado solo al Modelador CPD." }
+      { programa: 201, codigo: "ENT-142", nombre: "Validaciones técnicas especializadas", practica: "El calibrador de combustión y los códigos de error de calentadores son temas de esta clase." },
+      { programa: 203, codigo: "VAP-161", nombre: "Puesta en marcha y mantenimiento", practica: "El simulador se usa como apoyo para entender la combustión." }
     ],
     guia: [
       { t: "Cómo usarlo", n: ["Pulsa Encender y abre la llave de agua.", "Ajusta la presión de red, la presión de gas, el regulador, la válvula de gas y el obturador de aire.", "Observa la llama, el CO, la relación aire/combustible (λ) y la eficiencia. La alarma de CO se activa sobre 200 ppm.", "Elige la marca del equipo: si una falla se sostiene 3 segundos, la pantalla muestra el código de esa marca.", "Pulsa Ver causa y solución, o Códigos de error, para consultar cualquier código."] },
