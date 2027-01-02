@@ -191,6 +191,7 @@ footer{margin-top:80px;padding:40px;text-align:center;color:#666;font-size:.9rem
         <button class="icon-btn" onclick="toggleBuscador()" aria-label="Buscar"><i class="fas fa-search"></i></button>
         <input type="text" id="search-input" class="search-input" placeholder="Buscar..." oninput="filtrarContenido(this.value)">
       </div>
+      <button id="btn-instalar" class="icon-btn" style="display:none" onclick="mostrarModalInstalacion()" aria-label="Instalar la aplicación" title="Instalar la aplicación"><i class="fas fa-download"></i></button>
       <span id="profile-indicator" class="profile-badge">GENERAL</span>
       <div id="nav-avatar-icon" class="nav-avatar"><i class="fas fa-user"></i></div>
       <a href="../index.html" onclick="limpiarSesion()" title="Cerrar Sesión" class="icon-btn"><i class="fas fa-sign-out-alt"></i></a>
@@ -365,9 +366,10 @@ let deferredPrompt;
 const installModal = $('install-modal');
 const isIos = () => /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; mostrarModalInstalacion(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; ofrecerInstalacion(); });
+// El aviso de instalación no se abre solo: aparece el botón ⬇ en la barra superior
+function ofrecerInstalacion() { if (!isStandalone() && (isIos() || deferredPrompt)) $('btn-instalar').style.display = ''; }
 function mostrarModalInstalacion() {
-  if (safeGetItem('app_install_dismissed') || isStandalone()) return;
   if (isIos()) {
     $('install-body-text').innerHTML = "Para instalar en iOS:<br>1. Pulsa el botón <strong>Compartir</strong> <i class='fas fa-share-square'></i><br>2. Selecciona <strong>'Agregar a Inicio'</strong> <i class='fas fa-plus-square'></i>";
     $('btn-install-trigger').style.display = 'none';
@@ -380,7 +382,7 @@ function instalarApp() {
     deferredPrompt.userChoice.then(() => { deferredPrompt = null; cerrarInstallModal(); });
   } else { alert("Busca la opción 'Instalar aplicación' en el menú de tu navegador."); cerrarInstallModal(); }
 }
-function cerrarInstallModal() { installModal.style.display = 'none'; safeSetItem('app_install_dismissed', 'true'); }
+function cerrarInstallModal() { installModal.style.display = 'none'; if (!isIos() && !deferredPrompt) $('btn-instalar').style.display = 'none'; }
 
 function limpiarSesion() { try { ['sofia_session', 'entalpiaSesion', 'entalpiaVerificada', 'isoflux_ses'].forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem('entalpiaSesion'); } catch (e) {} }
 function mostrarRecientesScroll() {
@@ -447,7 +449,7 @@ window.addEventListener('load', () => {
   else safeSetItem('sofia_session', JSON.stringify(usuarioActivo));
   renderizarFilas();
   iniciarCarrusel();
-  setTimeout(mostrarModalInstalacion, 3000);
+  ofrecerInstalacion();
 });
 
 // --- BÚSQUEDA ---

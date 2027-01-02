@@ -546,7 +546,7 @@ function abrir(id){
   const d=$('#detalle');d.style.setProperty('--c',m.color);
   let h='<div class="panel"><div class="det-cab"><div class="sello">'+m.id+'</div><div><span class="eyebrow" style="color:'+m.color+'">'+m.codigo+' · '+m.semanas+' semana'+(m.semanas>1?'s':'')+' · '+m.horas+' h</span><h3>'+esc(m.nombre)+'</h3><p>'+esc(m.objetivo)+'</p></div></div>';
   m.asignaturas.forEach((a,ai)=>{
-    h+='<details class="asig"'+(ai===0?' open':'')+'><summary><span class="cod">'+a.codigo+'</span><span class="n">'+esc(a.nombre)+'</span><span class="h">'+a.horas+' h</span><span class="flecha">▶</span></summary><div class="cuerpo"><ul class="temas">';
+    h+='<details class="asig"><summary><span class="cod">'+a.codigo+'</span><span class="n">'+esc(a.nombre)+'</span><span class="h">'+a.horas+' h</span><span class="flecha">▶</span></summary><div class="cuerpo"><ul class="temas">';
     a.temas.forEach((t,ti)=>{const k=temaId(m,a,ti);h+='<li><label><input type="checkbox" data-k="'+esc(k)+'"'+(est.temas[k]?' checked':'')+'><span>'+esc(t)+'</span></label></li>'});
     h+='</ul><div class="lab"><b>🧪 Laboratorio:</b> '+esc(a.practica)+'</div><div class="herr">'+a.herramientas.map(x=>'<a href="'+url(x.url)+'" target="_blank" rel="noopener">↗ '+esc(x.nombre)+'</a>').join('')+'</div></div></details>';
   });

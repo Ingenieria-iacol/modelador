@@ -791,10 +791,10 @@ function fCampo(k,l){const t=fTipo(l),o=fOpts(l);if(t==="firma")return `<div cla
 // Columnas especiales de las tablas: calificación (1…5 o "Bueno (3)") y meses (Ene…Dic)
 const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 function fGrupos(h){const rt=[],ms=[];h.forEach((x,c)=>{if(/^\d$/.test(x.trim())||/\(\d\)$/.test(x.trim()))rt.push(c);if(MESES.includes(x.trim()))ms.push(c)});return{rt:rt.length>=3?rt:[],ms:ms.length>=3?ms:[]}}
-function fFila(i,g,r,pre,vals){vals=vals||[];const G=fGrupos(g.h),abre=r===0&&!vals.length;
+function fFila(i,g,r,pre,vals){vals=vals||[];const G=fGrupos(g.h);
 const pv=vals.slice(0,3).map(x=>String(x||"").trim()).filter(Boolean),li=pv.findIndex(x=>x.length>12),tv=(li<0?pv.slice(0,2):pv.slice(0,li+1)).join(" · ");
 const tit=pre?esc(pre):tv?esc(tv.length>90?tv.slice(0,88)+"…":tv):"Fila "+(r+1);
-let out=`<details class="fgr" data-g="${i}"${abre?" open":""}><summary class="fgh"><b>${tit}</b><span class="fst"></span>${pre?"":`<button type="button" class="btn ghost sm" onclick="event.preventDefault();this.closest('.fgr').remove();fGuarda();fProg()">Quitar</button>`}</summary><div class="g2">`;
+let out=`<details class="fgr" data-g="${i}"><summary class="fgh"><b>${tit}</b><span class="fst"></span>${pre?"":`<button type="button" class="btn ghost sm" onclick="event.preventDefault();this.closest('.fgr').remove();fGuarda();fProg()">Quitar</button>`}</summary><div class="g2">`;
 g.h.forEach((h,c)=>{const v=vals[c]||"",t=fTipo(h);
 if(c===0&&pre){out+=`<input type="hidden" class="fpre" data-c="0" value="${esc(pre)}">`;return}
 if(G.rt.length&&c===G.rt[0]){const et=G.rt.map(k=>g.h[k]);out+=`<div class="fc1"><label>Calificación</label><small class="fh">💡 ${/^\d$/.test(et[0])?`Elige de ${et[0]} (muy insatisfecho) a ${et[et.length-1]} (muy satisfecho).`:"Elige el nivel que mejor describe el desempeño."}</small><div class="frt">${G.rt.map(k=>`<button type="button" data-k2="${k}" class="${vals[k]?"on":""}">${esc(g.h[k])}</button>`).join("")}</div>${G.rt.map(k=>`<input type="hidden" class="fhx" data-c="${k}" value="${esc(vals[k]||"")}">`).join("")}</div>`;return}
@@ -825,7 +825,7 @@ ${F.d?acc("📘","¿Qué es este formato?","Qué representa y para qué sirve",`
 ${F.i?acc("📝","Instrucciones de llenado",F.i.length+" pasos · léelas antes de empezar",`<ol class="fins">${FX.auto&&(FX.auto.proyecto||FX.auto.org)?`<li class="fai0">${esc(AUTO_NOTA)}</li>`:""}${F.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`,1):""}
 <div class="mu" id="fdr" style="font-size:12px;margin:4px 0 8px"></div>
 <div class="fsx"><button type="button" class="btn ghost sm" onclick="document.querySelectorAll('details.fsd').forEach(d=>d.open=true)">Abrir todas las secciones</button><button type="button" class="btn ghost sm" onclick="document.querySelectorAll('details.fsd').forEach(d=>d.open=false)">Cerrar todas</button></div>
-${F.s.map((b,i)=>`<details class="fs fsd"${i===0?" open":""}><summary><h4>${esc(b.t)}</h4><span class="fpg"></span></summary>${b.n?`<p class="mu fn">${esc(b.n)}</p>`:""}
+${F.s.map((b,i)=>`<details class="fs fsd"><summary><h4>${esc(b.t)}</h4><span class="fpg"></span></summary>${b.n?`<p class="mu fn">${esc(b.n)}</p>`:""}
 ${b.x?`<div class="fc1"><label>${esc(b.x)}</label><small class="fh">💡 Escribe tu respuesta o declaración completa; incluye lo que se pide en el texto.</small><textarea data-k="s${i}.x" rows="4"></textarea></div>`:""}
 ${b.p?`<div class="g2">${b.p.map((l,j)=>fCampo("s"+i+".p"+j,l)).join("")}</div>`:""}
 ${b.k?`<small class="fh">💡 Marca cada punto: ✓ Cumple, ✗ No cumple o N/A si no aplica.</small>`+b.k.map((c,j)=>`<div class="fk"><span>${esc(c)}</span><div class="seg" data-k="s${i}.k${j}">${[["C","✓ Cumple"],["NC","✗ No cumple"],["NA","N/A"]].map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join("")}</div></div>`).join(""):""}

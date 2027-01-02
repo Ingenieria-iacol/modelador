@@ -191,7 +191,7 @@ function filtros(){const f=$('fb');if(!f)return;const en=SEL&&obra(SEL);if(f.dat
 function menu(){const a=$('mn');if(!a)return;a.querySelectorAll('[data-v]').forEach(b=>{const on=b.dataset.v===VIS;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});}
 
 /* ---------- acordeones: recuerdan si quedaron abiertos ---------- */
-const ac=(k,t,h,ab,ex)=>`<details class="ac" data-k="${E(k)}"${(ABR[k]===undefined?ab:ABR[k])?' data-i="1" open':''}><summary><b>${t}</b>${ex||''}</summary><div class="in">${h}</div></details>`;
+const ac=(k,t,h,ab,ex)=>`<details class="ac" data-k="${E(k)}"${ABR[k]?' data-i="1" open':''}><summary><b>${t}</b>${ex||''}</summary><div class="in">${h}</div></details>`;
 const nu=(n,c)=>`<span class="nu"${c?` style="--c:${c}"`:''}>${n}</span>`;
 const dosB='<span class="ab"><button data-a="abrir">Abrir todo</button><button data-a="cerrar">Cerrar todo</button></span>';
 const vacio=()=>`<div class="va">${hayF()?'Ninguna obra coincide con los filtros.<br><button data-a="quitar" style="margin-top:10px">Quitar filtros</button>':'No hay obras activas.'}</div>`;
